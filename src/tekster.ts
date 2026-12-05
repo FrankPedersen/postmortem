@@ -1,3 +1,5 @@
+import topbjaelke from './topbjaelke.json';
+
 /**
  * Alle appens tekster ét sted (SPEC-postmortem-1c-app.md: kun dansk i første udgave, så engelsk kan komme senere).
  * Teksterne følger husets ord og beskrivende form (../CLAUDE.md); knapper og links må stå i bydeform. `**fed**` og
@@ -492,19 +494,9 @@ export const T = {
     kontakt: 'Om mig og kontakt',
     traenere: 'Trænere',
     opslag: 'Opslag',
-    traenerLinks: [
-      { href: '/konventionstraener/', titel: 'Konventionstræner' },
-      { href: '/fordelingstraeneren/#fordeling', titel: 'Fordeling' },
-      { href: '/fordelingstraeneren/#pointregnskab', titel: 'Pointregnskab' },
-      { href: '/fordelingstraeneren/#farvebehandling', titel: 'Farvebehandling' },
-      { href: '/fordelingstraeneren/#haandevaluering', titel: 'Håndevaluering' },
-      { href: '/postmortem/', titel: 'Post Mortem' },
-    ],
-    opslagLinks: [
-      { href: '/fordelingstraeneren/#analyse', titel: 'Analyse' },
-      { href: '/ordbog/', titel: 'Bridgeordbog' },
-      { href: '/scoring/', titel: 'Scoring i bridge' },
-    ],
+    // Den fælles liste, som topbjælken og de andre sider har (src/topbjaelke.json).
+    traenerLinks: topbjaelke.traenere.map((p) => ({ href: p.href, titel: p.navn.da })),
+    opslagLinks: topbjaelke.opslag.map((p) => ({ href: p.href, titel: p.navn.da })),
     legal: '© 2026 Frank Pedersen',
     legalEkstra: ' · Gratis bridgetræning i browseren',
   },

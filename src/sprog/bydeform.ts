@@ -30,6 +30,9 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Vis færre',
   'Spørg hinanden',
   'Spørg hinanden:',
+  // Den fælles topbjælkes knapper (../SPEC-navigation-og-layout.md, del 2), som på forsidens liste.
+  'Åbn menuen',
+  'Luk menuen',
 ];
 
 /**
