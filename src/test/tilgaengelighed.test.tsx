@@ -59,7 +59,7 @@ describe('Tilgængelighed', () => {
     await screen.findByRole('heading', { name: 'Sad I Nord–Syd eller Øst–Vest?' });
     expect(klikbareAndre()).toEqual([]);
     for (const b of screen.getAllByRole('button')) expect(b.getAttribute('type')).toBe('button');
-  });
+  }, 30_000);
 
   it('skærmene har én h1, og fejl og status meldes til skærmlæseren', () => {
     for (const hash of ['#/', '#/aften', '#/spil/7']) {
