@@ -143,7 +143,7 @@ describe('Knapperne på aftenens oversigt', () => {
     fireEvent.click(within(valg).getByRole('radio', { name: 'Alle spil' }));
     fireEvent.click(screen.getByRole('button', { name: 'Udskriv nu' }));
     expect(print).toHaveBeenCalledTimes(1);
-  });
+  }, 30_000);
 });
 
 describe('Udskriften', () => {

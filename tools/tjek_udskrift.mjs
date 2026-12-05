@@ -117,7 +117,7 @@ try {
     await vent(100);
     const m = await kør(`(() => {
       const synlig = (e) => !!e && e.checkVisibility();
-      const skjult = { menu: !synlig(document.querySelector('.topbar')), sidefod: !synlig(document.querySelector('.site-footer')),
+      const skjult = { menu: !!document.querySelector('#topbjaelke nav.tb-bar') && !synlig(document.querySelector('#topbjaelke')) && !synlig(document.querySelector('#tb-menu')), sidefod: !synlig(document.querySelector('.site-footer')),
         knapper: [...document.querySelectorAll('button, a[href]')].filter(synlig).map((e) => e.textContent.trim().slice(0, 30)),
         skærm: !synlig(document.querySelector('main')) };
       const sider = [...document.querySelectorAll('.udskrift-side')];

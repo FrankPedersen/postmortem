@@ -1,5 +1,5 @@
 /*
- * Post Mortem. Tokens, grundstil, topbjælke og sidefod er kopieret fra Fordelingstræneren (src/ui/styles.css og
+ * Post Mortem. Tokens, grundstil og sidefod er kopieret fra Fordelingstræneren (src/ui/styles.css og
  * src/farvebehandling/ui/tokens.css, værdierne fra design/tokens.json) 12. november 2026 med de samme CSS-variabler i
  * lys og mørk tilstand; filerne der er ikke ændret. Post Mortems egne regler står nederst.
  */
@@ -41,7 +41,7 @@
   --fam-7: #7c3aed;
   /* Kulørernes røde farve til ♥ og ♦ i tekst. */
   --suit-red: #c62828;
-  /* Topbjælken og sidefoden (SPEC-forside-spor.md): som på www.kontraktbridge.dk, ens i lys og mørk tilstand. */
+  /* Sidefoden (SPEC-forside-spor.md): som på www.kontraktbridge.dk, ens i lys og mørk tilstand. */
   --footer-bg: #1a1a1a;
   --footer-text: #f2f3f4;
   --footer-accent: #ff9f4a;
@@ -137,8 +137,8 @@ button:disabled {
   outline-offset: 2px;
 }
 
-/* På de mørke flader er ringen orange, som på forsiden. */
-.topbar :focus-visible, .site-footer :focus-visible {
+/* På den mørke flade er ringen orange, som på forsiden. */
+.site-footer :focus-visible {
   outline-color: var(--footer-accent);
 }
 
@@ -212,30 +212,6 @@ p {
   --letter-eyebrow: 0.08em;
 }
 
-/* Topbjælken (SPEC-forside-spor.md): smal, sort og i fuld bredde helt øverst, som på www.kontraktbridge.dk.
-   Skrifterne er appens egne (ingen skrift hentes udefra). */
-.topbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
-  background: var(--footer-bg);
-  color: var(--footer-text);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.43;
-}
-
-.topbar-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--footer-text);
-  text-decoration: none;
-}
-
 .kb-logo {
   flex: none;
   display: inline-flex;
@@ -253,24 +229,6 @@ p {
   line-height: 1;
 }
 
-.topbar-name {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-/* "· Fordelingstræneren" i lysegrå (#c9cdd2 på footer-bg giver 11,6:1). */
-.topbar-app {
-  color: #c9cdd2;
-}
-
-.topbar-app::before {
-  content: '·';
-  margin-right: 8px;
-}
-
-.topbar a:focus-visible,
 .site-footer a:focus-visible {
   outline: 2px solid var(--footer-accent);
   outline-offset: 2px;
@@ -500,7 +458,7 @@ code {
   color: var(--suit-red);
 }
 
-/* Topbjælken: pilen tilbage står først på aftenen og i analysevinduet, som i mockuppen. */
+/* Pilen tilbage står først i topbjælken på underskærmene; resten af bjælken styles i topbjaelke.css. */
 .topbar-tilbage {
   flex: none;
   display: inline-flex;
@@ -515,23 +473,6 @@ code {
 
 .topbar-tilbage:hover {
   background: rgb(255 255 255 / 0.1);
-}
-
-.topbar-brand {
-  min-width: 44px;
-  justify-content: center;
-}
-
-/* Ved 320 px er der ikke plads til både pilen, logoet, navnet og appen på én linje; navnet læses stadig op. */
-@media (max-width: 379px) {
-  .topbar.med-tilbage .topbar-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 
 /* Sidefoden: links med 44 px trykflade (SPEC-postmortem-1c-app.md: alle knapper og links). */
@@ -2350,7 +2291,6 @@ h1:focus {
     background: #ffffff;
   }
 
-  .topbar,
   .site-footer,
   main {
     display: none !important;

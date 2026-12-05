@@ -1,0 +1,15 @@
+{
+  "om": "Post Mortems skærme til node ../Forside/tools/tjek_topbjaelke.mjs --sider=tools/topbjaelke-sider.json --url=<egen server> (../SPEC-navigation-og-layout.md, Kontrollen). Felterne er forklaret i Forside/tools/topbjaelke-sider.json. Den lokale server startes med node tools/tjek_bredde.mjs --server: ?testsvar=<fil i src/test/data> lægger svaret i sessionStorage som efter en analyse. De sider har \"live\": false, fordi der ikke er testsvar på www.kontraktbridge.dk.",
+  "rod": "/postmortem/",
+  "sider": [
+    { "sti": "", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem" },
+    { "sti": "?testsvar=hold-450-vaelg#/hold", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false },
+    { "sti": "?testsvar=par-452#/aften", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false },
+    { "sti": "?testsvar=hold-450#/aften", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false },
+    { "sti": "?testsvar=par-3287#/aften", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false },
+    { "sti": "?testsvar=par-3287#/mail", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false },
+    { "sti": "?testsvar=par-452#/spil/7", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false },
+    { "sti": "?testsvar=hold-450#/spil/4", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false },
+    { "sti": "?testsvar=par-3287#/spil/32", "sektion": "postmortem", "engelsk": false, "gruppe": "traenere", "punkt": "postmortem", "under": true, "live": false }
+  ]
+}

@@ -17,6 +17,13 @@
 // åbner og lukker med Enter og har aria-expanded, og en lukket fold i Meldesamtalen åbner med Enter. --billeder gemmer
 // også skærmbillederne af det nye ved 390 og 1280 px for 16. november (filerne begynder med "2a-").
 //
+// SPEC-navigation-og-layout.md, del 2d (../): den fælles topbjælke er skjult ved udskrift, og "Om mig og kontakt" i
+// sidefoden står på én linje.
+//
+//   node tools/tjek_bredde.mjs --server[=port]   kun serveren (til Forsidens tjek_topbjaelke.mjs og til at prøve appen):
+//                                                ?testsvar=par-452, par-3287, hold-450 eller hold-450-vaelg lægger
+//                                                testsvaret i sessionStorage som efter en analyse
+//
 // Appen køres med Vites udviklingsserver, og svarene fra src/test/data/ lægges i sessionStorage som efter en analyse,
 // så testen ikke kalder funktionen. Kræver Node 22+. Stien til browseren kan gives i CHROME.
 import { spawn } from 'node:child_process';
@@ -28,6 +35,30 @@ import { createServer } from 'vite';
 
 const ROD = fileURLToPath(new URL('..', import.meta.url));
 const BILLEDER = process.argv.find((a) => a.startsWith('--billeder='))?.slice('--billeder='.length);
+const SERVER = process.argv.find((a) => a === '--server' || a.startsWith('--server='));
+if (SERVER) {
+  const data = (navn) => JSON.parse(readFileSync(join(ROD, 'src', 'test', 'data', `${navn}.json`), 'utf8'));
+  const url = 'https://resultater.bridge.dk/';
+  const tilstande = {
+    'par-452': { url, svar: data('par-452') },
+    'par-3287': { url, svar: data('par-3287') },
+    'hold-450': { url, svar: data('hold-450'), vaelg: data('hold-450-vaelg') },
+    'hold-450-vaelg': { url, vaelg: data('hold-450-vaelg') },
+  };
+  const testsvar = {
+    name: 'testsvar',
+    transformIndexHtml: () => [{
+      tag: 'script',
+      injectTo: 'head-prepend',
+      children: `{ const t = ${JSON.stringify(tilstande).replace(/</g, '\u003c')}[new URLSearchParams(location.search).get('testsvar')];`
+        + ` if (t) sessionStorage.setItem('postmortem', JSON.stringify(t)); }`,
+    }],
+  };
+  const s = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), plugins: [testsvar], server: { port: Number(SERVER.split('=')[1] ?? 5174), strictPort: true, host: '127.0.0.1' } });
+  await s.listen();
+  console.log(`Serveren kører på ${s.resolvedUrls.local[0]} (stop med Ctrl+C)`);
+  await new Promise(() => {});
+}
 const CHROME = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -151,6 +182,22 @@ try {
     writeFileSync(join(BILLEDER, navn), Buffer.from(b.result.data, 'base64'));
   };
 
+  // Del 2d: "Om mig og kontakt" på én linje, og den fælles topbjælke skjult ved udskrift.
+  const tjekRamme = async (navn) => {
+    const r = await kør(`(() => {
+      const a = document.querySelector('.site-footer-cta');
+      const tekst = [...a.childNodes].find((n) => n.nodeType === 3);
+      const omr = document.createRange();
+      omr.selectNodeContents(tekst);
+      return { linjer: new Set([...omr.getClientRects()].map((x) => Math.round(x.top))).size, bjælke: !!document.querySelector('#topbjaelke nav.tb-bar') };
+    })()`);
+    tjek(r.linjer === 1, `${navn}: "Om mig og kontakt" i sidefoden står på én linje`, JSON.stringify(r));
+    await send('Emulation.setEmulatedMedia', { media: 'print' });
+    const skjult = await kør(`(() => { const e = document.getElementById('topbjaelke'); return !!e && !e.checkVisibility(); })()`);
+    await send('Emulation.setEmulatedMedia', { media: '' });
+    tjek(r.bjælke && skjult, `${navn}: den fælles topbjælke står der og er skjult ved udskrift`, JSON.stringify({ ...r, skjult }));
+  };
+
   // ⓘ ved "Hvor gik pointene?" (accepttest 6): mus, tryk og tastatur i browseren, med ⓘ's midte som mål.
   const FIND_INFO = `[...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === ${JSON.stringify(INFO)})`;
   const infoTilstand = () => kør(`(() => {
@@ -234,6 +281,7 @@ try {
     };
     await indlæs('#/');
     await mål('start');
+    await tjekRamme(`${bredde} px, start`);
 
     // Valg af hold: holdlisten ligger, som når funktionen har svaret med vaelg.
     await gemSvar(undefined, HOLD_URL, VAELG);
@@ -248,6 +296,7 @@ try {
       await indlæs('#/aften');
       const m = await mål(`aftenen, ${navn}`);
       tjek(m.h1 === svar.turnering.navn, `${bredde} px, aftenen, ${navn}: overskriften er turneringen`, m.h1);
+      await tjekRamme(`${bredde} px, aftenen, ${navn}`);
       await tjekInfo(bredde, `aftenen, ${navn}`, svar.turnering.form);
       await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Tabte point')).click(); true`);
       await vent(30);
