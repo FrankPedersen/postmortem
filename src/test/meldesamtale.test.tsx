@@ -235,5 +235,6 @@ describe('Spørg hinanden', () => {
     }
     // N 4♠ med 9 hjerter, S 2♦ med 8 hjerter og S 2♦ med 8 hjerter.
     expect(trumf).toEqual([1, 7, 30]);
-  });
+    // Alle 32 spil renderes; i hele suiten tager det over de 5 s, der ellers er grænsen.
+  }, 30_000);
 });
