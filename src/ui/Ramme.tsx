@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { T } from '../tekster';
 import DATA from '../topbjaelke.json';
 import '../topbjaelke.css';
 
 type Gruppe = 'traenere' | 'opslag';
-type Punkt = { id: string; navn: { da: string }; under?: { da: string }; href: string };
+type Punkt = { id: string; navn: { da: string }; href: string };
 
 const SEKTION = DATA.sektioner.postmortem;
 
@@ -23,14 +23,7 @@ function Brand() {
 function Link({ p, klasse, valg }: { p: Punkt; klasse?: string; valg?: () => void }) {
   return (
     <a className={klasse} href={p.href} onClick={valg} aria-current={p.id === SEKTION.punkt ? 'page' : undefined}>
-      {p.under ? (
-        <>
-          <b>{p.navn.da}</b>
-          <span>{p.under.da}</span>
-        </>
-      ) : (
-        p.navn.da
-      )}
+      {p.navn.da}
     </a>
   );
 }
@@ -195,7 +188,22 @@ export function TopBar({ tilbage }: { tilbage?: { href: string; label: string } 
           {gruppe(
             'traenere',
             <>
-              {liste(DATA.traenere, 'tb-liste')}
+              {DATA.omraader.map((o) => (
+                <Fragment key={o.id}>
+                  <div className="tb-omraade" id={`tb-omraade-${o.id}`}>
+                    {o.navn.da}
+                  </div>
+                  <ul className="tb-liste" aria-labelledby={`tb-omraade-${o.id}`}>
+                    {DATA.traenere
+                      .filter((p) => p.omraade === o.id)
+                      .map((p) => (
+                        <li key={p.id}>
+                          <Link p={p} valg={valgIPanel} />
+                        </li>
+                      ))}
+                  </ul>
+                </Fragment>
+              ))}
               <div className="tb-panel-fod">
                 <Link p={DATA.oversigt} klasse="tb-oversigt" valg={valgIPanel} />
               </div>
@@ -239,8 +247,15 @@ export function TopBar({ tilbage }: { tilbage?: { href: string; label: string } 
               <div className="tb-menu-titel" id="tb-menu-traenere">
                 {DATA.grupper.traenere.da}
               </div>
-              {DATA.traenere.map((p) => (
-                <Link key={p.id} p={p} valg={valgIMenu(p)} />
+              {DATA.omraader.map((o) => (
+                <Fragment key={o.id}>
+                  <div className="tb-omraade">{o.navn.da}</div>
+                  {DATA.traenere
+                    .filter((p) => p.omraade === o.id)
+                    .map((p) => (
+                      <Link key={p.id} p={p} valg={valgIMenu(p)} />
+                    ))}
+                </Fragment>
               ))}
               <Link p={DATA.oversigt} klasse="tb-oversigt" valg={valgIMenu(DATA.oversigt)} />
             </nav>
