@@ -25,6 +25,8 @@ Planen (17. nov.) og mock-up 5 og 6 er ikke helt enige, og nogle antagelser hold
 
 Skærm 5 (Spilnotat) og 6 (Aftenens læring) ligger i `docs/specs/design/v2a/` og er godkendt som retning; de skal rettes efter fund 1 og 5. **Mock-up 7 (Udvikling, `docs/specs/design/v2b/7-udvikling-v2b.html`, 12. dec.) viser kurver, årsagssøjler, træningsmærker og før/efter i tre tilstande; Mock-up 8 er ikke nødvendig, fordi Gem aftenen og Mine aftener er bygget i v2b-1. Tidligere stod: der mangler en skærm for Udvikling** (kurver, årsagsoptælling, træningsmærker) og en for "Gem aftenen" og "Mine aftener". De laves som mock-up 7 og 8 og godkendes af Frank, før del 3 bygges.
 
+**Hvor ligger data?** Kun i den enkelte besøgendes egen browser (`localStorage`, Gem aftenen) og i en kladde i `sessionStorage`, aldrig på serveren, aldrig i repoet. Ingen andre, heller ikke andre besøgende på sitet, kan se dem; de følger ikke med til en anden browser eller enhed uden Gem en kopi.
+
 ## Afgrænsning
 
 | Må ændres | Må ikke ændres |
@@ -109,7 +111,7 @@ For at holde gennemgangen overskuelig foreslås to PR'er (højst to grene ad gan
 
 1. Skal specen følge mock-up'en (fund 1), så "problem" og "bedre beslutning" bliver aftalefelterne og "Næste gang"?
 2. Er gruppeinddelingen i fund 5 rigtig (især at Systemfejl er Manglende systemaftale og Misforståelse, og at Matchpoint-taktik og Koncentration er "Andet")?
-3. **Pr. makker** (planens åbne spørgsmål 2): forslag er et valgfrit tekstfelt "Makker" pr. aften (fx "Karina"), kun gemt lokalt, ikke i udskrift eller mail, og et filter i Udvikling. Skal det med, eller er én samlet kurve nok?
+3. **Pr. makker** (planens åbne spørgsmål 2): forslag er et valgfrit tekstfelt "Makker" pr. aften (fx "Makker 1"; ingen navne er indbygget, fordi appen er åben for alle, og filterknapperne laves af de navne, den enkelte selv har skrevet), kun gemt lokalt, ikke i udskrift eller mail, og et filter i Udvikling. Skal det med, eller er én samlet kurve nok?
 4. Skal "Udvikling" vente (v2b-2), eller skal alt bygges i én PR?
 5. Er teksterne til startskærmen og privatlivsteksten (udkast ovenfor) i orden som udgangspunkt for din ordlyd?
 6. 2a-rettelsen: skal "Alle med mærker" være **præcis** de spil, "Vis alle" viser (spil 7 falder så ud af udskriftens valg), eller er det fint, at valget også tager spil med kun ekstra mærker?
