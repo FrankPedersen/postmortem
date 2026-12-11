@@ -23,7 +23,7 @@ Planen (17. nov.) og mock-up 5 og 6 er ikke helt enige, og nogle antagelser hold
 
 ## Mock-up
 
-Skærm 5 (Spilnotat) og 6 (Aftenens læring) ligger i `docs/specs/design/v2a/` og er godkendt som retning; de skal rettes efter fund 1 og 5. **Der mangler en skærm for Udvikling** (kurver, årsagsoptælling, træningsmærker) og en for "Gem aftenen" og "Mine aftener". De laves som mock-up 7 og 8 og godkendes af Frank, før del 3 bygges.
+Skærm 5 (Spilnotat) og 6 (Aftenens læring) ligger i `docs/specs/design/v2a/` og er godkendt som retning; de skal rettes efter fund 1 og 5. **Mock-up 7 (Udvikling, `docs/specs/design/v2b/7-udvikling-v2b.html`, 12. dec.) viser kurver, årsagssøjler, træningsmærker og før/efter i tre tilstande; Mock-up 8 er ikke nødvendig, fordi Gem aftenen og Mine aftener er bygget i v2b-1. Tidligere stod: der mangler en skærm for Udvikling** (kurver, årsagsoptælling, træningsmærker) og en for "Gem aftenen" og "Mine aftener". De laves som mock-up 7 og 8 og godkendes af Frank, før del 3 bygges.
 
 ## Afgrænsning
 
