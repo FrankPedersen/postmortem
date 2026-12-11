@@ -2580,3 +2580,264 @@ h1:focus {
     margin-top: auto;
   }
 }
+
+/* SPEC-postmortem-2b-spilnotater.md: spilnotatet, Gem aftenen, Aftenens læring og Mine aftener. */
+.notat-valg {
+  display: flex;
+  gap: 6px;
+}
+
+.notat-valg button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.notat-valg button[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--surface);
+}
+
+.notat-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notat-punkt {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+}
+
+.notat-hoved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.notat-nr {
+  font-weight: 700;
+}
+
+.notat-navn {
+  font-weight: 600;
+}
+
+.notat-resume {
+  flex: 1 1 100%;
+  color: var(--muted, #5b6068);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.notat-indhold {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.notat-radioer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.notat-radioer legend {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.notat-radioer label,
+.notat-afkryds {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.notat-radioer input,
+.notat-afkryds input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.notat-aarsager {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 4px 12px;
+}
+
+.notat-aarsager legend {
+  grid-column: 1 / -1;
+}
+
+.notat-forslag {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.notat-felt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notat-felt textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  font: inherit;
+  resize: vertical;
+}
+
+.notat-aftalefelter {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.notat-aftalefelter legend {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+@media (min-width: 600px) {
+  .notat-aftalefelter {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .notat-aftalefelter legend,
+  .notat-aftalefelter .notat-felt:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.notat-tjek ul {
+  margin: 4px 0 8px;
+  padding-left: 1.2rem;
+}
+
+.notat-bund {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.notat-naeste,
+.notat-bund .primaer {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  text-decoration: none;
+}
+
+.gem-aftenen .del-knapper {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 700px) {
+  .gem-aftenen .del-knapper {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.del-knap {
+  position: relative;
+}
+
+.del-knap input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.del-knap:focus-within {
+  outline: 3px solid var(--focus, #1a56db);
+  outline-offset: 2px;
+}
+
+.laering-liste,
+.laering-grupper,
+.aftener-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.laering-grupper,
+.aftener-liste {
+  padding-left: 0;
+  list-style: none;
+}
+
+.laering-tal {
+  margin-left: 6px;
+}
+
+.laering-2x2 {
+  border-collapse: collapse;
+}
+
+.laering-2x2 th,
+.laering-2x2 td {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.aftener-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+@media print {
+  .udskrift-aarsag.udfyldt::after {
+    display: none;
+  }
+
+  .udskrift-notat {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 10.5pt;
+  }
+
+  .udskrift-aftalefelter p {
+    margin: 0 0 1mm;
+  }
+}

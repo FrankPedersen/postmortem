@@ -8,6 +8,7 @@ import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
 import { Farver, Side, Sidefod, TopBar } from '../ui/Ramme';
 import type { Valg } from '../vaerd';
 import { DelAftenen } from './Del';
+import { GemAftenen } from './GemAftenen';
 import { Udskrift } from './Udskrift';
 import { VaerdKort } from './Vaerd';
 
@@ -82,6 +83,8 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
             <VaerdKort a={a} />
           </>
         )}
+
+        <GemAftenen a={a} />
 
         <section className="kort" aria-labelledby="h-faktorer">
           <div className="kort-hoved">

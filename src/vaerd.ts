@@ -7,6 +7,7 @@ import { dato, decimaler, kontrakt, medFortegn, opremsning, SYMBOL, tal } from '
 import { T } from './tekster';
 import type { Analyse, Benaevnelse, MeldeNiveau, MeldeSvar, Meldesamtale, Spil, VaerdMaerke } from './typer';
 import { FAKTORER } from './typer';
+import { naesteGangListe, naesteGang, type Noter, type Notat } from './notat';
 import { viSpillede } from './udledt';
 
 type Form = Analyse['turnering']['form'];
@@ -243,7 +244,22 @@ export function emne(a: Analyse): string {
  * procent, mærker og meldesamtalen kort med "Kommentar:" og to tomme linjer efter. Ingen navne: ved holdturnering står
  * bordet og retningen, ikke holdets navn.
  */
-export function gennemgang(a: Analyse, valg: Valg): string {
+/** Notatets linjer i mailen: "Beslutning: …", "Årsag: …", aftalefelterne og "Næste gang: …". Tomt uden notat. */
+export function notatLinjer(n: Notat | undefined): string[] {
+  const N = T.gennemgang.notat;
+  if (!n) return [];
+  const ud: string[] = [];
+  if (n.beslutning) ud.push(N.beslutning(T.notat.beslutningerKort[n.beslutning]));
+  if (n.aftale) ud.push(N.aftale(T.notat.aftaler[n.aftale].toLocaleLowerCase('da')));
+  if (n.aarsag) ud.push(N.aarsag(T.notat.aarsager[n.aarsag]));
+  if (n.melderMente?.trim()) ud.push(N.melderMente(n.melderMente.trim()));
+  if (n.makkerTroede?.trim()) ud.push(N.makkerTroede(n.makkerTroede.trim()));
+  if (n.nyAftale?.trim()) ud.push(N.nyAftale(n.nyAftale.trim()));
+  if (naesteGang(n)) ud.push(N.naesteGang(naesteGang(n)));
+  return ud;
+}
+
+export function gennemgang(a: Analyse, valg: Valg, noter: Noter = {}): string {
   const G = T.gennemgang;
   const form = a.turnering.form;
   const d = decimaler(form);
@@ -263,10 +279,13 @@ export function gennemgang(a: Analyse, valg: Valg): string {
     const m = vaerdMaerker(a, s).map((x, i) => (i === 0 ? x.tekst : småt(x.tekst)));
     if (m.length) linjer.push(m.join(' · '));
     if (s.spillet && s.meldesamtale) linjer.push(meldeKort(s.meldesamtale, form));
+    linjer.push(...notatLinjer(noter[s.nummer]));
     linjer.push(G.kommentar, '', '');
   }
   const uheldige = a.vaerdAtSePaa?.uheldige ?? [];
   if (valg === 'vaerd' && uheldige.length) linjer.push(G.uheldige(opremsning(uheldige.map(String))), '');
+  const læring = naesteGangListe(noter);
+  if (læring.length) linjer.push(G.naesteGangTitel, ...læring.map((p) => `- ${p.tekst} (spil ${p.spil})`), '');
   linjer.push(G.adresse);
   return linjer.join('\n');
 }
