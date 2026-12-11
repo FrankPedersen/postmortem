@@ -30,6 +30,18 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Vis færre',
   'Spørg hinanden',
   'Spørg hinanden:',
+  // SPEC-postmortem-2b-spilnotater.md: knapperne til notater, lager, eksport og import.
+  'Gem aftenen',
+  'Gem en kopi',
+  'Gem og næste spil',
+  'Næste punkt',
+  'Slet alt',
+  'Ja, slet alt',
+  'Fortryd',
+  'Kopiér aftalerne',
+  /^Overskriv dem\b/,
+  /^Slet aftenen\b/,
+  'Send til makker',
   // Den fælles topbjælkes knapper (../SPEC-navigation-og-layout.md, del 2), som på forsidens liste.
   'Åbn menuen',
   'Luk menuen',

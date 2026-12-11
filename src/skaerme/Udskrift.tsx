@@ -1,4 +1,6 @@
 import { dato, decimaler, kontrakt, kortene, medFortegn, opremsning, parKontrakt, tal } from '../format';
+import { noter as hentNoter } from '../lager-aftener';
+import { naesteGang, type Notat } from '../notat';
 import { T } from '../tekster';
 import type { Analyse, Plads, Spil } from '../typer';
 import { FAKTORER } from '../typer';
@@ -15,13 +17,14 @@ import { kortLinje, resultatTekst, spoergsmaal, vaerdMaerker, valgteSpil, type V
  */
 export function Udskrift({ a, valg }: { a: Analyse; valg: Valg }) {
   const spil = valgteSpil(a, valg);
+  const noter = hentNoter(a);
   const sider = 1 + spil.length;
   const top = T.udskrift.top(dato(a.turnering.dato), a.turnering.navn);
   return (
     <div className="udskrift" aria-hidden="true">
       <Forside a={a} valg={valg} spil={spil} top={top} sider={sider} />
       {spil.map((s, i) => (
-        <SpilSide key={s.nummer} a={a} s={s} top={top} side={i + 2} sider={sider} />
+        <SpilSide key={s.nummer} a={a} s={s} n={noter[s.nummer]} top={top} side={i + 2} sider={sider} />
       ))}
     </div>
   );
@@ -109,6 +112,8 @@ function Forside({ a, valg, spil, top, sider }: { a: Analyse; valg: Valg; spil: 
 }
 
 const PLADSER: Plads[] = ['N', 'W', 'E', 'S'];
+const BESLUTNINGER = ['rigtigGodt', 'rigtigDaarligt', 'forkertGodt', 'forkertDaarligt'] as const;
+const AFTALER = ['klar', 'uklar', 'ingen'] as const;
 
 function Haand({ s, p }: { s: Spil; p: Plads }) {
   return (
@@ -131,7 +136,7 @@ function Haand({ s, p }: { s: Spil; p: Plads }) {
   );
 }
 
-function SpilSide({ a, s, top, side, sider }: { a: Analyse; s: Spil; top: string; side: number; sider: number }) {
+function SpilSide({ a, s, n, top, side, sider }: { a: Analyse; s: Spil; n?: Notat; top: string; side: number; sider: number }) {
   const form = a.turnering.form;
   const d = decimaler(form);
   const m = s.spillet ? s.meldesamtale : null;
@@ -201,25 +206,35 @@ function SpilSide({ a, s, top, side, sider }: { a: Analyse; s: Spil; top: string
       <div className="udskrift-ramme">
         <div className="udskrift-valg">
           <strong>{T.udskrift.beslutning}</strong>{' '}
-          {T.udskrift.beslutninger.map((b) => (
+          {T.udskrift.beslutninger.map((b, i) => (
             <span key={b}>
-              {T.udskrift.boks} {b}{' '}
+              {n?.beslutning === BESLUTNINGER[i] ? T.udskrift.valgt : T.udskrift.boks} {b}{' '}
             </span>
           ))}
         </div>{' '}
         <div className="udskrift-valg">
           <strong>{T.udskrift.aftale}</strong>{' '}
-          {T.udskrift.aftaler.map((b) => (
+          {T.udskrift.aftaler.map((b, i) => (
             <span key={b}>
-              {T.udskrift.boks} {b}{' '}
+              {n?.aftale === AFTALER[i] ? T.udskrift.valgt : T.udskrift.boks} {b}{' '}
             </span>
           ))}
-          <span className="udskrift-aarsag">{T.udskrift.aarsag}</span>
+          <span className={`udskrift-aarsag${n?.aarsag ? ' udfyldt' : ''}`}>
+            {T.udskrift.aarsag}
+            {n?.aarsag ? ` ${T.notat.aarsager[n.aarsag]}` : ''}
+          </span>
         </div>
+        {n && (n.melderMente?.trim() || n.makkerTroede?.trim() || n.nyAftale?.trim()) && (
+          <div className="udskrift-valg udskrift-aftalefelter">
+            {n.melderMente?.trim() && <p>{T.gennemgang.notat.melderMente(n.melderMente.trim())}</p>}
+            {n.makkerTroede?.trim() && <p>{T.gennemgang.notat.makkerTroede(n.makkerTroede.trim())}</p>}
+            {n.nyAftale?.trim() && <p>{T.gennemgang.notat.nyAftale(n.nyAftale.trim())}</p>}
+          </div>
+        )}
       </div>{' '}
       <div className="udskrift-aftale">
         <strong>{T.udskrift.naesteGang}</strong>
-        <div className="udskrift-linjer" />
+        {naesteGang(n) ? <p className="udskrift-notat">{naesteGang(n)}</p> : <div className="udskrift-linjer" />}
       </div>{' '}
       <div className="udskrift-kommentarer">
         <strong>{T.udskrift.kommentarer}</strong>

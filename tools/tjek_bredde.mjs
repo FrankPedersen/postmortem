@@ -337,6 +337,18 @@ try {
       await gåTil('#/mail');
       const mail = await mål(`mailen, ${navn}`);
       tjek(mail.h1 === 'Aftenen til makker', `${bredde} px, mailen, ${navn}: overskriften er "Aftenen til makker"`, mail.h1);
+      // SPEC-postmortem-2b-spilnotater.md: aftenens læring, mine aftener og spilnotatets fem punkter (alle åbnet i tur).
+      await gåTil('#/laering');
+      await mål(`aftenens læring, ${navn}`);
+      await gåTil('#/aftener');
+      await mål(`mine aftener, ${navn}`);
+      await gåTil(`#/spil/${INFO_SPIL[navn]}`);
+      for (let i = 0; i < 5; i++) {
+        await kør(`document.querySelectorAll('.notat-hoved')[${i}]?.click(); true`);
+        await vent(30);
+        if (i === 2) await kør(`[...document.querySelectorAll('.notat-radioer label')].find((l) => l.textContent.includes('Uklar aftale'))?.click(); true`);
+        await mål(`notatet, punkt ${i + 1}, ${navn}`);
+      }
       // ⓘ ved "Hvor gik pointene?" i analysevinduet (Franks svar 17. nov. 2026).
       await gåTil(`#/spil/${INFO_SPIL[navn]}`);
       await tjekInfo(bredde, `analysevinduet, ${navn}, spil ${INFO_SPIL[navn]}`, svar.turnering.form);

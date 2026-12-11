@@ -1,4 +1,5 @@
 import { useState, type MouseEvent } from 'react';
+import { noter } from '../lager-aftener';
 import { T } from '../tekster';
 import type { Analyse } from '../typer';
 import { Side, Sidefod, TopBar } from '../ui/Ramme';
@@ -14,7 +15,7 @@ export function Mail({ svar }: { svar: Analyse }) {
   const a = svar;
   const [valg, setValg] = useState<Valg>('vaerd');
   const [status, setStatus] = useState('');
-  const tekst = gennemgang(a, valg);
+  const tekst = gennemgang(a, valg, noter(a));
   const titel = emne(a);
   const mailto = `mailto:?subject=${encodeURIComponent(titel)}&body=${encodeURIComponent(T.mail.krop)}`;
 

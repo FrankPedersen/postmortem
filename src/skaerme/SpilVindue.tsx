@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { decimaler, kontrakt, kort, medFortegn, parKontrakt, tal } from '../format';
 import { T } from '../tekster';
 import type { Analyse, Benaevnelse, Plads, Spil } from '../typer';
@@ -6,6 +7,7 @@ import { Bridgebord } from '../ui/Bridgebord';
 import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
 import { Farver, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { MeldesamtaleKort } from './Meldesamtale';
+import { NotatKort } from './Notat';
 import { Raad } from './Raad';
 
 const KOLONNER: [Benaevnelse, string][] = [['C', '♣'], ['D', '♦'], ['H', '♥'], ['S', '♠'], ['NT', 'NT']];
@@ -86,6 +88,7 @@ function SpilFaktorer({ a, s }: { a: Analyse; s: Spil }) {
 /** Skærm 4, analysevinduet (`#/spil/<nr>`). */
 export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) {
   const a = svar;
+  const [dyb, setDyb] = useState(false);
   const i = a.spil.findIndex((x) => x.nummer === nummer);
   const s = a.spil[i];
   const forrige = a.spil[i - 1];
@@ -252,6 +255,9 @@ export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) 
             <p className="note fod-note">{T.spil.note}</p>
           </div>
         </div>
+
+        {/* SPEC-postmortem-2b: spilnotatet (mock-up 5). */}
+        <NotatKort key={`notat-${s.nummer}`} a={a} s={s} dyb={dyb} setDyb={setDyb} />
       </Side>
       <Sidefod />
     </>

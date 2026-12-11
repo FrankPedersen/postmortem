@@ -1,6 +1,6 @@
 # SPEC – Post Mortem v2b: spilnotater, gem aftenen og udvikling
 
-11. december 2026 · repo `postmortem` · gren `spilnotater`, tag før: `v-foer-spilnotater`. **Udkast til Franks gennemgang; intet er bygget.** Planen er `PLAN-postmortem-v2.md` (i `Kontraktbridge\claude\`), opgave P i `PLAN-aabne-opgaver.md`. Model: Sonnet, medium effort.
+11. december 2026 · repo `postmortem` · gren `spilnotater`, tag før: `v-foer-spilnotater`. **v2b-1 er bygget og venter på Franks "godkendt"** (PR på grenen `spilnotater`); v2b-2 (Udvikling) venter på mock-up 7 og 8. Planen er `PLAN-postmortem-v2.md` (i `Kontraktbridge\claude\`), opgave P i `PLAN-aabne-opgaver.md`. Model: Sonnet, medium effort.
 
 ## Formål
 
@@ -118,4 +118,15 @@ For at holde gennemgangen overskuelig foreslås to PR'er (højst to grene ad gan
 
 ## Afklaret
 
-(udfyldes af Claude Code. Tokenforbruget skrives i fire tal: nye input, skrevet til cachen, læst fra cachen og output.)
+**Status (11. december 2026):** v2b-1 bygget af Claude (Sonnet) på grenen `spilnotater`; tag før: `v-foer-spilnotater` (lokalt tag på `main`, `f652777`). Franks valg på kortet 11. dec.: "Byg v2b-1 med mine anbefalinger", så specens anbefalinger er fulgt i alle seks spørgsmål. `npm test` er grøn (168 tests, heraf 16 nye i `src/test/notat.test.tsx`), og `tools/tjek_bredde.mjs` (nu også med Aftenens læring, Mine aftener og notatets fem punkter ved 320, 390 og 1280 px) og `tools/tjek_udskrift.mjs` er grønne i Chrome. Skærmbilleder af de nye skærme er ikke set med øjnene; kun målt.
+
+**Valg undervejs (kan ændres i et ord):**
+- **Faktorerne gemmes som procentpoint af aftenens top** (faktor ÷ `resultat.top` × 100, ét tal pr. aften) og pr. spil af spillets top; ved holdturnering rå imp. Det er mere præcist end "pr. spil" i fund 2, fordi parpointene i `resultat.top` er summen for hele aftenen.
+- **Notater skrevet før "Gem aftenen"** ligger i sessionStorage (kladde) og flyttes til lageret ved Gem aftenen; efter første gem skrives de direkte i lageret. Appen gemmer altså kun det, brugeren har trykket på. Autogem sker ved hvert tastetryk (ingen forsinkelse), fordi lageret er lokalt og småt.
+- **"Alle aftaler"** er et afsnit på siden Mine aftener (`#/aftener`), ikke en egen side; knappen på Aftenens læring fører derhen. "Send til makker" fører til `#/mail`, hvor notaterne nu står under hvert spil, og hvor "NÆSTE GANG GØR VI …" står til sidst.
+- **Aftenens læring:** "De 3 vigtigste" er de tre første i rækkefølgen stjerne, forkert beslutning med dårligt resultat, resten; "Øvrige" viser resten.
+- **Mark "ikke færdigt"** i en spilliste (specens afsnit 1, sidste punkt) er ikke bygget; Læring tæller kun notater med indhold.
+- **Spørgsmål 3 (pr. makker)** hører til v2b-2 sammen med Udvikling og er ikke bygget. **Spørgsmål 6 (2a-rettelsen "Alle med mærker")** er ikke taget med, fordi svaret ikke er givet; mail og udskrift er uændrede for aftener uden notater (referencen `mail-3287.txt` består).
+- **Tekster:** startskærmens lagringstekst er ændret til en første ordlyd, der siger, at appen kun gemmer det, brugeren trykker på. **Privatlivsteksten ligger ikke i dette repo** (den er på Forside) og er ikke rettet; Franks ordlyd mangler.
+- `navigator.storage.persist()` kaldes ved Gem aftenen, hvor det findes; svaret bruges ikke.
+- Tokenforbrug er ikke målt i denne session (kørt som cloud-tråd).
