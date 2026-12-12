@@ -22,7 +22,7 @@ En Azure Function, der tager et link fra resultater.bridge.dk og svarer med alt,
 - **Holdturnering:** `multihold_bordresultater.php` (spil, hænder via Bridge Solver-linket, kontrakt, spilfører, udspil, stik og score ved alle borde). Linket siger ikke, hvilket hold der er brugerens, så svaret har en liste over holdene, og appen spørger (felt `vaelg`), før analysen vises. Et andet kald med `{ "url": "…", "hold": "<id>" }` giver analysen for det hold.
 - **Parturnering:** `personligt_regnskab.php` (parret fra `pairno`). Hænderne hentes fra kortfordelingen og feltets resultater fra spilresultaterne for samme turnering og sektion; funktionen bygger de adresser selv ud fra `filename`, `tournament` og `section`. De gemte sider fra turnering 452 (`personligt-regnskab-452.html`, `kortfordeling-452.html`, `spilresultater-452.html`) er testdata.
 - Andre sidetyper (scoresheet, startliste osv.) giver 400 med "Brug Bordresultater eller Personligt regnskab".
-- Fejl fra bridge.dk (timeout, 5xx) giver 502 med "bridge.dk svarer ikke lige nu". En side uden spil giver 422 med "Siden har ingen spil".
+- Fejl fra bridge.dk (timeout efter 35 sekunder pr. side, 5xx) giver 502 med "bridge.dk svarer ikke lige nu". En side uden spil giver 422 med "Siden har ingen spil".
 - XML-filen kan ikke hentes (afprøvningen); HTML'en læses.
 
 ## Beregningen pr. spil

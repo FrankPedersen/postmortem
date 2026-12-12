@@ -4,7 +4,7 @@ import urllib.parse
 import urllib.request
 
 VAERT = 'resultater.bridge.dk'
-TIDSGRAENSE = 15  # sekunder pr. side
+TIDSGRAENSE = 35  # sekunder pr. side; en analyse henter op til tre sider efter hinanden og skal nå under functionTimeout (host.json)
 
 
 class IkkeBridgeDk(ValueError):
