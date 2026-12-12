@@ -81,15 +81,19 @@ Beregningen bruger `endplay` (DDS) som `linje.py`; kortene i svaret følger de s
 - **v2c-1 (`api/`):** funktionen, egen tæller, tests, `SVAR.md`. Frank udruller med zip, før appen bruger den.
 - **v2c-2 (appen):** mock-up 9, tast og resultat, notat, udskrift og mail, tekster.
 
-## Spørgsmål til Frank
+## Franks svar (12. december 2026)
 
-1. Er claim-løsningen i punkt 1 i orden (N regnes af bridge.dk's stik, og et claim er nok)?
-2. Skal Spilføring og Modspil for spil med tastet forløb **erstatte** v1's tal (summen er uændret), eller skal v1's tal blive stående og det nye vises ved siden af uden at ændre faktorerne? Planen siger "regnet for det faktiske forløb"; jeg anbefaler at erstatte og vise v1's opdeling som en lille linje.
-3. Skal tastningen have en egen tæller i grænsen (10 pr. 10 minutter), som i punkt 6?
-4. Er to PR'er i orden, med dig som udruller funktionen med zip imellem?
-5. Er det rigtigt, at forløbet gemmes i notatet, når aftenen gemmes (punkt 9)?
-6. Skal jeg lave mock-up 9 først (anbefalet), eller bygge funktionen (v2c-1) først og mock-up'en imens?
+1. **Claim:** ja. Tilføjelse: ved et claim efter stik k går `stik − vₖ` (fejl i de utastede stik) til **Held og uheld** (utastet slutspil), så teleskopsummen og aftenens point og procent stadig går op, uden at Spilføring eller Modspil får point for de utastede stik.
+2. **Faktorer:** ja, Spilføring og Modspil for spil med tastet forløb erstatter v1's tal, og v1's opdeling vises som en lille linje. Udspillet: `v₀` er altid defineret efter udspillet (appen forhåndsudfylder udspillet, når det er kendt), så udspillet ikke flytter point mellem Udspil og Spilføring/Modspil.
+3. **Egen tæller:** ja, 10 pr. 10 minutter. Ydelse: ingen unødige DDS-kald for tvungne kort (ét kort i farven, 13. stik, og overgangen fra stikkets 4. kort til næste stiks 1. kort). `holdt` returneres kun, når kortet kostede stik (`kostede > 0`), eller når kun ét valg holdt tallet.
+4. **To PR'er:** ja. v2c-1 (`api/`) først; Frank udruller med zip (`api/DEPLOY-kortforloeb.md`), før v2c-2 flettes.
+5. **Forløbet gemmes i notatet** ved Gem aftenen: ja.
+6. **Rækkefølge:** mock-up 9 først, til Franks godkendelse, før appen (v2c-2) bygges.
 
 ## Afklaret
 
-(udfyldes af Claude Code. Tokenforbruget skrives i fire tal: nye input, skrevet til cachen, læst fra cachen og output.)
+- **v2c-1 bygget** (`api/postmortem/kortforloeb.py`, route `kortforloeb` i `function_app.py`, `SVAR.md`, `tests/test_kortforloeb.py`, `api/DEPLOY-kortforloeb.md`).
+- **Tid:** et helt spil (52 kort) regnes på 0,02 til 0,2 sekunder i cloud-containeren (tre tilfældigt spillede spil), fordi tvungne kort ikke regnes og DDS er hurtig midt i spillet. Tidsgrænsen er 25 sekunder (`TidenUde` giver 503). Kaldet deles derfor ikke pr. stik.
+- **Test af tal:** `dd` efter hvert af de 52 kort holdes op mod DDS direkte (endplay) og egne stikvindere på tre tilfældige spil med tilfældigt lovligt forløb, og bedste linje fra `helespil.pbn` giver `v0 = Med` og ingen kostede stik. De tilfældige spil er syntetiske (ingen navne), ikke anonymiserede sider fra bridge.dk: en tastet kamp fra bridge.dk findes ikke i testmappen, fordi siderne kun har udspillet og ikke det fulde forløb.
+- **Ikke gjort:** udrulning (Franks godkendelse), live-kald mod Azure, og `slutloeser.py`-sammenligning af de sidste seks stik (DDS selv er facit, og `slutloeser.py` er allerede holdt op mod DDS i 1b).
+- **Tokenforbrug:** ikke målt.

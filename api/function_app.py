@@ -1,4 +1,4 @@
-"""Azure Function `POST /api/analyse` (Python v2-programmeringsmodellen). Al logik ligger i pakken `postmortem`.
+"""Azure Functions `POST /api/analyse` og `POST /api/kortforloeb` (Python v2-programmeringsmodellen). Al logik ligger i pakken `postmortem`.
 
 Anonym som kontakt-API'et; CORS sættes i Function App'ens platformsindstillinger. Loggen har kun sidetype, status,
 antal spil og tid, aldrig navne og aldrig IP-adresser eller deres hash. Timer-funktionen `slet_ip_vinduer` rydder op i
@@ -14,6 +14,8 @@ import azure.functions as func
 
 from postmortem import cache as cache_modul
 from postmortem import graense as graense_modul
+from postmortem import kortforloeb as kort_modul
+from postmortem.slutloeser import TidenUde
 from postmortem.analyse import analyser
 from postmortem.hent import hent_side
 
@@ -98,6 +100,52 @@ def analyse(req: func.HttpRequest) -> func.HttpResponse:
     logging.info('postmortem: %s %s, %d spil, %.1f s', status, sidetype, len(ud.get('spil', [])),
                  time.perf_counter() - start)
     return svar(status, ud)
+
+
+@app.route(route='kortforloeb', methods=['POST'])
+def kortforloeb(req: func.HttpRequest) -> func.HttpResponse:
+    """Kort for kort (SPEC-postmortem-2c-kort-for-kort.md): hele det tastede forløb i ét kald, med egen tæller pr. IP
+    (samme tabel, anden nøgle, så den ikke tager af analyserne). Loggen har kun status, antal kort og tid."""
+    start = time.perf_counter()
+    raa = req.get_body() or b''
+    if len(raa) > MAKS_KROP:
+        return svar(413, {'fejl': 'Forespørgslen er for stor'})
+    try:
+        krop = json.loads(raa.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        krop = None
+    try:
+        noegle = kort_modul.noegle(krop)
+    except kort_modul.Ugyldigt as e:
+        return svar(400, {'fejl': str(e)})
+    antal = len(krop['forloeb'])
+    c = cache()
+    fundet = c.get(noegle)
+    if fundet is not None:
+        logging.info('postmortem: 200 kortforloeb, %d kort, cache, %.1f s', antal, time.perf_counter() - start)
+        return svar(200, fundet)
+    ip = klient_ip(req)
+    if ip:
+        g = graensen()
+        if g is None:
+            logging.warning('postmortem: graensen er slået fra (IP_HASH_KEY eller lageret mangler)')
+        else:
+            vent = graense_modul.IpGraense(g.tabel, g.noegle + b'|kortforloeb', g.maks, g.ur).tillad(ip)
+            if vent is not None:
+                logging.info('postmortem: 429 graense kortforloeb')
+                ud = svar(429, {'fejl': FOR_MANGE})
+                ud.headers['Retry-After'] = str(vent)
+                return ud
+    try:
+        ud = kort_modul.regn(krop)
+    except kort_modul.Ugyldigt as e:
+        return svar(400, {'fejl': str(e)})
+    except TidenUde:
+        logging.warning('postmortem: 503 kortforloeb, %d kort, tiden var ude', antal)
+        return svar(503, {'fejl': 'Beregningen tog for lang tid. Prøv igen om lidt.'})
+    c.set(noegle, ud)
+    logging.info('postmortem: 200 kortforloeb, %d kort, %.1f s', antal, time.perf_counter() - start)
+    return svar(200, ud)
 
 
 @app.timer_trigger(schedule='0 */5 * * * *', arg_name='timer', run_on_startup=False, use_monitor=False)

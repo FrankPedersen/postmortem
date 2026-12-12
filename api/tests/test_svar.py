@@ -13,7 +13,7 @@ def felter():
     ud = {}
     for afsnit in re.split(r'^### ', tekst, flags=re.M)[1:]:
         navn = afsnit.split('\n', 1)[0].strip()
-        ud[navn] = set(re.findall(r'^\| `([A-Za-z]+)` \|', afsnit, re.M))
+        ud[navn] = set(re.findall(r'^\| `([A-Za-z0-9]+)` \|', afsnit, re.M))
     return ud
 
 
