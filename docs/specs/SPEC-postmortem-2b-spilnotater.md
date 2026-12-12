@@ -109,7 +109,7 @@ For at holde gennemgangen overskuelig foreslås to PR'er (højst to grene ad gan
 
 1. Skal specen følge mock-up'en (fund 1), så "problem" og "bedre beslutning" bliver aftalefelterne og "Næste gang"?
 2. Er gruppeinddelingen i fund 5 rigtig (især at Systemfejl er Manglende systemaftale og Misforståelse, og at Matchpoint-taktik og Koncentration er "Andet")?
-3. **Pr. makker** (planens åbne spørgsmål 2): forslag er et valgfrit tekstfelt "Makker" pr. aften (fx "Karina"), kun gemt lokalt, ikke i udskrift eller mail, og et filter i Udvikling. Skal det med, eller er én samlet kurve nok?
+3. **Pr. makker** (planens åbne spørgsmål 2): forslag er et valgfrit tekstfelt "Makker" pr. aften (fx "Makker 1"), kun gemt lokalt, ikke i udskrift eller mail, og et filter i Udvikling. Skal det med, eller er én samlet kurve nok?
 4. Skal "Udvikling" vente (v2b-2), eller skal alt bygges i én PR?
 5. Er teksterne til startskærmen og privatlivsteksten (udkast ovenfor) i orden som udgangspunkt for din ordlyd?
 6. 2a-rettelsen: skal "Alle med mærker" være **præcis** de spil, "Vis alle" viser (spil 7 falder så ud af udskriftens valg), eller er det fint, at valget også tager spil med kun ekstra mærker?
