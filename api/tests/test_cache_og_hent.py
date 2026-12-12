@@ -81,3 +81,13 @@ def test_funktionen_svarer_med_json(monkeypatch):
 def test_funktionen_afviser_ugyldig_krop(monkeypatch):
     assert kald(None, monkeypatch, raa=b'ikke json') == (400, {'fejl': 'Det er ikke et link fra resultater.bridge.dk'})
     assert kald(None, monkeypatch, raa=b'{"url": "' + b'x' * 5000 + b'"}') == (413, {'fejl': 'Forespørgslen er for stor'})
+
+
+def test_tidsgraensen_pr_side_er_stor_nok_til_en_langsom_bridge_dk_men_tre_sider_naar_under_funktionens_graense():
+    import json
+    from conftest import API
+    from postmortem import hent
+    host = json.loads((API / 'host.json').read_text(encoding='utf-8'))['functionTimeout']
+    t, m, s = (int(x) for x in host.split(':'))
+    assert hent.TIDSGRAENSE >= 30
+    assert 3 * hent.TIDSGRAENSE < t * 3600 + m * 60 + s
