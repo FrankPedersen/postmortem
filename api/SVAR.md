@@ -378,3 +378,59 @@ Samme felter for `udgang` og `slem`.
 | --- | --- | --- |
 | `spilfoerer` | tekst eller null | `jer`, når par-kontrakten spilles af parret, `modparten` ellers; null, når par er pas |
 | `kontrakter` | liste | par-kontrakterne uden side og resultat, fx `["6NT"]` eller `["4SX"]` |
+
+## Kort for kort (v2c): `POST /api/kortforloeb`
+
+Hele det tastede forløb i ét kald, fra udspillet og frem. Brugeren taster kortene i appen; funktionen får hænderne, kontrakten, forløbet og spilførersidens stik i alt fra bridge.dk.
+
+```json
+{ "haender": { "N": "KJ74.J8.AKJ5.AQ6", "E": "A.AQT94.82.KT932", "S": "Q532.763.T93.875", "W": "T986.K52.Q764.J4" },
+  "trumf": "H", "spilfoerer": "S", "forloeb": ["HK", "H8", "HT", "H3"], "stik": 9 }
+```
+
+`forloeb` er 4 til 52 kort (farve og rang, `T` for 10): enten hele spillet eller hele stik, hvor resten er et claim, som `stik` giver. Fejl er 400 (kroppen, ulovligt kort eller kort der ikke findes, stoppet midt i et stik, `stik` kan ikke nås), 413 (over 4 kB), 429 (egen tæller, 10 pr. IP pr. 10 minutter i samme tabel og med samme vinduer som analysen, men en anden nøgle; samme forløb fra cachen tæller ikke) og 503 (DDS brugte for lang tid).
+
+Værdierne er spilførersidens stik i alt. Teleskopsummen: `ddFoer + sum.udspil + sum.forloeb + sum.differens = slut`.
+
+### kortforloeb-svar
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `dd` | liste | stik til spilførersiden efter 0, 1, 2 … kort; `dd[0]` er `ddFoer` og `dd[1]` er `v0` |
+| `ddFoer` | tal | værdien før udspillet |
+| `v0` | tal | værdien efter udspillet |
+| `kort` | liste | ét objekt pr. tastet kort |
+| `stikTaget` | tal | stik til spilførersiden i det tastede forløb |
+| `slut` | tal | `stik` fra bridge.dk |
+| `claim` | objekt eller null | sat, når forløbet stopper før kort 52 |
+| `sum` | objekt | leddene i teleskopsummen |
+
+### kortforloeb.kort[]
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `nr` | tal | kortets nummer i forløbet, fra 1 |
+| `stik` | tal | stikkets nummer |
+| `plads` | tekst | den, der spillede kortet |
+| `kort` | tekst | kortet |
+| `delta` | tal | ændringen i spilførersidens stik; 0 eller mindre for spilførersidens kort, 0 eller mere for modpartens |
+| `kostede` | tal | stik, kortet kostede siden, der spillede det (`abs(delta)`) |
+| `holdt` | liste | kortene, der holdt tallet; står kun når kortet kostede et stik, eller når kun ét valg holdt tallet |
+
+### kortforloeb.claim
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `efterStik` | tal | antal tastede stik |
+| `vaerdi` | tal | værdien efter det sidste tastede kort |
+| `rest` | tal | stik, spilførersiden får af resten (`stik` fra bridge.dk minus de tagne) |
+| `differens` | tal | `slut − vaerdi`: hører til Held og uheld (utastet slutspil) |
+
+### kortforloeb.sum
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `udspil` | tal | udspillets ændring (udspilseffekten fra v1, ikke spilføring eller modspil) |
+| `forloeb` | tal | summen af `delta` for kort 2 og frem |
+| `differens` | tal | 0 ved hele spil, ellers `claim.differens` |
+| `slut` | tal | `stik` fra bridge.dk |
