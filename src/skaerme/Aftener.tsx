@@ -73,6 +73,10 @@ export function Aftener({ tilbage }: { tilbage: string }) {
           )}
         </section>
 
+        <a className="del-knap" href="#/udvikling">
+          {A.udvikling}
+        </a>
+
         <section className="kort" aria-labelledby="h-kopi">
           <h2 id="h-kopi">{A.kopiTitel}</h2>
           <div className="del-knapper">

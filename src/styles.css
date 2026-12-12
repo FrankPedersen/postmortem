@@ -2841,3 +2841,185 @@ h1:focus {
     margin: 0 0 1mm;
   }
 }
+
+/* SPEC-postmortem-2b-spilnotater.md, del 3: Udvikling. */
+.kun-skaermlaeser {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.udv-filtre {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--text);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.kurve {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kurve-hoved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.kurve svg {
+  max-width: 460px;
+}
+
+.soejler,
+.traening-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soejler li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.soejle {
+  display: flex;
+  border: 1px solid #1a1a1a;
+  border-right: 0;
+}
+
+.soejle span {
+  padding: 6px 0;
+  border-right: 1px solid #1a1a1a;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.soejle-forklaring {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.soejle-prik {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border: 1px solid #1a1a1a;
+  vertical-align: -2px;
+}
+
+.traening-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.traening-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.traening-form input,
+.traening-form select,
+.gem-aftenen .notat-felt input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  font: inherit;
+}
+
+.traening-knapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.traening-knapper button {
+  min-height: 48px;
+}
+
+.foer-efter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--bg, #f2f3f4);
+}
+
+.foer-efter table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.foer-efter th,
+.foer-efter td {
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.udv-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.foer-efter table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.foer-efter th,
+.foer-efter td {
+  padding: 4px 4px;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.foer-efter thead td,
+.foer-efter tbody th {
+  width: 26%;
+}

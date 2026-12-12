@@ -7,9 +7,10 @@ import { Holdvalg } from './skaerme/Holdvalg';
 import { Laering } from './skaerme/Laering';
 import { Mail } from './skaerme/Mail';
 import { SpilVindue } from './skaerme/SpilVindue';
+import { Udvikling } from './skaerme/Udvikling';
 import { Start } from './skaerme/Start';
 
-type Rute = { side: 'start' } | { side: 'hold' } | { side: 'aften' } | { side: 'mail' } | { side: 'laering' } | { side: 'aftener' } | { side: 'spil'; nummer: number };
+type Rute = { side: 'start' } | { side: 'hold' } | { side: 'aften' } | { side: 'mail' } | { side: 'laering' } | { side: 'aftener' } | { side: 'udvikling' } | { side: 'spil'; nummer: number };
 
 /**
  * Adresserne: `#/` start, `#/hold` valg af hold, `#/aften` oversigten, `#/mail` vinduet til mailen, `#/laering` aftenens læring og `#/aftener` mine aftener
@@ -22,6 +23,7 @@ export function læsRute(hash: string): Rute {
   if (h === '/mail') return { side: 'mail' };
   if (h === '/laering') return { side: 'laering' };
   if (h === '/aftener') return { side: 'aftener' };
+  if (h === '/udvikling') return { side: 'udvikling' };
   const m = /^\/spil\/(\d+)$/.exec(h);
   if (m) return { side: 'spil', nummer: Number(m[1]) };
   return { side: 'start' };
@@ -89,6 +91,8 @@ export function App() {
       return <Mail svar={svar!} />;
     case 'laering':
       return <Laering svar={svar!} />;
+    case 'udvikling':
+      return <Udvikling tilbage={svar ? '#/aften' : '#/'} />;
     case 'aftener':
       return <Aftener tilbage={svar ? '#/aften' : '#/'} />;
     case 'spil':

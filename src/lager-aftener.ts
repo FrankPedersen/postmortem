@@ -35,29 +35,43 @@ export interface GemtAften {
   spil: GemtSpil[];
   noter: Noter;
   gemt: string;
+  /** Makkerens navn, som brugeren selv har skrevet (valgfrit); kun i denne browser, aldrig i udskrift eller mail. */
+  makker?: string;
+}
+
+/** Et træningsmærke: datoen (ÅÅÅÅ-MM-DD), hvor en træning blev taget i brug, og hvad den hedder. */
+export interface Traening {
+  dato: string;
+  navn: string;
 }
 
 export interface Eksport {
   app: 'postmortem';
   version: number;
   aftener: GemtAften[];
+  traening?: Traening[];
 }
 
 type Lager = Record<string, GemtAften>;
 
-function læs(): Lager {
+function læsHele(): { aftener: Lager; traening: Traening[] } {
   try {
     const l = JSON.parse(localStorage.getItem(LAGER_NOEGLE) ?? 'null');
-    return l && typeof l === 'object' && l.version === VERSION && l.aftener ? (l.aftener as Lager) : {};
+    if (l && typeof l === 'object' && l.version === VERSION && l.aftener) {
+      return { aftener: l.aftener as Lager, traening: Array.isArray(l.traening) ? (l.traening as Traening[]) : [] };
+    }
   } catch {
-    return {};
+    // Ingen læsbar kopi.
   }
+  return { aftener: {}, traening: [] };
 }
 
+const læs = (): Lager => læsHele().aftener;
+
 /** Skriver lageret; falsk, når det er fuldt eller blokeret (privat vindue), og intet er ændret. */
-function skriv(aftener: Lager): boolean {
+function skriv(aftener: Lager, traening: Traening[] = læsHele().traening): boolean {
   try {
-    localStorage.setItem(LAGER_NOEGLE, JSON.stringify({ version: VERSION, aftener }));
+    localStorage.setItem(LAGER_NOEGLE, JSON.stringify({ version: VERSION, aftener, traening }));
     return true;
   } catch {
     return false;
@@ -113,6 +127,9 @@ export const aftener = (): GemtAften[] => Object.values(læs()).sort((x, y) => y
 
 export const erGemt = (a: Analyse): boolean => aftenNoegle(a) in læs();
 
+/** Makkeren, som brugeren har skrevet ved den gemte aften (tom, hvis intet). */
+export const makkerVedAften = (a: Analyse): string => læs()[aftenNoegle(a)]?.makker ?? '';
+
 /** Notaterne til aftenen: fra lageret, hvis aftenen er gemt, ellers fra kladden. */
 export function noter(a: Analyse): Noter {
   const n = aftenNoegle(a);
@@ -135,10 +152,14 @@ export function gemNotat(a: Analyse, spil: number, notat: Noter[number]): void {
 }
 
 /** "Gem aftenen": tal og notater i lageret. Gemmes igen, overskrives aftenen. Falsk, hvis lageret ikke kan skrives. */
-export function gemAftenen(a: Analyse): boolean {
+export function gemAftenen(a: Analyse, makker?: string): boolean {
   const l = læs();
   const r = resume(a);
-  const ok = skriv({ ...l, [r.noegle]: { ...r, noter: l[r.noegle]?.noter ?? læsKladde()[r.noegle] ?? {}, gemt: new Date().toISOString() } });
+  const navn = (makker ?? l[r.noegle]?.makker ?? '').trim();
+  const ok = skriv({
+    ...l,
+    [r.noegle]: { ...r, noter: l[r.noegle]?.noter ?? læsKladde()[r.noegle] ?? {}, gemt: new Date().toISOString(), ...(navn ? { makker: navn } : {}) },
+  });
   if (ok && typeof navigator !== 'undefined' && navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   return ok;
 }
@@ -147,6 +168,24 @@ export function sletAften(noegle: string): void {
   const l = læs();
   delete l[noegle];
   skriv(l);
+}
+
+// Træningsmærker
+
+export const traeningsmaerker = (): Traening[] => [...læsHele().traening].sort((x, y) => x.dato.localeCompare(y.dato));
+
+/** Tilføjer et mærke; falsk ved ugyldig dato eller tomt navn eller når lageret ikke kan skrives. */
+export function tilfoejTraening(t: Traening): boolean {
+  const navn = t.navn.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(t.dato) || !navn) return false;
+  const h = læsHele();
+  if (h.traening.some((x) => x.dato === t.dato && x.navn === navn)) return true;
+  return skriv(h.aftener, [...h.traening, { dato: t.dato, navn }]);
+}
+
+export function fjernTraening(t: Traening): void {
+  const h = læsHele();
+  skriv(h.aftener, h.traening.filter((x) => !(x.dato === t.dato && x.navn === t.navn)));
 }
 
 /** "Slet alt": lager og kladde. */
@@ -162,7 +201,7 @@ export function sletAlt(): void {
 // Eksport og import (JSON)
 
 export function eksporter(): string {
-  const e: Eksport = { app: 'postmortem', version: VERSION, aftener: aftener() };
+  const e: Eksport = { app: 'postmortem', version: VERSION, aftener: aftener(), traening: traeningsmaerker() };
   return JSON.stringify(e, null, 2);
 }
 
@@ -180,6 +219,7 @@ function gyldigAften(x: unknown): x is GemtAften {
     (o.form === 'par' || o.form === 'hold') &&
     erTal(o.antalSpil) &&
     erFaktorer(o.faktorer) &&
+    (o.makker === undefined || typeof o.makker === 'string') &&
     Array.isArray(o.spil) &&
     !!o.noter &&
     typeof o.noter === 'object'
@@ -200,7 +240,8 @@ export function importer(tekst: string, overskriv: boolean): ImportSvar {
     return { ok: false };
   }
   if (!e || e.app !== 'postmortem' || e.version !== VERSION || !Array.isArray(e.aftener) || !e.aftener.every(gyldigAften)) return { ok: false };
-  const l = læs();
+  const h = læsHele();
+  const l = h.aftener;
   const findes = e.aftener.filter((x) => x.noegle in l).map((x) => x.noegle);
   let nye = 0;
   for (const x of e.aftener) {
@@ -208,7 +249,13 @@ export function importer(tekst: string, overskriv: boolean): ImportSvar {
     if (!(x.noegle in l)) nye++;
     l[x.noegle] = x;
   }
-  return skriv(l) ? { ok: true, nye, findes } : { ok: false };
+  const mærker = [...h.traening];
+  for (const t of Array.isArray(e.traening) ? e.traening : []) {
+    if (t && typeof t.dato === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.dato) && typeof t.navn === 'string' && t.navn.trim() && !mærker.some((x) => x.dato === t.dato && x.navn === t.navn.trim())) {
+      mærker.push({ dato: t.dato, navn: t.navn.trim() });
+    }
+  }
+  return skriv(l, mærker) ? { ok: true, nye, findes } : { ok: false };
 }
 
 /** Alle aftaler på tværs af aftener som ren tekst (til "Alle aftaler"). */

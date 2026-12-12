@@ -42,6 +42,10 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   /^Overskriv dem\b/,
   /^Slet aftenen\b/,
   'Send til makker',
+  // SPEC-postmortem-2b, del 3: knapperne til træningsmærker.
+  'Tilføj træningsmærke',
+  'Gem mærket',
+  /^Fjern\b/,
   // Den fælles topbjælkes knapper (../SPEC-navigation-og-layout.md, del 2), som på forsidens liste.
   'Åbn menuen',
   'Luk menuen',
@@ -57,6 +61,7 @@ export const FALSKE_TRÆF: readonly RegExp[] = [
   /^Spil værd at se på(?: \(\d+\))?$/i,
   /^Brug Bordresultater eller Personligt regnskab$/,
   /^Hold \d+\b/,
+  /^Hold · imp$/,
 ];
 
 const PREFIX = /^[\s"'“„«(\[▶→←↓↑✓✗·•–—#*>-]*/;

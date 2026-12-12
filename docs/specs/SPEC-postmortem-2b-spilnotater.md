@@ -1,6 +1,6 @@
 # SPEC – Post Mortem v2b: spilnotater, gem aftenen og udvikling
 
-11. december 2026 · repo `postmortem` · gren `spilnotater`, tag før: `v-foer-spilnotater`. **v2b-1 er bygget og venter på Franks "godkendt"** (PR på grenen `spilnotater`); v2b-2 (Udvikling) venter på mock-up 7 og 8. Planen er `PLAN-postmortem-v2.md` (i `Kontraktbridge\claude\`), opgave P i `PLAN-aabne-opgaver.md`. Model: Sonnet, medium effort.
+11. december 2026 · repo `postmortem` · gren `spilnotater`, tag før: `v-foer-spilnotater`. **v2b-1 er bygget og venter på Franks "godkendt"** (postmortem PR 2, flettet 12. dec.). **v2b-2 (Udvikling) er bygget på grenen `udvikling`** og venter på Franks "godkendt". Planen er `PLAN-postmortem-v2.md` (i `Kontraktbridge\claude\`), opgave P i `PLAN-aabne-opgaver.md`. Model: Sonnet, medium effort.
 
 ## Formål
 
@@ -132,3 +132,13 @@ For at holde gennemgangen overskuelig foreslås to PR'er (højst to grene ad gan
 - **Tekster:** startskærmens lagringstekst er ændret til en første ordlyd, der siger, at appen kun gemmer det, brugeren trykker på. **Privatlivsteksten ligger ikke i dette repo** (den er på Forside) og er ikke rettet; Franks ordlyd mangler.
 - `navigator.storage.persist()` kaldes ved Gem aftenen, hvor det findes; svaret bruges ikke.
 - Tokenforbrug er ikke målt i denne session (kørt som cloud-tråd).
+
+### v2b-2 Udvikling (12. december 2026)
+
+Bygget af Claude (Sonnet) på grenen `udvikling` efter mock-up 7. Frank svarede ja til træningsmærker fra trænerlisten plus "Andet", og at kurverne vises som procentpoint af aftenens procent, og bad om "Makker 1" i stedet for et navn: ingen navne er indbygget, og makkernavnet skrives af brugeren ved Gem aftenen (valgfrit, højst 40 tegn, kun i browseren, aldrig i udskrift eller mail).
+- **Skærm `#/udvikling`:** valg af par eller hold (aldrig blandet), filterknapper med de skrevne makkernavne (store og små bogstaver er ens; den ældste stavemåde vises), en kurve pr. faktor (tynd linje pr. aften, tyk linje glidende gennemsnit over 3 aftener, kun med mindst 3 aftener), tabel til skærmlæser, årsagssøjler pr. aften (tal i hvert felt, ikke kun farve), træningsmærker (dato og navn; fjern) og før og efter med forskel for meldinger, spilføring og modspil, kun med mindst 3 aftener på hver side ("før" er aftener før mærkets dato, "efter" fra og med datoen).
+- **Held og uheld** får ingen "bedre" eller "dårligere", fordi jeres beslutninger ikke afgør det.
+- **Lager:** `postmortem-aftener` har nu også `traening` (liste af dato og navn) og `makker` pr. aften; eksport og import tager begge, og en makker, der ikke er tekst, afviser importen. Version er stadig 1, fordi felterne er valgfrie.
+- **Links:** Udvikling står ved Gem aftenen og på Mine aftener.
+- **Tests:** `src/test/udvikling.test.tsx` (12 nye; i alt 180 grønne). `tools/tjek_bredde.mjs` tjekker nu Udvikling uden aftener, med seks syntetiske aftener og med træningsmærket åbent ved 320, 390 og 1280 px; før/efter-tabellen blev rettet efter første kørsel (rullede vandret ved 320 px).
+- **Ikke gjort:** skærmbilleder af den bygget skærm er ikke set med øjnene; `tjek_udskrift.mjs` er uændret (Udvikling kan ikke udskrives). Privatlivsteksten på Forside venter stadig på Franks ordlyd.

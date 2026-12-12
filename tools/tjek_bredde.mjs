@@ -342,6 +342,21 @@ try {
       await mål(`aftenens læring, ${navn}`);
       await gåTil('#/aftener');
       await mål(`mine aftener, ${navn}`);
+      // SPEC-postmortem-2b, del 3: Udvikling med seks syntetiske aftener og et træningsmærke, og med tomt lager.
+      await kør(`localStorage.removeItem('postmortem-aftener'); true`);
+      await gåTil('#/udvikling');
+      await mål(`udvikling uden aftener, ${navn}`);
+      await kør(`(() => { const d = ['2026-09-21','2026-10-05','2026-10-19','2026-11-02','2026-11-09','2026-11-16'];
+        const aftener = {}; d.forEach((x, i) => { const k = String(i).padStart(16, '0'); aftener[k] = { noegle: k, dato: x, form: 'par', skala: 'matchpoint', antalSpil: 24, procent: 50, imp: null,
+          faktorer: { meldinger: -2 + i / 4, spilfoering: -1, modspil: -3 + i / 2, held: i % 2 ? 1 : -1 }, spil: [], noter: { 1: { aarsag: i % 2 ? 'udspil' : 'meldeteknik' }, 2: { aarsag: 'manglendeSystem' } }, gemt: x, makker: i < 3 ? 'Makker 1' : 'Makker 2' }; });
+        localStorage.setItem('postmortem-aftener', JSON.stringify({ version: 1, aftener, traening: [{ dato: '2026-11-02', navn: 'Modspil-træneren' }] })); return true; })()`);
+      await gåTil('#/aften');
+      await gåTil('#/udvikling');
+      await mål(`udvikling med seks aftener, ${navn}`);
+      await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Tilføj træningsmærke')?.click(); true`);
+      await vent(30);
+      await mål(`udvikling med træningsmærket åbent, ${navn}`);
+      await kør(`localStorage.removeItem('postmortem-aftener'); true`);
       await gåTil(`#/spil/${INFO_SPIL[navn]}`);
       for (let i = 0; i < 5; i++) {
         await kør(`document.querySelectorAll('.notat-hoved')[${i}]?.click(); true`);

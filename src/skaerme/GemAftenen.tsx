@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { eksporter, erGemt, gemAftenen } from '../lager-aftener';
+import { eksporter, erGemt, gemAftenen, makkerVedAften } from '../lager-aftener';
 import { T } from '../tekster';
 import type { Analyse } from '../typer';
 
@@ -25,15 +25,21 @@ export function GemAftenen({ a }: { a: Analyse }) {
   const A = T.aftener;
   const [status, setStatus] = useState('');
   const [gemt, setGemt] = useState(() => erGemt(a));
+  const [makker, setMakker] = useState(() => makkerVedAften(a));
   return (
     <section className="kort gem-aftenen" aria-labelledby="h-gem">
       <p className="eyebrow" id="h-gem">{A.titelGem}</p>
+      <label className="notat-felt">
+        <span>{A.makker}</span>
+        <input type="text" value={makker} maxLength={40} autoComplete="off" onChange={(e) => setMakker(e.target.value)} />
+      </label>
+      <p className="hint">{A.makkerHjaelp}</p>
       <div className="del-knapper" role="group" aria-label={A.titelGem}>
         <button
           type="button"
           className="del-knap"
           onClick={() => {
-            const ok = gemAftenen(a);
+            const ok = gemAftenen(a, makker);
             setGemt(ok);
             setStatus(ok ? A.gemtBesked : A.ikkeGemtBesked);
           }}
@@ -55,6 +61,9 @@ export function GemAftenen({ a }: { a: Analyse }) {
         </a>
         <a className="del-knap" href="#/aftener">
           {A.mine}
+        </a>
+        <a className="del-knap" href="#/udvikling">
+          {A.udvikling}
         </a>
       </div>
       <p className="note">{gemt ? A.allerede : A.forklaring}</p>
