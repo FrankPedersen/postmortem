@@ -54,6 +54,8 @@ export interface Notat {
   naesteGang?: string;
   erAftale?: boolean;
   stjerne?: boolean;
+  /** Kortene tastet kort for kort (SPEC-postmortem-2c-kort-for-kort.md): kun, når aftenen er gemt, og kun kortene, ingen navne. */
+  forloeb?: string[];
 }
 
 export type Noter = Record<number, Notat>;

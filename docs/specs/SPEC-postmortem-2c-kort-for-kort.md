@@ -24,7 +24,7 @@ Planens afsnit om v2c (17. nov.) holder i hovedtrækkene. Disse punkter ændrer 
 
 ## Mock-up
 
-Der mangler en skærm. **Mock-up 9 (Tast kortene)** laves og godkendes af Frank, før appen bygges. Skitse:
+Der mangler en skærm. **Mock-up 9 (Tast kortene) og 10 (resultatet)** ligger i `docs/specs/design/v2c/9-tast-kortene-v2c.html` og godkendes af Frank, før appen bygges. Skitse:
 - Bordet med de fire hænder som i analysevinduet. Kun den spiller, der er i tur, har kort, der kan trykkes, og kun lovlige kort; resten er dæmpet. Hvert kort er mindst 44 px højt, og tryk og tastatur virker.
 - I midten ligger stikket, der er i gang. Når fjerde kort er lagt, bestemmes vinderen (trumf, ellers farven), og vinderen er i tur. Udspillet fra bridge.dk er lagt, hvis det kendes.
 - Linjen over bordet viser stik taget (jeres og modpartens) og "Fortryd" (ét kort ad gangen) og "Resten giver N stik til spilfører" (N regnes af bridge.dk's stik).
@@ -97,3 +97,8 @@ Beregningen bruger `endplay` (DDS) som `linje.py`; kortene i svaret følger de s
 - **Test af tal:** `dd` efter hvert af de 52 kort holdes op mod DDS direkte (endplay) og egne stikvindere på tre tilfældige spil med tilfældigt lovligt forløb, og bedste linje fra `helespil.pbn` giver `v0 = Med` og ingen kostede stik. De tilfældige spil er syntetiske (ingen navne), ikke anonymiserede sider fra bridge.dk: en tastet kamp fra bridge.dk findes ikke i testmappen, fordi siderne kun har udspillet og ikke det fulde forløb.
 - **Ikke gjort:** udrulning (Franks godkendelse), live-kald mod Azure, og `slutloeser.py`-sammenligning af de sidste seks stik (DDS selv er facit, og `slutloeser.py` er allerede holdt op mod DDS i 1b).
 - **Tokenforbrug:** ikke målt.
+- **v2c-2 bygget** (appen): `#/kort/<nr>` med udspillet forudfyldt, kun lovlige kort for den i tur, Fortryd (ikke udspillet), "Resten giver N stik til spilfører" ved hvert helt stik, resultatet med kortene, der kostede, og nøglebeslutninger (jeres kort, hvor kun ét valg holdt tallet), faktorerne for kort for kort og v1 ved siden af hinanden. Faktorerne erstatter v1's for spillet (`medKortForKort`), og summen og aftenens point er uændrede (testet). Point regnes i browseren af en port af `regn.py` (`src/point.ts`), som testen holder op mod `point` i alle spil i de tre testsvar (par og hold).
+- **Valg:** Spilføring (jeres kort efter udspillet) og Modspil (jeres kort plus udspillet) er summen af ændringen i point pr. kort; modpartens kort, claim-differensen og resten går til Held og uheld, så summen af de fire faktorer er uændret. "Spil værd at se på" og mærkerne fra v2a bruger stadig v1's tal.
+- **Testdata:** `src/test/data/kort-452.json` er tilfældigt lovlige forløb (20 kort, derefter claim) for tre spil i testsvaret, regnet af funktionen; ikke rigtige tastede spil.
+- **Mock-up:** kortene står med husets bogstaver (E K D B), ikke K J som i mock-up 9; tast, regner, fejl og resultat som i mock-up 9 og 10, med W/Ø under hinanden på smalle skærme.
+- **Ikke gjort:** live-kald mod den udrullede funktion fra appen (cloud når ikke Azure), et tastet forløb fra bridge.dk (findes ikke), og at gendanne et gemt forløb fra notatet ved en ny analyse af samme aften.

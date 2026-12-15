@@ -74,6 +74,7 @@ if (!CHROME) {
 
 const læs = (navn) => JSON.parse(readFileSync(join(ROD, 'src', 'test', 'data', navn), 'utf8'));
 const PAR = læs('par-452.json');
+const KORT = læs('kort-452.json');
 const HOLD = læs('hold-450.json');
 const VAELG = læs('hold-450-vaelg.json');
 const PAR_3287 = læs('par-3287.json');
@@ -363,6 +364,26 @@ try {
         await vent(30);
         if (i === 2) await kør(`[...document.querySelectorAll('.notat-radioer label')].find((l) => l.textContent.includes('Uklar aftale'))?.click(); true`);
         await mål(`notatet, punkt ${i + 1}, ${navn}`);
+      }
+      // SPEC-postmortem-2c-kort-for-kort.md (mock-up 9 og 10): Tast kortene med udspillet lagt, midt i forløbet og efter fem
+      // stik med "Resten giver N stik til spilfører", resultatet og analysevinduet med de nye faktorer.
+      if (navn === 'par 452') {
+        await gåTil('#/aften');
+        await gåTil('#/kort/1');
+        await mål('Tast kortene, kun udspillet');
+        for (const k of KORT['1'].forloeb.slice(1, 6)) await kør(`document.querySelector('.kfk-kort[data-kort="${k}"]').click(); true`);
+        await mål('Tast kortene, midt i stik 2');
+        for (const k of KORT['1'].forloeb.slice(6)) await kør(`document.querySelector('.kfk-kort[data-kort="${k}"]').click(); true`);
+        const rest = await kør(`[...document.querySelectorAll('button.primaer')].map((b) => b.textContent.trim())`);
+        tjek(rest.length === 1 && /^Resten giver \d+ stik til spilfører$/.test(rest[0]), `${bredde} px, Tast kortene: knappen "Resten giver N stik til spilfører" står efter fem stik`, JSON.stringify(rest));
+        await mål('Tast kortene, efter fem stik');
+        await kør(`sessionStorage.setItem(${JSON.stringify(NØGLE)}, ${JSON.stringify(JSON.stringify({ url: PAR_URL, svar, kort: { 1: KORT['1'] } }))}); true`);
+        await indlæs('#/kort/1');
+        await mål('Kort for kort, resultatet');
+        await tjekRamme(`${bredde} px, kort for kort, resultatet`);
+        await gåTil('#/spil/1');
+        await mål('analysevinduet med kort for kort');
+        await gemSvar(svar, url, vaelg);
       }
       // ⓘ ved "Hvor gik pointene?" i analysevinduet (Franks svar 17. nov. 2026).
       await gåTil(`#/spil/${INFO_SPIL[navn]}`);

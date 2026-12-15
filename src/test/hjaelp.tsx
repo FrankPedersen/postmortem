@@ -6,6 +6,7 @@ import { render } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App } from '../App';
 import { gem } from '../lager';
+import type { KortGemt } from '../kortfaktorer';
 import type { Analyse, Spil, VaelgSvar } from '../typer';
 import parData from './data/par-452.json';
 import holdData from './data/hold-450.json';
@@ -51,6 +52,13 @@ export function krop(f: ReturnType<typeof falskFetch>, i: number) {
 export function vis(hash: string, analyse?: Analyse, url = PAR_URL, holdliste?: VaelgSvar) {
   window.location.hash = hash;
   if (analyse) gem({ url, svar: analyse, vaelg: holdliste });
+  return render(<App />);
+}
+
+/** Som `vis`, men med et tastet forløb (kort for kort) pr. spilnummer i fanens lager. */
+export function visMedKort(hash: string, analyse: Analyse, kort: Record<number, KortGemt>, url = PAR_URL) {
+  window.location.hash = hash;
+  gem({ url, svar: analyse, kort });
   return render(<App />);
 }
 

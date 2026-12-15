@@ -156,9 +156,12 @@ export function gemAftenen(a: Analyse, makker?: string): boolean {
   const l = læs();
   const r = resume(a);
   const navn = (makker ?? l[r.noegle]?.makker ?? '').trim();
+  // Et forløb tastet kort for kort gemmes sammen med notatet (SPEC-postmortem-2c-kort-for-kort.md, Franks svar 5).
+  const noterne: Noter = { ...(l[r.noegle]?.noter ?? læsKladde()[r.noegle] ?? {}) };
+  for (const s of a.spil) if (s.kortForKort) noterne[s.nummer] = { ...noterne[s.nummer], forloeb: s.kortForKort.forloeb };
   const ok = skriv({
     ...l,
-    [r.noegle]: { ...r, noter: l[r.noegle]?.noter ?? læsKladde()[r.noegle] ?? {}, gemt: new Date().toISOString(), ...(navn ? { makker: navn } : {}) },
+    [r.noegle]: { ...r, noter: noterne, gemt: new Date().toISOString(), ...(navn ? { makker: navn } : {}) },
   });
   if (ok && typeof navigator !== 'undefined' && navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   return ok;
