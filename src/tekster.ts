@@ -10,6 +10,8 @@ import type { Faktor, Plads, Retning } from './typer';
 export const T = {
   app: 'Post Mortem',
   brand: 'Kontraktbridge',
+  // Brødkrummen i topbjælken: siden Aftenen er forælder til spillene, mailen og læringen.
+  krumme: { aften: 'Aftenen' },
 
   start: {
     titel: 'Post Mortem',

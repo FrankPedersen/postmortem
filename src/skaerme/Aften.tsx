@@ -5,7 +5,7 @@ import type { Analyse, Maerke, Spil, VaelgSvar } from '../typer';
 import { FAKTORER } from '../typer';
 import { faktorSum, holdNavn, maerke, resultatArt, spilSum, tagetVedBordet, teknikMaerker, teknikTekst, udspilTekst } from '../udledt';
 import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
-import { Farver, Side, Sidefod, TopBar } from '../ui/Ramme';
+import { Farver, FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import type { Valg } from '../vaerd';
 import { DelAftenen } from './Del';
 import { GemAftenen } from './GemAftenen';
@@ -53,7 +53,7 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
 
   return (
     <>
-      <TopBar tilbage={{ href: '#/', label: T.aften.tilbage }} />
+      <TopBar foraelder={FORAELDRE.start} side={T.krumme.aften} />
       <Side>
         <div className="hoved">
           <span className="eyebrow">

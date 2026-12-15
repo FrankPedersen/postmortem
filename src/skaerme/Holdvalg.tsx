@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { analysér, type Resultat } from '../api';
 import { T } from '../tekster';
 import type { HoldValg, VaelgSvar } from '../typer';
-import { Side, Sidefod, TopBar } from '../ui/Ramme';
+import { FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 
 /**
  * Skærm 2, valg af hold (kun holdturnering): først holdet, derefter retningen. Hvert hold sidder ved to borde, ét i hver
@@ -27,7 +27,7 @@ export function Holdvalg({ url, vaelg, onSvar }: { url: string; vaelg: VaelgSvar
 
   return (
     <>
-      <TopBar tilbage={{ href: '#/', label: T.aften.tilbage }} />
+      <TopBar foraelder={FORAELDRE.start} side={T.hold.titel} />
       <Side>
         <div className="hoved">
           <span className="eyebrow">{vaelg.turnering.navn}</span>

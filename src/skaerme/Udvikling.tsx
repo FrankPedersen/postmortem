@@ -4,7 +4,7 @@ import { aftener as hentAftener, fjernTraening, tilfoejTraening, traeningsmaerke
 import { fejlGrupper, GRUPPER, type Gruppe } from '../notat';
 import { T } from '../tekster';
 import type { Faktor } from '../typer';
-import { Side, Sidefod, TopBar } from '../ui/Ramme';
+import { FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { foerEfter, glidende, makkere, MINDST, udvalg, type Form } from '../udvikling';
 
 const FAKTORER: Faktor[] = ['meldinger', 'spilfoering', 'modspil', 'held'];
@@ -151,7 +151,7 @@ export function Udvikling({ tilbage }: { tilbage: string }) {
 
   return (
     <>
-      <TopBar tilbage={{ href: tilbage, label: U.tilbage }} />
+      <TopBar foraelder={tilbage === FORAELDRE.aften.href ? FORAELDRE.aften : FORAELDRE.start} side={U.titel} />
       <Side>
         <div className="hoved">
           <h1 tabIndex={-1}>{U.titel}</h1>

@@ -458,23 +458,6 @@ code {
   color: var(--suit-red);
 }
 
-/* Pilen tilbage står først i topbjælken på underskærmene; resten af bjælken styles i topbjaelke.css. */
-.topbar-tilbage {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-left: -6px;
-  border-radius: 50%;
-  color: var(--footer-text);
-}
-
-.topbar-tilbage:hover {
-  background: rgb(255 255 255 / 0.1);
-}
-
 /* Sidefoden: links med 44 px trykflade (SPEC-postmortem-1c-app.md: alle knapper og links). */
 .site-footer {
   margin: 24px 16px calc(16px + env(safe-area-inset-bottom));

@@ -9,6 +9,14 @@ type Punkt = { id: string; navn: { da: string }; href: string };
 
 const SEKTION = DATA.sektioner.postmortem;
 
+/** Forælderen i brødkrummen: et link til en anden skærm i appen. */
+export type Foraelder = { href: string; navn: string };
+/** Post Mortems forside og aftenens oversigt, de to forældre, skærmene har (spillet er forælder til Tast kortene). */
+export const FORAELDRE = {
+  start: { href: '#/', navn: SEKTION.navn.da },
+  aften: { href: '#/aften', navn: T.krumme.aften },
+} as const;
+
 function Brand() {
   return (
     <a className="tb-brand" href="/" aria-label="Kontraktbridge">
@@ -31,10 +39,10 @@ function Link({ p, klasse, valg }: { p: Punkt; klasse?: string; valg?: () => voi
 /**
  * Den fælles topbjælke på www.kontraktbridge.dk (../SPEC-navigation-og-layout.md, del 2d): samme markup, klasser og
  * opførsel som Forsides assets/topbjaelke.js, uden sprogknap, fordi Post Mortem kun findes på dansk. Stilen og listerne
- * er kopier af Forsides (src/topbjaelke.css og src/topbjaelke.json). På underskærmene står pilen tilbage først, og
- * sektionsnavnet er et link til Post Mortems forside.
+ * er kopier af Forsides (src/topbjaelke.css og src/topbjaelke.json). Brødkrummen viser logoet, nærmeste forælder som
+ * link og den aktuelle side; på Post Mortems forside er den aktuelle side Post Mortem selv.
  */
-export function TopBar({ tilbage }: { tilbage?: { href: string; label: string } }) {
+export function TopBar({ foraelder, side }: { foraelder?: Foraelder; side?: string }) {
   const [panel, setPanel] = useState<Gruppe | null>(null);
   const [menu, setMenu] = useState(false);
   const rod = useRef<HTMLDivElement>(null);
@@ -160,30 +168,33 @@ export function TopBar({ tilbage }: { tilbage?: { href: string; label: string } 
   );
 
   return (
-    <div id="topbjaelke" data-sektion="postmortem" data-under={tilbage ? '' : undefined} ref={rod}>
+    <div id="topbjaelke" data-sektion="postmortem" data-under={foraelder ? '' : undefined} ref={rod}>
       <nav className="tb-bar" aria-label={DATA.tekster.hovedmenu.da}>
-        <div className="tb-venstre">
-          {tilbage && (
-            <a className="topbar-tilbage" href={tilbage.href} aria-label={tilbage.label}>
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 5l-7 7 7 7" />
-              </svg>
-            </a>
-          )}
-          <Brand />
-          <span className="tb-skille" aria-hidden="true">
-            /
-          </span>
-          {tilbage ? (
-            <a className="tb-sektion" href={SEKTION.href}>
-              {SEKTION.navn.da}
-            </a>
-          ) : (
-            <span className="tb-sektion" aria-current="page">
-              {SEKTION.navn.da}
-            </span>
-          )}
-        </div>
+        <nav className="tb-venstre" aria-label={DATA.tekster.braedkrumme.da}>
+          <ol className="tb-krumme">
+            <li className="tb-led">
+              <Brand />
+            </li>
+            {foraelder && (
+              <li className="tb-led tb-led-foraelder">
+                <span className="tb-skille" aria-hidden="true">
+                  /
+                </span>
+                <a className="tb-sektion" href={foraelder.href}>
+                  {foraelder.navn}
+                </a>
+              </li>
+            )}
+            <li className="tb-led tb-led-nu">
+              <span className="tb-skille" aria-hidden="true">
+                /
+              </span>
+              <span className="tb-sektion" aria-current="page">
+                {side ?? SEKTION.navn.da}
+              </span>
+            </li>
+          </ol>
+        </nav>
         <div className="tb-hoejre">
           {gruppe(
             'traenere',
