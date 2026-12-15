@@ -3,7 +3,7 @@ import { dato, medFortegn, tal } from '../format';
 import { aftalerSomTekst, aftener, eksporter, importer, sletAften, sletAlt } from '../lager-aftener';
 import { tomt } from '../notat';
 import { T } from '../tekster';
-import { Side, Sidefod, TopBar } from '../ui/Ramme';
+import { FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { kopier } from './Del';
 import { filNavn, hentFil } from './GemAftenen';
 
@@ -43,7 +43,7 @@ export function Aftener({ tilbage }: { tilbage: string }) {
 
   return (
     <>
-      <TopBar tilbage={{ href: tilbage, label: A.tilbage }} />
+      <TopBar foraelder={tilbage === FORAELDRE.aften.href ? FORAELDRE.aften : FORAELDRE.start} side={A.titel} />
       <Side>
         <div className="hoved">
           <h1 tabIndex={-1}>{A.titel}</h1>

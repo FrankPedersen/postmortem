@@ -115,7 +115,7 @@ describe('Send aftenen til makker (#/mail)', () => {
 
   it('linket tilbage fører til oversigten', () => {
     vis('#/mail', par3287(), PAR_3287_URL);
-    expect(screen.getByRole('link', { name: 'Tilbage til oversigten' }).getAttribute('href')).toBe('#/aften');
+    expect(within(screen.getByRole('navigation', { name: 'Brødkrumme' })).getByRole('link', { name: 'Aftenen' }).getAttribute('href')).toBe('#/aften');
   });
 });
 

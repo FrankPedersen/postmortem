@@ -127,7 +127,7 @@ describe('Analysevinduet, spil 7 i 452', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Næste spil' }));
     expect(tekst(await screen.findByRole('heading', { level: 1, name: 'Spil 8' }))).toBe('Spil 8');
     expect(screen.getByRole('link', { name: 'Næste spil' }).getAttribute('href')).toBe('#/spil/9');
-    expect(screen.getByRole('link', { name: 'Tilbage til oversigten' }).getAttribute('href')).toBe('#/aften');
+    expect(within(screen.getByRole('navigation', { name: 'Brødkrumme' })).getByRole('link', { name: 'Aftenen' }).getAttribute('href')).toBe('#/aften');
   });
 
   it('første og sidste spil har kun den ene vej', () => {

@@ -184,7 +184,7 @@ export function KortForKort({ svar, original, nummer, gemt, onGem }: {
   const tilbage = `#/spil/${nummer}`;
   const ramme = (indhold: React.ReactNode) => (
     <>
-      <TopBar tilbage={{ href: tilbage, label: T.kort.tilbage }} />
+      <TopBar foraelder={{ href: tilbage, navn: T.spil.titel(nummer) }} side={T.kort.titel} />
       <Side bred>{indhold}</Side>
       <Sidefod />
     </>

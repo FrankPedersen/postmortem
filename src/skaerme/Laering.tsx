@@ -3,7 +3,7 @@ import { noter } from '../lager-aftener';
 import { aftaleTal, beslutningTal, fejlGrupper, GRUPPER, naesteGangListe, nyeAftaler, tomt } from '../notat';
 import { T } from '../tekster';
 import type { Analyse } from '../typer';
-import { Side, Sidefod, TopBar } from '../ui/Ramme';
+import { FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 
 /**
  * "Aftenens læring" (`#/laering`, SPEC-postmortem-2b-spilnotater.md, afsnit 2; mock-up 6): næste gang gør vi …, hvor
@@ -22,7 +22,7 @@ export function Laering({ svar }: { svar: Analyse }) {
   const oevrige = liste.slice(3);
   return (
     <>
-      <TopBar tilbage={{ href: '#/aften', label: L.tilbage }} />
+      <TopBar foraelder={FORAELDRE.aften} side={L.titel} />
       <Side>
         <div className="hoved">
           <h1 tabIndex={-1}>{L.titel}</h1>

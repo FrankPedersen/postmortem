@@ -5,7 +5,7 @@ import type { Analyse, Benaevnelse, Plads, Spil } from '../typer';
 import { feltGrupper, forkertUdspil, viSpillede } from '../udledt';
 import { Bridgebord } from '../ui/Bridgebord';
 import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
-import { Farver, Side, Sidefod, TopBar } from '../ui/Ramme';
+import { Farver, FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { MeldesamtaleKort } from './Meldesamtale';
 import { NotatKort } from './Notat';
 import { Raad } from './Raad';
@@ -125,7 +125,7 @@ export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) 
 
   return (
     <>
-      <TopBar tilbage={{ href: '#/aften', label: T.spil.tilbage }} />
+      <TopBar foraelder={FORAELDRE.aften} side={T.spil.titel(s.nummer)} />
       <Side bred>
         <div className="spil-hoved">
           {forrige ? (

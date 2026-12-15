@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { noter } from '../lager-aftener';
 import { T } from '../tekster';
 import type { Analyse } from '../typer';
-import { Side, Sidefod, TopBar } from '../ui/Ramme';
+import { FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { emne, gennemgang, type Valg } from '../vaerd';
 import { kopier, ValgAfSpil } from './Del';
 
@@ -30,7 +30,7 @@ export function Mail({ svar }: { svar: Analyse }) {
 
   return (
     <>
-      <TopBar tilbage={{ href: '#/aften', label: T.mail.tilbage }} />
+      <TopBar foraelder={FORAELDRE.aften} side={T.mail.titel} />
       <Side>
         <div className="hoved">
           <h1 tabIndex={-1}>{T.mail.titel}</h1>
