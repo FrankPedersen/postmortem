@@ -24,7 +24,7 @@ Planens afsnit om v2c (17. nov.) holder i hovedtrækkene. Disse punkter ændrer 
 
 ## Mock-up
 
-Der mangler en skærm. **Mock-up 9 (Tast kortene)** laves og godkendes af Frank, før appen bygges. Skitse:
+Der mangler en skærm. **Mock-up 9 (Tast kortene) og 10 (resultatet)** ligger i `docs/specs/design/v2c/9-tast-kortene-v2c.html` og godkendes af Frank, før appen bygges. Skitse:
 - Bordet med de fire hænder som i analysevinduet. Kun den spiller, der er i tur, har kort, der kan trykkes, og kun lovlige kort; resten er dæmpet. Hvert kort er mindst 44 px højt, og tryk og tastatur virker.
 - I midten ligger stikket, der er i gang. Når fjerde kort er lagt, bestemmes vinderen (trumf, ellers farven), og vinderen er i tur. Udspillet fra bridge.dk er lagt, hvis det kendes.
 - Linjen over bordet viser stik taget (jeres og modpartens) og "Fortryd" (ét kort ad gangen) og "Resten giver N stik til spilfører" (N regnes af bridge.dk's stik).
