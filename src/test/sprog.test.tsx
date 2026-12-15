@@ -4,10 +4,12 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dato, kontrakt, kort, medFortegn, tal } from '../format';
+import type { KortGemt } from '../kortfaktorer';
 import { bydeform } from '../sprog/bydeform';
 import { fund } from '../sprog/fagord';
 import { T } from '../tekster';
-import { falskFetch, hold, HOLD_URL, par, PAR_3287_URL, par3287, svar, vaelg, vis } from './hjaelp';
+import kortData from './data/kort-452.json';
+import { falskFetch, hold, HOLD_URL, par, PAR_3287_URL, par3287, svar, vaelg, vis, visMedKort } from './hjaelp';
 
 beforeEach(() => sessionStorage.clear());
 afterEach(() => {
@@ -64,6 +66,17 @@ async function alleSkærme(): Promise<string[]> {
     ud.push(...skærmtekster());
     cleanup();
   }
+  // v2c-2: Tast kortene (tomt og midt i forløbet) og resultatet kort for kort.
+  const kg = kortData as unknown as Record<string, KortGemt>;
+  vis('#/kort/1', par());
+  ud.push(...skærmtekster());
+  cleanup();
+  visMedKort('#/kort/1', par(), { 1: kg['1'] });
+  ud.push(...skærmtekster());
+  cleanup();
+  visMedKort('#/spil/1', par(), { 1: kg['1'] });
+  ud.push(...skærmtekster());
+  cleanup();
   return [...new Set(ud)];
 }
 

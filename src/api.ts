@@ -3,6 +3,7 @@
  * funktionens CORS ikke skal ændres.
  */
 import { T } from './tekster';
+import type { KortSvar } from './kort';
 import type { Analyse, VaelgSvar } from './typer';
 
 export const ADRESSE = 'https://kontraktbridge-postmortem.azurewebsites.net/api/analyse';
@@ -51,4 +52,40 @@ export async function analysér(url: string, hold?: string): Promise<Resultat> {
   if (krop?.vaelg) return { type: 'vaelg', svar: krop as unknown as VaelgSvar };
   if (Array.isArray(krop?.spil)) return { type: 'analyse', svar: krop as unknown as Analyse };
   return fejl(T.fejl.net);
+}
+
+// Kort for kort (SPEC-postmortem-2c-kort-for-kort.md): hele det tastede forløb i ét kald til den anden funktion.
+const KORT_ADRESSE = ADRESSE.replace(/\/analyse$/, '/kortforloeb');
+const KORT_MÅL = import.meta.env.DEV ? '/api/kortforloeb' : KORT_ADRESSE;
+
+export type KortResultat = { type: 'svar'; svar: KortSvar } | { type: 'fejl'; tekst: string };
+
+export interface KortForespoergsel {
+  haender: Record<string, string>;
+  trumf: string;
+  spilfoerer: string;
+  forloeb: string[];
+  stik: number;
+}
+
+export async function kortForKort(krop: KortForespoergsel): Promise<KortResultat> {
+  let svar: Response;
+  try {
+    svar = await fetch(KORT_MÅL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(krop) });
+  } catch {
+    return { type: 'fejl', tekst: T.kort.fejl.net };
+  }
+  if (svar.status === 429) return { type: 'fejl', tekst: T.fejl.forMange };
+  // Funktionen er ikke udrullet, eller adressen findes ikke: en venlig tekst, og forløbet bevares i appen.
+  if (svar.status === 404) return { type: 'fejl', tekst: T.kort.fejl.ikkeKlar };
+  if (svar.status === 503) return { type: 'fejl', tekst: T.kort.fejl.tid };
+  let ud: (Partial<KortSvar> & { fejl?: unknown }) | null = null;
+  try {
+    ud = await svar.json();
+  } catch {
+    ud = null;
+  }
+  if (!svar.ok) return { type: 'fejl', tekst: typeof ud?.fejl === 'string' ? ud.fejl : T.kort.fejl.net };
+  if (!ud || !Array.isArray(ud.dd) || !Array.isArray(ud.kort)) return { type: 'fejl', tekst: T.kort.fejl.net };
+  return { type: 'svar', svar: ud as KortSvar };
 }

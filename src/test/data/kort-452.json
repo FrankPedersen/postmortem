@@ -1,0 +1,738 @@
+{
+ "1": {
+  "forloeb": [
+   "D3",
+   "D6",
+   "D8",
+   "D9",
+   "ST",
+   "S8",
+   "SK",
+   "S7",
+   "CA",
+   "CT",
+   "CQ",
+   "C5",
+   "HK",
+   "HA",
+   "H8",
+   "H5",
+   "DT",
+   "DK",
+   "D2",
+   "D5"
+  ],
+  "svar": {
+   "dd": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    9,
+    9
+   ],
+   "ddFoer": 9,
+   "v0": 9,
+   "kort": [
+    {
+     "nr": 1,
+     "stik": 1,
+     "plads": "S",
+     "kort": "D3",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 2,
+     "stik": 1,
+     "plads": "W",
+     "kort": "D6",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 3,
+     "stik": 1,
+     "plads": "N",
+     "kort": "D8",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 4,
+     "stik": 1,
+     "plads": "E",
+     "kort": "D9",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 5,
+     "stik": 2,
+     "plads": "E",
+     "kort": "ST",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 6,
+     "stik": 2,
+     "plads": "S",
+     "kort": "S8",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 7,
+     "stik": 2,
+     "plads": "W",
+     "kort": "SK",
+     "delta": -1,
+     "kostede": 1,
+     "holdt": [
+      "S4"
+     ]
+    },
+    {
+     "nr": 8,
+     "stik": 2,
+     "plads": "N",
+     "kort": "S7",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 9,
+     "stik": 3,
+     "plads": "W",
+     "kort": "CA",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 10,
+     "stik": 3,
+     "plads": "N",
+     "kort": "CT",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 11,
+     "stik": 3,
+     "plads": "E",
+     "kort": "CQ",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 12,
+     "stik": 3,
+     "plads": "S",
+     "kort": "C5",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 13,
+     "stik": 4,
+     "plads": "W",
+     "kort": "HK",
+     "delta": -2,
+     "kostede": 2,
+     "holdt": [
+      "SA",
+      "C3",
+      "C4",
+      "C8",
+      "C9"
+     ]
+    },
+    {
+     "nr": 14,
+     "stik": 4,
+     "plads": "N",
+     "kort": "HA",
+     "delta": 0,
+     "kostede": 0,
+     "holdt": [
+      "HA"
+     ]
+    },
+    {
+     "nr": 15,
+     "stik": 4,
+     "plads": "E",
+     "kort": "H8",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 16,
+     "stik": 4,
+     "plads": "S",
+     "kort": "H5",
+     "delta": 0,
+     "kostede": 0,
+     "holdt": [
+      "H5",
+      "H6"
+     ]
+    },
+    {
+     "nr": 17,
+     "stik": 5,
+     "plads": "N",
+     "kort": "DT",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 18,
+     "stik": 5,
+     "plads": "E",
+     "kort": "DK",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 19,
+     "stik": 5,
+     "plads": "S",
+     "kort": "D2",
+     "delta": 3,
+     "kostede": 3,
+     "holdt": [
+      "DA"
+     ]
+    },
+    {
+     "nr": 20,
+     "stik": 5,
+     "plads": "W",
+     "kort": "D5",
+     "delta": 0,
+     "kostede": 0
+    }
+   ],
+   "stikTaget": 4,
+   "slut": 8,
+   "claim": {
+    "efterStik": 5,
+    "vaerdi": 9,
+    "rest": 4,
+    "differens": -1
+   },
+   "sum": {
+    "udspil": 0,
+    "forloeb": 0,
+    "differens": -1,
+    "slut": 8
+   }
+  }
+ },
+ "2": {
+  "forloeb": [
+   "D5",
+   "DQ",
+   "D3",
+   "DJ",
+   "DA",
+   "D7",
+   "S5",
+   "D8",
+   "SA",
+   "ST",
+   "SQ",
+   "S2",
+   "C3",
+   "C7",
+   "C4",
+   "CA",
+   "C6",
+   "C9",
+   "C2",
+   "C5"
+  ],
+  "svar": {
+   "dd": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    10,
+    10,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "ddFoer": 11,
+   "v0": 11,
+   "kort": [
+    {
+     "nr": 1,
+     "stik": 1,
+     "plads": "S",
+     "kort": "D5",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 2,
+     "stik": 1,
+     "plads": "W",
+     "kort": "DQ",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 3,
+     "stik": 1,
+     "plads": "N",
+     "kort": "D3",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 4,
+     "stik": 1,
+     "plads": "E",
+     "kort": "DJ",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 5,
+     "stik": 2,
+     "plads": "W",
+     "kort": "DA",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 6,
+     "stik": 2,
+     "plads": "N",
+     "kort": "D7",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 7,
+     "stik": 2,
+     "plads": "E",
+     "kort": "S5",
+     "delta": -1,
+     "kostede": 1,
+     "holdt": [
+      "H3",
+      "H7",
+      "C3",
+      "C9"
+     ]
+    },
+    {
+     "nr": 8,
+     "stik": 2,
+     "plads": "S",
+     "kort": "D8",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 9,
+     "stik": 3,
+     "plads": "E",
+     "kort": "SA",
+     "delta": -2,
+     "kostede": 2,
+     "holdt": [
+      "S3",
+      "S4",
+      "S7",
+      "S9",
+      "H3",
+      "H7",
+      "HA",
+      "C3",
+      "C9"
+     ]
+    },
+    {
+     "nr": 10,
+     "stik": 3,
+     "plads": "S",
+     "kort": "ST",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 11,
+     "stik": 3,
+     "plads": "W",
+     "kort": "SQ",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 12,
+     "stik": 3,
+     "plads": "N",
+     "kort": "S2",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 13,
+     "stik": 4,
+     "plads": "E",
+     "kort": "C3",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 14,
+     "stik": 4,
+     "plads": "S",
+     "kort": "C7",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 15,
+     "stik": 4,
+     "plads": "W",
+     "kort": "C4",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 16,
+     "stik": 4,
+     "plads": "N",
+     "kort": "CA",
+     "delta": 2,
+     "kostede": 2,
+     "holdt": [
+      "C6",
+      "CT",
+      "CQ"
+     ]
+    },
+    {
+     "nr": 17,
+     "stik": 5,
+     "plads": "N",
+     "kort": "C6",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 18,
+     "stik": 5,
+     "plads": "E",
+     "kort": "C9",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 19,
+     "stik": 5,
+     "plads": "S",
+     "kort": "C2",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 20,
+     "stik": 5,
+     "plads": "W",
+     "kort": "C5",
+     "delta": 0,
+     "kostede": 0
+    }
+   ],
+   "stikTaget": 4,
+   "slut": 12,
+   "claim": {
+    "efterStik": 5,
+    "vaerdi": 10,
+    "rest": 8,
+    "differens": 2
+   },
+   "sum": {
+    "udspil": 0,
+    "forloeb": -1,
+    "differens": 2,
+    "slut": 12
+   }
+  }
+ },
+ "3": {
+  "forloeb": [
+   "C8",
+   "CQ",
+   "CA",
+   "C2",
+   "D5",
+   "DJ",
+   "D6",
+   "DA",
+   "C5",
+   "CK",
+   "CT",
+   "C4",
+   "S3",
+   "S2",
+   "S4",
+   "S5",
+   "DK",
+   "DT",
+   "D4",
+   "D9"
+  ],
+  "svar": {
+   "dd": [
+    8,
+    10,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "ddFoer": 8,
+   "v0": 10,
+   "kort": [
+    {
+     "nr": 1,
+     "stik": 1,
+     "plads": "E",
+     "kort": "C8",
+     "delta": 2,
+     "kostede": 2,
+     "holdt": [
+      "S4",
+      "S6",
+      "S8"
+     ]
+    },
+    {
+     "nr": 2,
+     "stik": 1,
+     "plads": "S",
+     "kort": "CQ",
+     "delta": -1,
+     "kostede": 1,
+     "holdt": [
+      "C5",
+      "C6"
+     ]
+    },
+    {
+     "nr": 3,
+     "stik": 1,
+     "plads": "W",
+     "kort": "CA",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 4,
+     "stik": 1,
+     "plads": "N",
+     "kort": "C2",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 5,
+     "stik": 2,
+     "plads": "W",
+     "kort": "D5",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 6,
+     "stik": 2,
+     "plads": "N",
+     "kort": "DJ",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 7,
+     "stik": 2,
+     "plads": "E",
+     "kort": "D6",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 8,
+     "stik": 2,
+     "plads": "S",
+     "kort": "DA",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 9,
+     "stik": 3,
+     "plads": "S",
+     "kort": "C5",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 10,
+     "stik": 3,
+     "plads": "W",
+     "kort": "CK",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 11,
+     "stik": 3,
+     "plads": "N",
+     "kort": "CT",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 12,
+     "stik": 3,
+     "plads": "E",
+     "kort": "C4",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 13,
+     "stik": 4,
+     "plads": "W",
+     "kort": "S3",
+     "delta": 1,
+     "kostede": 1,
+     "holdt": [
+      "SQ",
+      "SA"
+     ]
+    },
+    {
+     "nr": 14,
+     "stik": 4,
+     "plads": "N",
+     "kort": "S2",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 15,
+     "stik": 4,
+     "plads": "E",
+     "kort": "S4",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 16,
+     "stik": 4,
+     "plads": "S",
+     "kort": "S5",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 17,
+     "stik": 5,
+     "plads": "S",
+     "kort": "DK",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 18,
+     "stik": 5,
+     "plads": "W",
+     "kort": "DT",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 19,
+     "stik": 5,
+     "plads": "N",
+     "kort": "D4",
+     "delta": 0,
+     "kostede": 0
+    },
+    {
+     "nr": 20,
+     "stik": 5,
+     "plads": "E",
+     "kort": "D9",
+     "delta": 0,
+     "kostede": 0
+    }
+   ],
+   "stikTaget": 3,
+   "slut": 10,
+   "claim": {
+    "efterStik": 5,
+    "vaerdi": 10,
+    "rest": 7,
+    "differens": 0
+   },
+   "sum": {
+    "udspil": 2,
+    "forloeb": 0,
+    "differens": 0,
+    "slut": 10
+   }
+  }
+ }
+}

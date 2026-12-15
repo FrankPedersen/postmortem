@@ -1,4 +1,4 @@
-import { dato, decimaler, kontrakt, kortene, medFortegn, opremsning, parKontrakt, tal } from '../format';
+import { dato, decimaler, kontrakt, kort as kortTekst, kortene, medFortegn, opremsning, parKontrakt, tal } from '../format';
 import { noter as hentNoter } from '../lager-aftener';
 import { naesteGang, type Notat } from '../notat';
 import { T } from '../tekster';
@@ -54,6 +54,43 @@ function Faktorer({ a, s }: { a: Analyse; s?: Spil }) {
         </span>
       ))}
     </span>
+  );
+}
+
+/** Kortene, der kostede et stik, som en lille tabel (SPEC-postmortem-2c-kort-for-kort.md); ingen tabel, når intet kostede. */
+function KortForKortTabel({ s }: { s: Spil }) {
+  const dem = (s.kortForKort?.svar.kort ?? []).filter((k) => k.nr > 1 && k.kostede > 0);
+  const [stik, plads, kortet, kostede] = T.kort.udskriftKol;
+  return (
+    <div className="udskrift-kfk">
+      <strong>{T.kort.udskriftTitel}</strong>{' '}
+      {dem.length === 0 ? (
+        <span>{T.kort.ingenKostede}</span>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{stik}</th>
+              <th scope="col">{plads}</th>
+              <th scope="col">{kortet}</th>
+              <th scope="col">{kostede}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dem.map((k) => (
+              <tr key={k.nr}>
+                <td>{k.stik}</td>
+                <td>{T.plads[k.plads]}</td>
+                <td>
+                  <Farver>{kortTekst(k.kort)}</Farver>
+                </td>
+                <td>{k.kostede}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
   );
 }
 
@@ -191,6 +228,7 @@ function SpilSide({ a, s, n, top, side, sider }: { a: Analyse; s: Spil; n?: Nota
           <p>
             <strong>{T.udskrift.faktorer}</strong> <Faktorer a={a} s={s} />
           </p>
+          {s.kortForKort && <KortForKortTabel s={s} />}
         </div>
       </div>{' '}
       {m && (

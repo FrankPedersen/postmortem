@@ -3,7 +3,7 @@
  * felter og folder og gennemgangen, der kopieres og sendes med mail. Funktionen regner alt (`svar.vaerdAtSePaa`,
  * `svar.spil[].vaerd` og `svar.spil[].meldesamtale` i api/SVAR.md); her skrives det kun som tekst.
  */
-import { dato, decimaler, kontrakt, medFortegn, opremsning, SYMBOL, tal } from './format';
+import { dato, decimaler, kontrakt, kort as kortTekst, medFortegn, opremsning, SYMBOL, tal } from './format';
 import { T } from './tekster';
 import type { Analyse, Benaevnelse, MeldeNiveau, MeldeSvar, Meldesamtale, Spil, VaerdMaerke } from './typer';
 import { FAKTORER } from './typer';
@@ -259,6 +259,12 @@ export function notatLinjer(n: Notat | undefined): string[] {
   return ud;
 }
 
+/** Kortene, der kostede et stik, som én linje: "Syd ♦10 (−1) · Vest ♣B (−1)", eller at ingen kostede. */
+export function kortForKortTekst(s: Spil): string {
+  const dem = (s.kortForKort?.svar.kort ?? []).filter((k) => k.nr > 1 && k.kostede > 0);
+  return dem.length ? dem.map((k) => `${T.plads[k.plads]} ${kortTekst(k.kort)} (stik ${k.stik})`).join(' · ') : T.kort.ingenKostedeMail;
+}
+
 export function gennemgang(a: Analyse, valg: Valg, noter: Noter = {}): string {
   const G = T.gennemgang;
   const form = a.turnering.form;
@@ -280,6 +286,7 @@ export function gennemgang(a: Analyse, valg: Valg, noter: Noter = {}): string {
     if (m.length) linjer.push(m.join(' · '));
     if (s.spillet && s.meldesamtale) linjer.push(meldeKort(s.meldesamtale, form));
     linjer.push(...notatLinjer(noter[s.nummer]));
+    if (s.kortForKort) linjer.push(T.kort.mailLinje(kortForKortTekst(s)));
     linjer.push(G.kommentar, '', '');
   }
   const uheldige = a.vaerdAtSePaa?.uheldige ?? [];

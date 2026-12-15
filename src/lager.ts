@@ -2,6 +2,7 @@
  * Svaret ligger i sessionStorage, så en genindlæsning ikke kræver et nyt kald; det forsvinder, når fanen lukkes
  * (SPEC-postmortem-1c-app.md: ingen lagring af aftener). tools/tjek_bredde.mjs bruger samme nøgle og form.
  */
+import type { KortGemt } from './kortfaktorer';
 import type { Analyse, VaelgSvar } from './typer';
 
 export interface Tilstand {
@@ -11,6 +12,8 @@ export interface Tilstand {
   vaelg?: VaelgSvar;
   /** Analysen. */
   svar?: Analyse;
+  /** Det tastede forløb og svaret fra funktionen pr. spil (kort for kort); kun i denne fane. */
+  kort?: Record<number, KortGemt>;
 }
 
 const NØGLE = 'postmortem';

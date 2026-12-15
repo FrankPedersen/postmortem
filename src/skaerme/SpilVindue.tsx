@@ -49,10 +49,12 @@ function faktorLinjer(a: Analyse, s: Spil) {
   const d = decimaler(a.turnering.form);
   const fejlTekst = fejl > 0 ? (vi ? T.forklaring.fejlModspil(s.stik!, kunne, medFortegn(fejl, d)) : T.forklaring.fejlSpilfoerer(s.stik!, kunne, medFortegn(fejl, d))) : '';
   const held = feltet + (udspilHjalp > 0 ? T.forklaring.udspilHjalp : '') + fejlTekst;
+  // Med et tastet forløb er Spilføring og Modspil regnet kort for kort; teksten viser v1's tal i stedet for v1's forklaring.
+  const kfk = s.kortForKort ? T.kort.faktorLinje(medFortegn(s.kortForKort.v1.spilfoering + s.kortForKort.v1.modspil, decimaler(a.turnering.form))) : null;
   return [
     { navn: T.faktor.meldinger, linje: meldinger, v: f.meldinger, relevant: true },
-    { navn: T.faktor.spilfoering, linje: spilfoering, v: f.spilfoering, relevant: !pas && vi },
-    { navn: T.faktor.modspil, linje: modspil, v: f.modspil, relevant: !pas && !vi },
+    { navn: T.faktor.spilfoering, linje: kfk ?? spilfoering, v: f.spilfoering, relevant: !pas && vi },
+    { navn: T.faktor.modspil, linje: kfk ?? modspil, v: f.modspil, relevant: !pas && !vi },
     { navn: T.faktor.held, linje: held, v: f.held, relevant: true },
   ];
 }
@@ -81,6 +83,30 @@ function SpilFaktorer({ a, s }: { a: Analyse; s: Spil }) {
           </li>
         ))}
       </ul>
+      {s.kortForKort && (
+        <>
+          <p className="hint">
+            {T.kort.smaaLinje(medFortegn(s.kortForKort.v1.spilfoering, decimaler(a.turnering.form)), medFortegn(s.kortForKort.v1.modspil, decimaler(a.turnering.form)))}
+          </p>
+          <a className="sekundaer knap-link" href={`#/kort/${s.nummer}`}>
+            {T.kort.faktorLink}
+          </a>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Kortet "Tast kortene" (SPEC-postmortem-2c-kort-for-kort.md, mock-up 9): for spil, hvor et kontraktspil er spillet. */
+function KortForKortKort({ s }: { s: Spil }) {
+  if (!s.spillet || s.kontrakt === 'Pas' || !s.spilfoerer || s.stik === null) return null;
+  return (
+    <section className="kort" aria-labelledby="h-kort-for-kort">
+      <h2 id="h-kort-for-kort">{T.kort.resultatTitel}</h2>
+      <p>{T.kort.knapTekst}</p>
+      <a className="primaer knap-link" href={`#/kort/${s.nummer}`}>
+        {s.kortForKort ? T.kort.knapResultat : T.kort.knap}
+      </a>
     </section>
   );
 }
@@ -249,6 +275,8 @@ export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) 
             </section>
 
             {s.spillet && s.faktorer && <SpilFaktorer key={s.nummer} a={a} s={s} />}
+
+            <KortForKortKort s={s} />
 
             <Raad spil={s} />
 

@@ -181,6 +181,8 @@ export interface Spil {
   /** De to næste mangler i et svar fra før v2a. */
   meldesamtale?: Meldesamtale | null;
   vaerd?: Vaerd | null;
+  /** Sat af appen (ikke af funktionen), når brugeren har tastet forløbet kort for kort: forløbet, svaret og v1's faktorer. */
+  kortForKort?: { forloeb: string[]; svar: import('./kort').KortSvar; v1: Faktorer };
 }
 
 export interface Analyse {

@@ -38,6 +38,11 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Slet alt',
   'Ja, slet alt',
   'Fortryd',
+  // SPEC-postmortem-2c-kort-for-kort.md: knapperne på Tast kortene.
+  'Tast kortene',
+  'Tast forløbet igen',
+  'Regn kort for kort',
+  'Prøv igen',
   'Kopiér aftalerne',
   /^Overskriv dem\b/,
   /^Slet aftenen\b/,

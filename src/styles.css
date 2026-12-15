@@ -3023,3 +3023,188 @@ h1:focus {
 .foer-efter tbody th {
   width: 26%;
 }
+
+/* v2c-2 (SPEC-postmortem-2c-kort-for-kort.md): Tast kortene og resultatet, mock-up 9 og 10. */
+.knap-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.kfk-linje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.kfk-midte {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: '. n .' 'w t e' '. s .';
+  gap: 6px;
+  justify-items: center;
+  align-items: center;
+  background: #fff;
+  border-radius: 24px;
+  padding: 12px;
+}
+.kfk-plads {
+  min-width: 56px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c8ccd2;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kfk-N { grid-area: n; }
+.kfk-W { grid-area: w; }
+.kfk-E { grid-area: e; }
+.kfk-S { grid-area: s; }
+.kfk-stiknr {
+  grid-area: t;
+  font-size: 0.78rem;
+  color: #4a4a4a;
+  text-align: center;
+}
+.kfk-bord {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 600px) {
+  .kfk-bord {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kfk-bord .kfk-haand[data-plads='N'],
+  .kfk-bord .kfk-haand[data-plads='S'] {
+    grid-column: 1 / -1;
+  }
+}
+.kfk-haand {
+  background: #fff;
+  border: 1px solid #c8ccd2;
+  border-radius: 16px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.kfk-haand.i-tur {
+  border: 2px solid #1a1a1a;
+}
+.kfk-farve {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 28px;
+}
+.kfk-farve > span:first-child {
+  width: 22px;
+}
+.kfk-lille {
+  min-width: 18px;
+  font-weight: 600;
+  color: #4a4a4a;
+  font-variant-numeric: tabular-nums;
+}
+.kfk-kort {
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 2px solid #1a1a1a;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  color: #1a1a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.kfk-kort.daempet {
+  border: 1px dashed #c8ccd2;
+  background: #f2f3f4;
+  color: #8a8f98;
+  font-weight: 600;
+  cursor: default;
+}
+.kfk-tom {
+  color: #8a8f98;
+}
+.kfk-fejl {
+  border: 2px solid #b3261e;
+}
+.kfk-knapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.kfk-sum,
+.kfk-faktorer {
+  width: 100%;
+  border-collapse: collapse;
+  background: #f2f3f4;
+  border-radius: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.kfk-sum caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 10px 12px 0;
+}
+.kfk-sum th,
+.kfk-sum td,
+.kfk-faktorer th,
+.kfk-faktorer td {
+  padding: 4px 12px;
+  font-weight: 400;
+  text-align: left;
+}
+.kfk-sum td,
+.kfk-faktorer td,
+.kfk-faktorer thead th {
+  text-align: right;
+}
+.kfk-sum .fed th,
+.kfk-sum .fed td,
+.kfk-faktorer .fed th,
+.kfk-faktorer .fed td {
+  font-weight: 700;
+}
+.kfk-kostede {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.kfk-kostede li {
+  padding: 10px 0;
+  border-top: 1px solid #e6e8eb;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.udskrift-kfk table {
+  border-collapse: collapse;
+  font-size: 0.85em;
+  margin-top: 2px;
+}
+.udskrift-kfk th,
+.udskrift-kfk td {
+  padding: 1px 10px 1px 0;
+  text-align: left;
+  font-weight: 400;
+}
+.udskrift-kfk {
+  break-inside: avoid;
+}
