@@ -19,10 +19,10 @@ export const FORAELDRE = {
 
 function Brand() {
   return (
-    <a className="tb-brand" href="/" aria-label="Kontraktbridge">
+    <a className="tb-brand" href="/" aria-label="7NT Kontraktbridge">
       <span className="tb-logo" aria-hidden="true">
         7NT
-      </span>
+      </span>{' '}
       <span className="tb-navn">{T.brand}</span>
     </a>
   );
