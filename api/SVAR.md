@@ -141,7 +141,7 @@ Summen over de spillede spil af faktorerne i `svar.spil[].faktorer`. Har et spil
 | `faktorer` | objekt eller null | de fire faktorer; null, når spillet ikke er spillet |
 | `modpartensFejl` | tal eller null | den del af `held`, hvor modparten spillede eller spillede modspil dårligere end med åbne kort: `max(0, P(S_faktisk) − P(S_ddEfter))`; 0 ved pas; null, når spillet ikke er spillet |
 | `udspilseffekt` | objekt eller null | udspillets pris |
-| `maerker` | liste | mærkerne for kontrakten ved bordet: `skvis` og `indspil` i den rækkefølge; tom, når ingen teknik er nødvendig, eller teknikken ikke er beregnet |
+| `maerker` | liste | mærkerne for kontrakten ved bordet i rækkefølgen `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`; tom, når ingen teknik er nødvendig, eller teknikken ikke er beregnet |
 | `teknik` | objekt | mærkerne i detaljer |
 | `raad` | objekt eller null | nøglebeslutningerne og udspillet; null, når teknikken ikke er beregnet |
 | `linje` | liste eller null | den bedste linje som 13 stik; null, når teknikken ikke er beregnet |
@@ -198,11 +198,14 @@ Kort skrives som udspil (`CA`, `HT`), pladser `N`, `E`, `S`, `W`. Alle stiktal e
 | --- | --- | --- |
 | `skvis` | objekt | spil med mærket `skvis` |
 | `indspil` | objekt | spil med mærket `indspil` |
+| `eliminering` | objekt | spil med mærket `eliminering` (eliminering mulig) |
+| `dyk` | objekt | spil med mærket `dyk` |
+| `holdup` | objekt | spil med mærket `holdup` |
 | `spilfoerer` | objekt | de spil, hvor parret var spilfører |
 
 ### svar.teknikker.maerke
 
-Samme felter for `skvis` og `indspil`.
+Samme felter for `skvis`, `indspil`, `eliminering`, `dyk` og `holdup`.
 
 | Felt | Type | Indhold |
 | --- | --- | --- |
@@ -227,6 +230,9 @@ Samme felter for `skvis` og `indspil`.
 | `stikFoerP` | tal eller null | antal stik før `P` (7 i et helt spil) |
 | `skvis` | objekt eller null | mærket `skvis`; null, når en skvis ikke er nødvendig |
 | `indspil` | objekt eller null | mærket `indspil`; null, når et indspil ikke er nødvendigt |
+| `eliminering` | objekt eller null | mærket `eliminering` (vindue 3); null, når indspillet ikke er nødvendigt, eller ingen sidefarve er spillet ud hos den indspillede |
+| `dyk` | objekt eller null | mærket `dyk` (vindue 3): det første nødvendige dyk på linjen; null, når der ikke er et |
+| `holdup` | objekt eller null | mærket `holdup` (vindue 3): det første nødvendige hold-up på linjen; null, når der ikke er et |
 | `kastIndSkvis` | sand/falsk | sand, når begge mærker er mod samme modspiller, og skvisstikket ligger før indspilsstikket |
 
 ### svar.spil[].teknik.skvis
@@ -249,6 +255,48 @@ Samme felter for `skvis` og `indspil`.
 | `kort` | tekst eller null | indspilskortet: det første kort, spilførersiden lagde i indspilsstikket |
 | `medTeknik` | tal | spilførersidens DD-stik i hele spillet (med indspillet) |
 | `udenTeknik` | tal | stikkene i det tænkte spil, hvor begge modspillere må give udspillet fra sig |
+
+### svar.spil[].teknik.eliminering
+
+Eliminering mulig: indspillet er nødvendigt (`indspil`), og for hver indspillet modspiller findes en sidefarve, hvor han havde kort ved udspillet, er tom ved indspilsstikket, og hvor spilførersiden har spillet mindst to kort efter udspillet. Det er ikke bevist, at selve elimineringen var nødvendig, fordi løseren kun regner de sidste seks stik.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `mod` | tekst | som for indspil |
+| `stik` | tal | indspilsstikket |
+| `farver` | liste | de sidefarver, der er elimineret (`S`, `H`, `D`, `C`); ved `begge` og `en af dem` farverne hos begge |
+| `medTeknik` | tal | som for indspil |
+| `udenTeknik` | tal | som for indspil |
+
+### svar.spil[].teknik.dyk
+
+Dyk: et valg på linjen, hvor spilleren kan vinde stikket **sikkert** (intet kort hos de modspillere, der endnu ikke har spillet, slår det), og kun at lade være holder DD-tallet. Stikket er ledet af spillerens egen side. Mærket `holdup` har de samme felter, men stikket er ledet af modparten. Det første stik på linjen vises.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `side` | tekst | `spilfoering` eller `modspil`: den side, der dykker |
+| `antal` | tal | antal dyk af samme slags på linjen |
+| `stik` | tal | stiknummer (1 til 13) |
+| `haand` | tekst | pladsen, der dykker |
+| `kort` | tekst | det kort, der spilles |
+| `farve` | tekst | den farve, stikket er ledet i |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet, når der dykkes |
+| `udenTeknik` | tal | spilførersidens DD-stik, hvis stikket i stedet vindes |
+
+### svar.spil[].teknik.holdup
+
+Samme felter som `dyk`; stikket er ledet af modparten.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `side` | tekst | `spilfoering` eller `modspil`: den side, der dykker |
+| `antal` | tal | antal dyk af samme slags på linjen |
+| `stik` | tal | stiknummer (1 til 13) |
+| `haand` | tekst | pladsen, der dykker |
+| `kort` | tekst | det kort, der spilles |
+| `farve` | tekst | den farve, stikket er ledet i |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet, når der dykkes |
+| `udenTeknik` | tal | spilførersidens DD-stik, hvis stikket i stedet vindes |
 
 ### svar.spil[].raad
 

@@ -1,10 +1,15 @@
-"""Mærkerne skvis og indspil, nøglebeslutningerne og udspillet for ét spil (SPEC-postmortem-1b-maerker.md).
+"""Mærkerne skvis, indspil, eliminering, dyk og hold-up, nøglebeslutningerne og udspillet for ét spil
+(SPEC-postmortem-1b-maerker.md og SPEC-postmortem-3-flere-teknikker.md).
 
 En teknik er nødvendig, når stiktallet falder uden den. Fra stillingen `P` på den bedste linje, når der er `N` stik
 tilbage, regner slutstillingsløseren to tænkte spil:
 
 - uden afkasttvang (modspillerne må passe, når de ikke kan bekende): falder tallet, er en skvis nødvendig;
 - uden udspilstvang (modspillerne må give udspillet fra sig): falder tallet, er et indspil nødvendigt.
+
+Vindue 3 lægger tre mærker oven på: dyk og hold-up (`_dyk_og_holdup`: kun det at lade være holder DD-tallet, og
+et kort, der slår stikket sikkert) og eliminering mulig (et nødvendigt indspil, hvor modspilleren er tom i en
+sidefarve, spilførersiden har spillet i). Trumfkup er ikke med: se Afklaret i SPEC-postmortem-3-flere-teknikker.md.
 
 `analyser` giver felterne `maerker`, `teknik`, `raad` og `linje`, som de står i svaret (SVAR.md). Ingen navne.
 """
@@ -36,7 +41,8 @@ def ikke_beregnet(grund):
     return {
         'maerker': [],
         'teknik': {'beregnet': False, 'grund': grund, 'udspilAntaget': None, 'stikFoerP': None, 'skvis': None,
-                   'indspil': None, 'kastIndSkvis': False},
+                   'indspil': None, 'eliminering': None, 'dyk': None, 'holdup': None,
+                   'kastIndSkvis': False},
         'raad': None,
         'linje': None,
     }
@@ -175,15 +181,95 @@ def _analyser(haender, trumf, spilfoerer, udspil, udspiller, frist):
     kast_ind_skvis = bool(skvis and indspil and skvis['mod'] == indspil['mod'] and skvis['mod'] in PLADSER
                           and skvis['stik'] is not None and indspil['stik'] is not None
                           and skvis['stik'] < indspil['stik'])
+    eliminering = _eliminering(linje, indspil, fund.get('indspil'))
+    dyk, holdup = _dyk_og_holdup(linje, trumf)
     raad = _noeglebeslutninger(linje, trumf, stik_foer_p, skvis, indspil)
     raad['udspil'] = udspilsraad
     return {
-        'maerker': [m for m, x in (('skvis', skvis), ('indspil', indspil)) if x],
+        'maerker': [m for m, x in (('skvis', skvis), ('indspil', indspil),
+                                   ('eliminering', eliminering), ('dyk', dyk), ('holdup', holdup)) if x],
         'teknik': {'beregnet': True, 'grund': None, 'udspilAntaget': antaget, 'stikFoerP': stik_foer_p,
-                   'skvis': skvis, 'indspil': indspil, 'kastIndSkvis': kast_ind_skvis},
+                   'skvis': skvis, 'indspil': indspil, 'eliminering': eliminering,
+                   'dyk': dyk, 'holdup': holdup, 'kastIndSkvis': kast_ind_skvis},
         'raad': raad,
         'linje': linje.stik,
     }
+
+
+# Vindue 3: eliminering, dyk og hold-up
+
+def _spillere(stik):
+    """[(plads, kort)] i spillerækkefølge for et færdigt stik."""
+    start = PLADSER.index(stik['udspiller'])
+    return [(PLADSER[(start + n) % 4], k) for n, k in enumerate(stik['kort'])]
+
+
+def _eliminering(linje, indspil, fund):
+    """Eliminering mulig: indspillet er nødvendigt, og for hver indspillet modspiller findes en sidefarve, hvor han
+    havde kort ved udspillet, er tom ved indspilsstikket, og spilførersiden har spillet mindst to kort i efter
+    udspillet. Ikke bevist nødvendig (løseren når kun de sidste seks stik)."""
+    if not indspil or indspil['stik'] is None:
+        return None
+    t = indspil['stik'] - 1
+    start, nu = linje.stillinger[0]['haender'], linje.stillinger[t]['haender']
+    spillet = {f: 0 for f in 'SHDC'}
+    for stik in linje.stik[:t]:
+        for p, k in _spillere(stik):
+            if linje.er_spilfoerer(p):
+                spillet[k[0]] += 1
+    farver = set()
+    for m in fund['saet']:
+        e = {f for f in 'SHDC' if f != linje.trumf and any(k[0] == f for k in start[m])
+             and not any(k[0] == f for k in nu[m]) and spillet[f] >= 2}
+        if not e:
+            return None
+        farver |= e
+    return {'mod': indspil['mod'], 'stik': indspil['stik'], 'farver': [f for f in 'SHDC' if f in farver],
+            'medTeknik': indspil['medTeknik'], 'udenTeknik': indspil['udenTeknik']}
+
+
+def _sikker(tr, kort, trumf, side):
+    """Vinder kortet stikket, uanset hvad de modspillere, der endnu ikke har spillet, lægger? Et kort, som kun
+    vinder, fordi modparten bagved ikke har et højere, tæller ikke som en mulighed for at vinde (kongen foran esset)."""
+    spillet = {p for p, _ in tr['igang']} | {tr['haand']}
+    for m in PLADSER:
+        if m in spillet or (m in side) == (tr['haand'] in side):
+            continue
+        hand = tr['haender'][m]
+        farve = tr['igang'][0][1][0]
+        lovlige = [k for k in hand if k[0] == farve] or hand
+        if any(_slaar(k, kort, trumf) for k in lovlige):
+            return False
+    return True
+
+
+def _dyk_og_holdup(linje, trumf):
+    """Dyk og hold-up på linjen: et valg, hvor spilleren kan vinde stikket, og kun at lade være holder DD-tallet.
+    Hold-up i et stik ledet af modparten, dyk i et stik ledet af egen side. Det første stik vises, `antal` er alle."""
+    ud = {'dyk': None, 'holdup': None}
+    side = linje.side
+    for tr in linje.traek:
+        if tr['givet'] or not tr['igang']:
+            continue
+        v, muligheder = tr['vaerdier'], tr['muligheder']
+        spilfoerer = tr['haand'] in side
+        tal = [v[g[0]] for g in muligheder]
+        bedst = max(tal) if spilfoerer else min(tal)
+        holder = [g for g, x in zip(muligheder, tal) if x == bedst]
+        if len(holder) == len(muligheder) or not _dyk(tr, muligheder, holder, trumf, side):
+            continue
+        plads, bedste = _har_stikket(tr['igang'], trumf)
+        vindere = [x for g, x in zip(muligheder, tal) if _slaar(g[0], bedste, trumf)]
+        if not any(_slaar(g[0], bedste, trumf) and _sikker(tr, g[0], trumf, side) for g in muligheder):
+            continue        # intet af de kort, der slår stikket nu, vinder det sikkert
+        hvis_vundet = max(vindere) if spilfoerer else min(vindere)
+        navn = 'holdup' if (tr['igang'][0][0] in side) != spilfoerer else 'dyk'
+        if ud[navn] is None:
+            ud[navn] = {'side': 'spilfoering' if spilfoerer else 'modspil', 'antal': 0, 'stik': tr['stik'],
+                        'haand': tr['haand'], 'kort': tr['kort'], 'farve': tr['igang'][0][1][0],
+                        'medTeknik': bedst, 'udenTeknik': hvis_vundet}
+        ud[navn]['antal'] += 1
+    return ud['dyk'], ud['holdup']
 
 
 # Nøglebeslutninger

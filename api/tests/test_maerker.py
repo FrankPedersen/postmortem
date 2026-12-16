@@ -36,7 +36,7 @@ def test_3_maerkerne_paa_slutstillingerne(st):
     svar = stilling(st)
     t = svar['teknik']
     assert t['beregnet'] is True and t['stikFoerP'] == 0
-    assert svar['maerker'] == [m for m in ('skvis', 'indspil') if m.capitalize() in st]
+    assert [m for m in svar['maerker'] if m in ('skvis', 'indspil')] == [m for m in ('skvis', 'indspil') if m.capitalize() in st]
     if 'Skvis' in st:
         som_forventet(t['skvis'], st['Skvis'], int(st['V']))
     else:
@@ -64,7 +64,7 @@ def test_4_hele_spil_giver_de_forventede_maerker(sp):
     svar = helt_spil(sp)
     t = svar['teknik']
     assert t['beregnet'] is True and t['udspilAntaget'] is False and t['stikFoerP'] == 7
-    assert svar['maerker'] == sp['Maerker'].split()
+    assert [m for m in svar['maerker'] if m in ('skvis', 'indspil')] == sp['Maerker'].split()   # de nye mærker: test_teknikker3.py
     for navn in ('skvis', 'indspil'):
         if navn in svar['maerker']:
             assert t[navn]['mod'] == felter(sp[navn.capitalize()])['mod']

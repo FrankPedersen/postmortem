@@ -39,6 +39,21 @@
    "somSpilfoerer": 0,
    "taget": 0
   },
+  "eliminering": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "dyk": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "holdup": {
+   "spil": 1,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
   "spilfoerer": {
    "spil": 16,
    "ddStik": 12
@@ -227,6 +242,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -632,6 +650,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -997,6 +1018,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1369,6 +1393,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1770,6 +1797,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2209,6 +2239,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2562,6 +2595,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2996,6 +3032,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3403,6 +3442,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3787,6 +3829,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4181,6 +4226,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4566,6 +4614,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4968,6 +5019,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5375,6 +5429,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5736,6 +5793,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6151,6 +6211,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6483,6 +6546,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6862,6 +6928,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -7275,6 +7344,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -7642,6 +7714,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8041,6 +8116,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8440,6 +8518,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8812,6 +8893,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -9214,6 +9298,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -9580,7 +9667,9 @@
     "udspilAf": "parret",
     "ukendt": false
    },
-   "maerker": [],
+   "maerker": [
+    "holdup"
+   ],
    "teknik": {
     "beregnet": true,
     "grund": null,
@@ -9588,6 +9677,18 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": {
+     "side": "modspil",
+     "antal": 1,
+     "stik": 2,
+     "haand": "N",
+     "kort": "H2",
+     "farve": "H",
+     "medTeknik": 8,
+     "udenTeknik": 9
+    },
     "kastIndSkvis": false
    },
    "raad": {
@@ -9960,6 +10061,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -10303,6 +10407,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -10680,6 +10787,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11051,6 +11161,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11411,6 +11524,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11748,6 +11864,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -12096,6 +12215,9 @@
     "stikFoerP": 7,
     "skvis": null,
     "indspil": null,
+    "eliminering": null,
+    "dyk": null,
+    "holdup": null,
     "kastIndSkvis": false
    },
    "raad": {

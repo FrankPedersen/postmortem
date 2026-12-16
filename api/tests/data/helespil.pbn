@@ -1,7 +1,7 @@
 % Hele spil til vindue 1b (SPEC-postmortem-1b-maerker.md). Konstruerede spil uden navne; Syd er spilfører.
 % H1-H4 er bygget ved at udvide slutstillingerne T1, T4, T5 og T7 med tidlige stik og et udspil.
 % H5 og H6 skal ikke have noget mærke. DDS har bekræftet DD-tallet efter udspillet (feltet Med) i hvert spil.
-% Felterne Viser, Maerker, Skvis, Indspil, KastIndSkvis, Med og Uden er ikke PBN-standard; de er det, testene forventer.
+% Felterne Viser, Maerker, Skvis, Indspil, Eliminering (vindue 3), KastIndSkvis, Med og Uden er ikke PBN-standard; de er det, testene forventer.
 
 [Board "H1"]
 [Viser "T1 udvidet: positionel simpel skvis mod Vest i spar og hjerter"]
@@ -33,6 +33,7 @@
 [Lead "C2"]
 [Maerker "indspil"]
 [Indspil "mod=W"]
+[Eliminering "mod=W stik=10 farver=DC"]
 [Med "12"]
 [Uden "11"]
 
@@ -45,6 +46,7 @@
 [Maerker "skvis indspil"]
 [Skvis "mod=W"]
 [Indspil "mod=W"]
+[Eliminering "mod=W stik=11 farver=DC"]
 [KastIndSkvis "ja"]
 [Med "12"]
 [Uden "11"]
