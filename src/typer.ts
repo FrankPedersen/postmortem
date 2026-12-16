@@ -40,8 +40,13 @@ export interface Deltager {
 
 export type Faktorer = Record<Faktor, number>;
 
-/** Mærkerne fra vindue 1b: en skvis eller et indspil er nødvendigt i de sidste seks stik (SVAR.md, Teknik og råd). */
-export type Maerke = 'skvis' | 'indspil';
+/**
+ * Mærkerne fra vindue 1b: en skvis eller et indspil er nødvendigt i de sidste seks stik (SVAR.md, Teknik og råd), og fra
+ * vindue 3 eliminering mulig, dyk og hold-up (SPEC-postmortem-3-flere-teknikker.md).
+ */
+export type Maerke = 'skvis' | 'indspil' | 'eliminering' | 'dyk' | 'holdup';
+/** De mærker, der er en nøglebeslutning i rådene. */
+export type NoegleMaerke = 'skvis' | 'indspil';
 export type Kuloer = 'S' | 'H' | 'D' | 'C';
 
 export interface TeknikMaerke {
@@ -55,6 +60,19 @@ export interface TeknikMaerke {
   udenTeknik: number;
 }
 
+/** Dyk og hold-up: det første stik, hvor kun det at lade være at vinde holder DD-tallet (vindue 3). */
+export interface DykMaerke {
+  side: 'spilfoering' | 'modspil';
+  antal: number;
+  stik: number;
+  haand: Plads;
+  kort: string;
+  farve: Kuloer;
+  /** Spilførersidens stik i hele spillet, når der dykkes, og hvis stikket vindes. */
+  medTeknik: number;
+  udenTeknik: number;
+}
+
 export interface Teknik {
   beregnet: boolean;
   grund: 'ikke spillet' | 'pas' | 'tid' | 'fejl' | null;
@@ -62,6 +80,10 @@ export interface Teknik {
   stikFoerP: number | null;
   skvis: TeknikMaerke | null;
   indspil: TeknikMaerke | null;
+  /** Vindue 3; mangler i svar fra en ældre funktion. */
+  eliminering?: TeknikMaerke | null;
+  dyk?: DykMaerke | null;
+  holdup?: DykMaerke | null;
   kastIndSkvis: boolean;
 }
 
@@ -71,7 +93,7 @@ export interface Noeglebeslutning {
   kort: string;
   /** Spilførersidens stik i hele spillet, når kortet spilles. */
   dd: number;
-  maerke: Maerke | null;
+  maerke: NoegleMaerke | null;
   alternativer: { kort: string[]; dd: number }[];
 }
 
@@ -96,6 +118,9 @@ export interface MaerkeTal {
 export interface Teknikker {
   skvis: MaerkeTal;
   indspil: MaerkeTal;
+  eliminering?: MaerkeTal;
+  dyk?: MaerkeTal;
+  holdup?: MaerkeTal;
   spilfoerer: { spil: number; ddStik: number };
 }
 

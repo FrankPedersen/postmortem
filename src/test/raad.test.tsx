@@ -126,7 +126,7 @@ describe('Råd til spilføringen, 452 spil 18 (indspil)', () => {
     const t = s.teknik!.indspil!;
     expect([t.mod, t.stik, t.kort, t.medTeknik, t.udenTeknik]).toEqual(['E', 9, 'HJ', 10, 9]);
     const r = spilføring();
-    expect([...r.querySelectorAll('.teknik-maerke')].map(tekst)).toEqual(['Indspil muligt · stik 9']);
+    expect([...r.querySelectorAll('.teknik-maerke')].map(tekst)).toEqual(['Indspil muligt · stik 9', 'Eliminering mulig · stik 9']);
     expect(within(r).getByRole('heading', { level: 3, name: 'Indspil mod Øst' })).toBeTruthy();
     expect(tekst(r)).toContain('Uden indspillet 9 stik, med 10.');
     expect(s.linje![8]).toMatchObject({ udspiller: 'N', vinder: 'E' });
@@ -137,9 +137,13 @@ describe('Råd til spilføringen, 452 spil 18 (indspil)', () => {
   it('forklaringen bruger ordbogens ord, og linkene går til Indspil og Slutspil', () => {
     vis('#/spil/18', par());
     const r = spilføring();
-    expect(tekst(within(r).getByText('Sådan spotter du den').parentElement)).toMatch(/^Sådan spotter du den Et indspil er en form for slutspil/);
+    expect(tekst(within(r).getAllByText('Sådan spotter du den')[0].parentElement)).toMatch(/^Sådan spotter du den Et indspil er en form for slutspil/);
     const links = within(r).getAllByRole('link').map((a) => [tekst(a), a.getAttribute('href')]);
-    expect(links).toEqual([['Indspil i ordbogen', '/ordbog/#indspil'], ['Slutspil i ordbogen', '/ordbog/#slutspil']]);
+    expect(links).toEqual([
+      ['Indspil i ordbogen', '/ordbog/#indspil'],
+      ['Eliminering i ordbogen', '/ordbog/#eliminering'],
+      ['Slutspil i ordbogen', '/ordbog/#slutspil'],
+    ]);
     expect(tekst(modspil())).toContain('Indspillet er mod Øst. Det bedste modspil kan ikke forhindre det.');
   });
 });
@@ -162,7 +166,7 @@ describe('Råd til modspillet, 450 spil 9 (indspil mod holdet, der var i modspil
     const t = spil(hold(), 9).teknik!.indspil!;
     expect([t.mod, t.stik, t.kort, t.medTeknik, t.udenTeknik]).toEqual(['N', 11, 'H7', 10, 9]);
     const r = modpartensSpil();
-    expect([...r.querySelectorAll('.teknik-maerke')].map(tekst)).toEqual(['Indspil muligt mod jer · stik 11']);
+    expect([...r.querySelectorAll('.teknik-maerke')].map(tekst)).toEqual(['Indspil muligt mod jer · stik 11', 'Eliminering mulig mod jer · stik 11']);
     expect(within(r).getByRole('heading', { level: 3, name: 'Indspil mod jer (Nord)' })).toBeTruthy();
     expect(tekst(r)).toContain('Uden indspillet 9 stik, med 10.');
     expect(tekst(r)).toContain('Indspilskortet er ♥7 i stik 11, spillet fra Vest. Nord vinder stikket og skal spille ud.');
@@ -239,6 +243,7 @@ describe('Kast-ind-skvis og dobbeltskvis', () => {
     const a = par();
     const s = spil(a, 18);
     s.maerker = ['skvis', 'indspil'];
+    s.teknik = { ...s.teknik!, eliminering: null };
     s.teknik = { ...s.teknik!, skvis: { mod: 'E', stik: 8, kort: s.linje![7].kort[0], farver: ['H', 'D'], medTeknik: 10, udenTeknik: 9 }, kastIndSkvis: true };
     vis('#/spil/18', a);
     const r = spilføring();

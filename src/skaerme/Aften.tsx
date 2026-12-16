@@ -3,7 +3,7 @@ import { dato, decimaler, kontrakt, medFortegn, tal } from '../format';
 import { T } from '../tekster';
 import type { Analyse, Maerke, Spil, VaelgSvar } from '../typer';
 import { FAKTORER } from '../typer';
-import { faktorSum, holdNavn, maerke, resultatArt, spilSum, tagetVedBordet, teknikMaerker, teknikTekst, udspilTekst } from '../udledt';
+import { ALLE_MAERKER, faktorSum, holdNavn, maerke, resultatArt, spilSum, tagetVedBordet, teknikMaerker, teknikTekst, udspilTekst } from '../udledt';
 import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
 import { Farver, FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import type { Valg } from '../vaerd';
@@ -34,7 +34,7 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
   const antal = a.spil.length;
   const tabte = a.spil.filter((s) => (spilSum(s) ?? 0) < 0);
   // Vindue 1b: spillene med hvert mærke. Et svar fra før vindue 1b har ikke teknikker; så vises hverken kort eller filtre.
-  const MAERKER: Maerke[] = ['skvis', 'indspil'];
+  const MAERKER: Maerke[] = ALLE_MAERKER;
   const med = (m: Maerke) => a.spil.filter((s) => teknikMaerker(s).some((x) => x.navn === m));
   // Filteret "Værd at se på" viser de 8 på listen i spillenes rækkefølge.
   const værd = a.spil.filter((s) => a.vaerdAtSePaa?.liste.includes(s.nummer));

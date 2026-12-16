@@ -1,7 +1,8 @@
 import { kort, kortGruppe, opremsning, SYMBOL } from '../format';
 import { T } from '../tekster';
-import type { Maerke, Noeglebeslutning, Plads, Spil, TeknikMaerke } from '../typer';
-import { lagdeKortet, teknikMaerker, teknikTekst, viSpillede } from '../udledt';
+import type { DykMaerke, Maerke, Noeglebeslutning, Plads, Spil, TeknikMaerke } from '../typer';
+import { erDyk, lagdeKortet, teknikMaerker, teknikTekst, viSpillede } from '../udledt';
+import type { SlutspilNavn } from '../udledt';
 import { Farver } from '../ui/Ramme';
 import { Slutstilling } from '../ui/Slutstilling';
 
@@ -47,11 +48,11 @@ function Beslutning({ spil, n, modspil }: { spil: Spil; n: Noeglebeslutning; mod
 }
 
 /** Et mærke i detaljer: hvem det er mod, stikkene med og uden, kortet, stillingen og "Sådan spotter du den". */
-function TeknikBlok({ spil, navn, m }: { spil: Spil; navn: Maerke; m: TeknikMaerke }) {
+function TeknikBlok({ spil, navn, m }: { spil: Spil; navn: SlutspilNavn; m: TeknikMaerke }) {
   const modJer = !viSpillede(spil);
   const hvem = modHvem(m, modJer);
   const dobbelt = navn === 'skvis' && m.mod === 'begge';
-  const titel = navn === 'indspil' ? T.raad.titel.indspil(hvem) : dobbelt ? T.raad.titel.dobbeltskvis(hvem) : T.raad.titel.skvis(hvem);
+  const titel = navn === 'indspil' ? T.raad.titel.indspil(hvem) : navn === 'eliminering' ? T.raad.titel.eliminering(hvem) : dobbelt ? T.raad.titel.dobbeltskvis(hvem) : T.raad.titel.skvis(hvem);
   const kastInd = !!spil.teknik?.kastIndSkvis;
   const stik = m.stik;
   const x = stik !== null ? spil.linje?.[stik - 1] : undefined;
@@ -62,24 +63,47 @@ function TeknikBlok({ spil, navn, m }: { spil: Spil; navn: Maerke; m: TeknikMaer
       const farver = opremsning((m.farver ?? []).map((f) => SYMBOL[f]));
       const rest = !farver ? '' : m.mod === 'begge' || m.mod === 'en af dem' ? T.raad.skvisFarverFlere(farver) : T.raad.skvisFarver(T.plads[m.mod], farver);
       kortet = T.raad.skviskort(kort(m.kort), stik, T.plads[fra]) + rest;
-    } else {
+    } else if (navn === 'indspil') {
       kortet = T.raad.indspilskort(kort(m.kort), stik, T.plads[fra], T.plads[x.vinder]);
     }
+  }
+  if (navn === 'eliminering') {
+    const farver = opremsning((m.farver ?? []).map((f) => SYMBOL[f]));
+    kortet = (farver ? T.raad.eliminerKort(farver, modHvem(m, false)) + ' ' : '') + T.raad.elimineringNote;
   }
   const spot = kastInd ? T.raad.spot.kastInd : dobbelt ? T.raad.spot.dobbeltskvis : T.raad.spot[navn];
   return (
     <div className="teknik">
       <h3>{titel}</h3>
-      <p className="teknik-tal">{T.raad.uden[navn](m.udenTeknik, m.medTeknik)}</p>
+      {navn !== 'eliminering' && <p className="teknik-tal">{T.raad.uden[navn](m.udenTeknik, m.medTeknik)}</p>}
       {kortet && (
         <p>
           <Farver>{kortet}</Farver>
         </p>
       )}
       {kastInd && navn === 'indspil' && m.mod !== 'begge' && m.mod !== 'en af dem' && <p>{T.raad.kastInd(T.plads[m.mod])}</p>}
-      {stik !== null && x && <Slutstilling spil={spil} stik={stik} />}
+      {navn !== 'eliminering' && stik !== null && x && <Slutstilling spil={spil} stik={stik} />}
       <div className="spot">
         <span className="eyebrow">{T.raad.spotTitel}</span> <p>{spot}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Dyk og hold-up: stikket, kortet og stikkene med og uden. */
+function DykBlok({ spil, navn, m }: { spil: Spil; navn: 'dyk' | 'holdup'; m: DykMaerke }) {
+  const x = spil.linje?.[m.stik - 1];
+  return (
+    <div className="teknik">
+      <h3>{T.raad.titel[navn](SYMBOL[m.farve])}</h3>
+      <p className="teknik-tal">{T.raad.dykTal(m.medTeknik, m.udenTeknik)}</p>
+      <p>
+        <Farver>{`${T.raad.dykSide[m.side]}: ${T.raad.dykKort(kort(m.kort), T.plads[m.haand], m.stik)}`}</Farver>
+        {m.antal > 1 ? ` ${T.raad.dykAntal(m.antal)}` : ''}
+      </p>
+      {x && <Slutstilling spil={spil} stik={m.stik} />}
+      <div className="spot">
+        <span className="eyebrow">{T.raad.spotTitel}</span> <p>{T.raad.spot[navn]}</p>
       </div>
     </div>
   );
@@ -90,7 +114,7 @@ function Spilfoering({ spil }: { spil: Spil }) {
   const mærker = teknikMaerker(spil);
   const liste = spil.raad!.spilfoering;
   if (mærker.length === 0 && liste.length === 0) return null;
-  const opslag: ('skvis' | 'indspil' | 'slutspil')[] = mærker.length ? [...mærker.map((x) => x.navn), 'slutspil'] : [];
+  const opslag: (Maerke | 'slutspil')[] = mærker.length ? [...mærker.map((x) => x.navn), ...(mærker.some((x) => !erDyk(x)) ? (['slutspil'] as const) : [])] : [];
   return (
     <section className="kort raad" aria-labelledby="h-raad-spilfoering">
       <div className="kort-hoved">
@@ -106,9 +130,13 @@ function Spilfoering({ spil }: { spil: Spil }) {
         )}
       </div>
       <p className="raad-intro">{T.raad.intro}</p>
-      {mærker.map(({ navn, m }) => (
-        <TeknikBlok key={navn} spil={spil} navn={navn} m={m} />
-      ))}
+      {mærker.map((x) =>
+        erDyk(x) ? (
+          x.m.side === 'spilfoering' && <DykBlok key={x.navn} spil={spil} navn={x.navn} m={x.m} />
+        ) : (
+          <TeknikBlok key={x.navn} spil={spil} navn={x.navn} m={x.m} />
+        ),
+      )}
       {liste.length > 0 && (
         <ol className="raad-liste" aria-label={T.raad.noegle}>
           {liste.map((n) => (
@@ -174,11 +202,15 @@ function Modspil({ spil }: { spil: Spil }) {
           <Beslutning key={`${n.stik}-${n.haand}`} spil={s} n={n} modspil />
         ))}
       </ol>
-      {teknikMaerker(s).map(({ navn, m }) => (
-        <p className="teknik-mod" key={navn}>
-          {T.raad.modHvem[navn](modHvem(m, !vi))}
-        </p>
-      ))}
+      {teknikMaerker(s).map((x) =>
+        erDyk(x) ? (
+          x.m.side === 'modspil' && <DykBlok key={x.navn} spil={s} navn={x.navn} m={x.m} />
+        ) : (
+          <p className="teknik-mod" key={x.navn}>
+            {T.raad.modHvem[x.navn](modHvem(x.m, !vi))}
+          </p>
+        ),
+      )}
     </section>
   );
 }

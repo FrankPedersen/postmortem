@@ -67,6 +67,8 @@ export const FALSKE_TRÆF: readonly RegExp[] = [
   /^Brug Bordresultater eller Personligt regnskab$/,
   /^Hold \d+\b/,
   /^Hold · imp$/,
+  // Hold-up er et mærke og en teknik (vindue 3), ikke bydeform.
+  /^Hold-up\b/i,
 ];
 
 const PREFIX = /^[\s"'“„«(\[▶→←↓↑✓✗·•–—#*>-]*/;

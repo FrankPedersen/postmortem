@@ -1,7 +1,7 @@
 /** Det, appen udleder af svaret: middel, summer, mærker, feltets grupper og hp. Ingen beregning af bridge her. */
 import { kontrakt, kort, medFortegn, parKontrakt } from './format';
 import { T } from './tekster';
-import type { Analyse, Faktorer, Maerke, Plads, Spil, TeknikMaerke } from './typer';
+import type { Analyse, DykMaerke, Faktorer, Maerke, Plads, Spil, TeknikMaerke } from './typer';
 import { FAKTORER } from './typer';
 
 export const PLADSER: readonly Plads[] = ['N', 'E', 'S', 'W'];
@@ -110,24 +110,36 @@ export function hp(haand: string): number {
 /** Parret eller holdet var i modspil mod en kontrakt (ikke pas). */
 export const viVarIModspil = (s: Spil) => s.spilfoerer !== null && !viSpillede(s);
 
-/** Spillets mærker med detaljerne fra teknik, i svarets rækkefølge (skvis før indspil). */
-export function teknikMaerker(s: Spil): { navn: Maerke; m: TeknikMaerke }[] {
+/** Mærkerne i svarets rækkefølge. */
+export const ALLE_MAERKER: Maerke[] = ['skvis', 'indspil', 'eliminering', 'dyk', 'holdup'];
+/** Skvis, indspil og eliminering mulig: slutspil i de sidste seks stik, med en modspiller, mærket er mod. */
+export type SlutspilNavn = 'skvis' | 'indspil' | 'eliminering';
+export type Fundet = { navn: SlutspilNavn; m: TeknikMaerke } | { navn: 'dyk' | 'holdup'; m: DykMaerke };
+export const erDyk = (x: Fundet): x is { navn: 'dyk' | 'holdup'; m: DykMaerke } => x.navn === 'dyk' || x.navn === 'holdup';
+
+/** Spillets mærker med detaljerne fra teknik, i svarets rækkefølge (skvis, indspil, eliminering, dyk, hold-up). */
+export function teknikMaerker(s: Spil): Fundet[] {
   const t = s.teknik;
   if (!s.spillet || !t?.beregnet) return [];
-  return (['skvis', 'indspil'] as const).flatMap((navn) => (t[navn] ? [{ navn, m: t[navn]! }] : []));
+  return ALLE_MAERKER.flatMap((navn) => {
+    const m = t[navn];
+    return m ? [{ navn, m } as Fundet] : [];
+  });
 }
 
 /** Mærket som tekst: "Skvis mulig", "Indspil muligt mod jer", med stikket, når det ønskes: "Skvis mulig · stik 9". */
 export function teknikTekst(s: Spil, navn: Maerke, medStik = false): string {
-  const tekst = T.teknik.maerke[navn] + (viVarIModspil(s) ? T.teknik.modJer : '');
+  const tekst = T.teknik.maerke[navn] + (viVarIModspil(s) && navn !== 'dyk' && navn !== 'holdup' ? T.teknik.modJer : '');
   const stik = s.teknik?.[navn]?.stik ?? null;
   return medStik && stik !== null ? T.teknik.medStik(tekst, stik) : tekst;
 }
 
 /** "Taget ved jeres bord": spil med et mærke, hvor parret var spilfører, og hvor mange af dem de tog stikkene i. */
 export function tagetVedBordet(a: Analyse): { taget: number; af: number } {
-  const egne = a.spil.filter((s) => viSpillede(s) && teknikMaerker(s).length > 0);
-  const taget = egne.filter((s) => s.stik !== null && teknikMaerker(s).every(({ m }) => s.stik! >= m.medTeknik));
+  // Kun skvis og indspil: tallet gælder, om spilfører tog stikkene med teknikken (ikke dyk og hold-up, der også kan være modspillets).
+  const klassisk = (s: Spil) => teknikMaerker(s).filter((x) => x.navn === 'skvis' || x.navn === 'indspil');
+  const egne = a.spil.filter((s) => viSpillede(s) && klassisk(s).length > 0);
+  const taget = egne.filter((s) => s.stik !== null && klassisk(s).every(({ m }) => s.stik! >= m.medTeknik));
   return { taget: taget.length, af: egne.length };
 }
 
