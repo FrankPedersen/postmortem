@@ -1,0 +1,9 @@
+# SPEC-sikkerhed-csp: Content-Security-Policy og referrer som meta-tags
+
+Afgrænsning (Frank godkendt 15. dec 2026, efter SEO- og finish-trådene): en politik i hver side, `tools/csp.mjs` (i Fordelingstræneren `scripts/csp.mjs`) og en test i CI.
+
+- GitHub Pages kan ikke sætte headers, så politikken står i `<meta http-equiv="Content-Security-Policy">` efter `<meta charset>`, sammen med `<meta name="referrer" content="strict-origin-when-cross-origin">`. Meta-CSP kan ikke `frame-ancestors`, `report-uri` og `sandbox`: beskyttelse mod clickjacking og rapportering kræver en proxy (fx Cloudflare) foran sitet og er ikke med.
+- Politikken: `default-src 'self'`; `script-src 'self'` plus en SHA-256-hash for hvert inline script (ikke JSON-LD), så injicerede scripts og eval afvises; `style-src 'self' 'unsafe-inline'` (siderne bruger mange inline styles; streng style-src ville kræve at flytte dem alle); `img-src 'self' data: blob:`; `font-src 'self' data:`; `connect-src 'self'` plus de adresser, en side bruger (Om mig: kontaktfunktionen; Meldebordet: `https://0.peerjs.com` og `wss://0.peerjs.com`; Post Mortem: Azure-funktionen); `worker-src 'self' blob:`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`.
+- Hashene beregnes af scriptet, så de ikke går i stykker ved redigering. `node tools/csp.mjs` tjekker, at hver side har den forventede politik (CI fejler ellers), og `node tools/csp.mjs --skriv` skriver den. **Efter hver bygning af genererede sider (kortsider, ordbog, Scoring) køres `--skriv`.**
+- Vite-repoerne (Fordelingstræneren, Post Mortem) får politikken i den byggede mappe: `pages.yml` kører `csp.mjs dist --skriv` efter bygningen, fordi Vites dev-server selv indsætter inline scripts, som politikken ville blokere.
+- Accepttest: alle sider åbnes i Chrome uden brud på politikken (kontrolleret lokalt: 97 sider i Konventionstræneren, 7 på forsiden, appene fra `dist`), og en adresse uden for listen afvises.
