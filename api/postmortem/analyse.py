@@ -296,7 +296,7 @@ def _aftenen(turnering, deltager, spil):
     # de tog DD-stikkene (med mærket: mindst stikkene med teknikken).
     egne = [x for x in spillede if x['spilfoerer'] and (x['spilfoerer'] in 'NS') == (x['retning'] == 'NS')]
     teknikker = {}
-    for m in ('skvis', 'indspil'):
+    for m in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup'):
         med = [x for x in spillede if m in x['maerker']]
         teknikker[m] = {'spil': len(med), 'somSpilfoerer': sum(1 for x in med if x in egne),
                         'taget': sum(1 for x in med if x in egne and x['stik'] >= x['teknik'][m]['medTeknik'])}

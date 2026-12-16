@@ -1,6 +1,6 @@
 # SPEC – Post Mortem, vindue 3: flere teknikker som mærker (eliminering, dyk, hold-up, trumfkup)
 
-16. december 2026 · opgave W i `PLAN-aabne-opgaver.md`. Bygger på `SPEC-postmortem-1b-maerker.md` (skvis, indspil, nøglebeslutninger). Model: Sonnet. Status: **udkast til Franks godkendelse; intet er bygget.**
+16. december 2026 · opgave W i `PLAN-aabne-opgaver.md`. Bygger på `SPEC-postmortem-1b-maerker.md` (skvis, indspil, nøglebeslutninger). Model: Sonnet. Status: **godkendt af Frank 16. december 2026 (alle fire som skrevet); trumfkup er under byggeriet udeladt, se Afklaret.**
 
 ## Formål
 
@@ -63,4 +63,9 @@ Gren `teknikker`; `main` tagges lokalt `v-foer-teknikker`. Stop før fletning af
 
 ## Afklaret
 
-- Intet endnu. Til Frank: (1) er "Eliminering mulig" (heuristik) godt nok, eller skal eliminering udelades? (2) skal trumfkup erstatte skvis i de spil, hvor definitionen passer? (3) to PR'er som sidst?
+- **Trumfkup er ikke bygget.** Definitionen i specen (en skvis, hvor den skviste modspiller kun har trumf og tvinges til at trumfe, og spilførersiden overtrumfer) er korrekt og nødvendig, men den **finder ikke lærebogens trumfkup**: ACBL's to eksempler (6♠ og 5♥, [OLB037](https://cdn.acbl.org/interactivebites/OLB037TrumpCoup.htm)) giver ingen mærker, og 40.000 tilfældige slutstillinger (2 til 4 kort, trumf kun hos spilfører og Øst) gav hverken skvis, indspil eller trumfkup. Årsagen: i det tænkte spil må modspilleren passe, men det ændrer ikke tallet, fordi spilfører overtrumfer med det laveste kort og beholder det højeste; trumfkuppets gevinst ligger i, at modspillerens trumf bliver fanget bag spilførers gaffel, og det er en egenskab ved rækkefølgen af spilførers egne kort, ikke ved modspillerens afkast. Hellere et overset spil end et forkert mærke (1b), så **ingen kode og intet mærke for trumfkup**. Et mærke, som kræver en egen løser for trumfstillinger (tænkt spil: spilfører må ikke selv vælge, hvilket trumf han spiller), er en ny opgave. Ordbogens manglende post Trumfkup er derfor ikke nødvendig endnu.
+- **Hold-up og dyk: strammet i forhold til 1b's `_dyk`.** Et kort, der kun vinder, fordi modparten bagved ikke har et højere (kongen foran esset), tæller ikke som mulighed for at vinde (`_sikker`). Det første fundne udkast gav ellers et dyk i testspillet NE1.
+- **Kalibrering på de 80 spil i testsvarene** (par 452 og 3287, hold 450): dyk i 1 spil, hold-up i 3, eliminering mulig i 2 (de 32+32+16 spil); langt under de 40 %, så reglen er ikke strammet yderligere. Tilfældige spil (1.050): hold-up ca. 4,6 %, eliminering 2 %, dyk 1,3 %.
+- **Eliminering** er "mulig": den kræver et nødvendigt indspil, og at den indspillede modspiller er blevet tom i en sidefarve, spilførersiden har spillet mindst to kort i. Trumf tæller ikke som sidefarve.
+- **Testsættet:** `api/tests/data/teknikker.pbn` (8 spil: to hold-up, to dyk, to eliminering, to negative med indspil uden eliminering og med kongen foran esset) og de to eliminerings-linjer i `helespil.pbn` (H3, H4). Testen `test_teknikker3.py` tjekker også, at hold-up og dyk skelnes efter, hvem der førte stikket. Kørt på Python 3.13 lokalt (CI kører 3.12).
+- **Ikke gjort:** udrulning af funktionen (Frank, zip); del B (appen) bygges efter denne PR.
