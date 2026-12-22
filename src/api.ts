@@ -127,7 +127,7 @@ const REG_ADRESSE = ADRESSE.replace(/\/analyse$/, '/dbfregnskab');
 const REG_MÅL = import.meta.env.DEV ? '/api/dbfregnskab' : REG_ADRESSE;
 
 /** Knappen Analysér på listen vises først, når funktionen /api/dbfregnskab er udrullet (SPEC-dbf-opslag.md). */
-export const DBF_ANALYSE_KLAR = false;
+export const DBF_ANALYSE_KLAR = true;
 
 export interface Underklub {
   clubno: string;
