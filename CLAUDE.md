@@ -52,3 +52,10 @@ Det, der gælder alle repoer – arbejdsgangen, husets ord, hemmeligheder og sys
 - Fagordstesten og bydeformtesten er `src/test/sprog.test.tsx` (i `npm test`) med listerne i `src/sprog/fagord.ts` og `src/sprog/bydeform.ts`; de læser al tekst på alle skærme og hele `src/tekster.ts`. En ny knap i bydeform kommer på `UNDTAGELSER`.
 
 - **CSP og referrer** (docs/specs/SPEC-sikkerhed-csp.md): hver side har en Content-Security-Policy som meta-tag med hash for inline scripts. Efter at siderne er bygget (kortsider, ordbog, Scoring), køres `node tools/csp.mjs dist --skriv` (Vite: køres af pages.yml); CI fejler, hvis politikken mangler eller er forældet. Nye eksterne adresser (connect-src) lægges i `CONNECT` i scriptet.
+
+## Brug af skills
+
+* Følg altid kontraktbridge-husregler.
+* Foreslå en skill i én linje, når den passer til opgaven, og sig hvorfor. Det gælder også dem, jeg selv skal starte, fx /grill-me.
+* Foreslå højst én ad gangen, og ingen ved små rettelser.
+* Ved uenighed mellem en skill og husreglerne gælder husreglerne.
