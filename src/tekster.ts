@@ -854,7 +854,7 @@ export const T = {
     om: 'Gratis bridgetræning i browseren. Lavet af Frank Pedersen.',
     kontakt: 'Om mig og kontakt',
     traenere: 'Trænere',
-    opslag: 'Opslag',
+    opslag: 'Analyse og opslag',
     // Den fælles liste, som topbjælken og de andre sider har (src/topbjaelke.json).
     traenerLinks: topbjaelke.traenere.map((p) => ({ href: p.href, titel: p.navn.da })),
     opslagLinks: topbjaelke.opslag.map((p) => ({ href: p.href, titel: p.navn.da })),
