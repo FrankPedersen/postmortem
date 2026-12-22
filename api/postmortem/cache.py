@@ -28,6 +28,9 @@ class HukommelsesCache:
     def set(self, noegle, vaerdi):
         self.data[noegle] = vaerdi
 
+    def slet(self, noegle):
+        self.data.pop(noegle, None)
+
 
 class FilCache:
     def __init__(self, mappe):
@@ -46,6 +49,9 @@ class FilCache:
             (self.mappe / _filnavn(noegle)).write_text(json.dumps(vaerdi), encoding='utf-8')
         except OSError:
             logging.warning('postmortem: kunne ikke skrive til fil-cachen')
+
+    def slet(self, noegle):
+        (self.mappe / _filnavn(noegle)).unlink(missing_ok=True)
 
 
 class BlobCache:
@@ -70,6 +76,12 @@ class BlobCache:
             self.container.upload_blob(_filnavn(noegle), json.dumps(vaerdi), overwrite=True)
         except Exception:
             logging.warning('postmortem: kunne ikke skrive til Blob-cachen')
+
+    def slet(self, noegle):
+        try:
+            self.container.delete_blob(_filnavn(noegle))
+        except Exception:  # findes ikke, eller lagerkontoen svarer ikke
+            pass
 
 
 def fra_miljoe():

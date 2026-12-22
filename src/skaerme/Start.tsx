@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
-import { analysér, type Resultat } from '../api';
+import { analysér, type Fremdrift as Tal, type Resultat } from '../api';
 import { T } from '../tekster';
+import { Fremdrift } from '../ui/Fremdrift';
 import { Markeret, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { DbfOpslag } from './DbfOpslag';
 
@@ -8,6 +9,7 @@ import { DbfOpslag } from './DbfOpslag';
 export function Start({ url: forrige, onSvar }: { url: string; onSvar: (url: string, r: Resultat) => void }) {
   const [url, setUrl] = useState(forrige);
   const [regner, setRegner] = useState(false);
+  const [tal, setTal] = useState<Tal | null>(null);
   const [fejl, setFejl] = useState<string | null>(null);
   const felt = useId();
   const hjaelp = useId();
@@ -17,7 +19,8 @@ export function Start({ url: forrige, onSvar }: { url: string; onSvar: (url: str
     if (regner) return;
     setFejl(null);
     setRegner(true);
-    const r = await analysér(url);
+    setTal(null);
+    const r = await analysér(url, undefined, setTal);
     setRegner(false);
     if (r.type === 'fejl') setFejl(r.tekst);
     else onSvar(url.trim(), r);
@@ -59,9 +62,7 @@ export function Start({ url: forrige, onSvar }: { url: string; onSvar: (url: str
           <button className="primaer" type="submit" disabled={regner}>
             {T.start.knap}
           </button>
-          <p className="status" role="status">
-            {regner ? T.start.regner : ''}
-          </p>
+          <Fremdrift aktiv={regner} tal={tal} />
         </form>
 
         <DbfOpslag onSvar={onSvar} />

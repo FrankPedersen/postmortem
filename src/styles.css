@@ -659,6 +659,57 @@ h1:focus {
   display: none;
 }
 
+/* Fremdriften under analysen (SPEC-postmortem-4-fremdrift.md). Uden tal vandrer et stykke frem og tilbage. */
+.fremdrift {
+  display: grid;
+  gap: 6px;
+}
+
+.fremdrift-bane {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sg-hairline);
+}
+
+.fremdrift-bane span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sg-table);
+  transition: width 0.4s;
+}
+
+.fremdrift-bane.ukendt span {
+  width: 35%;
+  animation: fremdrift-vandrer 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes fremdrift-vandrer {
+  to {
+    transform: translateX(186%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fremdrift-bane span {
+    transition: none;
+  }
+
+  .fremdrift-bane.ukendt span {
+    width: 100%;
+    opacity: 0.4;
+    animation: none;
+  }
+}
+
+.fremdrift-tid {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .trin {
   display: flex;
   flex-direction: column;

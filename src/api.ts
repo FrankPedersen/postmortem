@@ -27,18 +27,59 @@ export function erBridgeDk(url: string): boolean {
 
 const fejl = (tekst: string): Resultat => ({ type: 'fejl', tekst });
 
-export async function analysér(url: string, hold?: string): Promise<Resultat> {
+// Fremdriften (SPEC-postmortem-4-fremdrift.md): mens analysen kører, spørges funktionen hvert sekund.
+const FREMDRIFT_ADRESSE = ADRESSE.replace(/\/analyse$/, '/fremdrift');
+const FREMDRIFT_MÅL = import.meta.env.DEV ? '/api/fremdrift' : FREMDRIFT_ADRESSE;
+
+export interface Fremdrift {
+  trin: 'hent' | 'dd' | 'spil';
+  spil: number | null;
+  af: number | null;
+}
+
+const nytJob = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+
+/** Spørger, til `stop()` kaldes. En funktion uden fremdrift (404) eller tre fejl i træk stopper spørgsmålene. */
+function følg(job: string, på: (f: Fremdrift) => void): () => void {
+  let stoppet = false;
+  let fejlIgen = 0;
+  let ur: ReturnType<typeof setTimeout>;
+  const spørg = async () => {
+    try {
+      const r = await fetch(FREMDRIFT_MÅL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ job }) });
+      if (r.status === 404) return;
+      if (!r.ok) throw new Error(String(r.status));
+      const f = (await r.json()) as Partial<Fremdrift>;
+      fejlIgen = 0;
+      if (!stoppet && (f.trin === 'hent' || f.trin === 'dd' || f.trin === 'spil')) på(f as Fremdrift);
+    } catch {
+      fejlIgen += 1;
+    }
+    if (!stoppet && fejlIgen < 3) ur = setTimeout(spørg, 1000);
+  };
+  ur = setTimeout(spørg, 1000);
+  return () => {
+    stoppet = true;
+    clearTimeout(ur);
+  };
+}
+
+export async function analysér(url: string, hold?: string, påFremdrift?: (f: Fremdrift) => void): Promise<Resultat> {
   if (!url.trim()) return fejl(T.fejl.tomt);
   if (!erBridgeDk(url)) return fejl(T.fejl.ikkeBridgeDk);
   let svar: Response;
+  const job = påFremdrift ? nytJob() : undefined;
+  const stop = job ? følg(job, påFremdrift!) : undefined;
   try {
     svar = await fetch(MÅL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(hold ? { url: url.trim(), hold } : { url: url.trim() }),
+      body: JSON.stringify({ url: url.trim(), hold, job }),
     });
   } catch {
     return fejl(T.fejl.net);
+  } finally {
+    stop?.();
   }
   if (svar.status === 429) return fejl(T.fejl.forMange);
   let krop: { fejl?: unknown; vaelg?: unknown; spil?: unknown } | null = null;

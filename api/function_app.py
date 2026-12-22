@@ -15,6 +15,7 @@ import azure.functions as func
 from postmortem import cache as cache_modul
 from postmortem import dbfliste as dbf_modul
 from postmortem import dbfregnskab as dbfreg_modul
+from postmortem import fremdrift as fremdrift_modul
 from postmortem import graense as graense_modul
 from postmortem import kortforloeb as kort_modul
 from postmortem.slutloeser import TidenUde
@@ -97,11 +98,33 @@ def analyse(req: func.HttpRequest) -> func.HttpResponse:
                 ud = svar(429, {'fejl': FOR_MANGE})
                 ud.headers['Retry-After'] = str(vent)
                 return ud
-    status, ud = analyser(krop, hent=HENT, cache=cache())
+    job = fremdrift_modul.job_af(krop)
+    try:
+        mere = {'meld': fremdrift_modul.melder(cache(), job)} if job else {}
+        status, ud = analyser(krop, hent=HENT, cache=cache(), **mere)
+    finally:
+        if job:
+            fremdrift_modul.slet(cache(), job)
     sidetype = 'vaelg' if 'vaelg' in ud else (ud.get('turnering', {}).get('form') or '-')
     logging.info('postmortem: %s %s, %d spil, %.1f s', status, sidetype, len(ud.get('spil', [])),
                  time.perf_counter() - start)
     return svar(status, ud)
+
+
+@app.route(route='fremdrift', methods=['POST'])
+def fremdrift(req: func.HttpRequest) -> func.HttpResponse:
+    """Hvor langt en igangværende analyse er (SPEC-postmortem-4-fremdrift.md). Appen spørger hvert sekund, så kaldet
+    logger intet og tæller ikke i grænsen pr. IP; job-nummeret er tilfældigt og kan ikke gættes."""
+    raa = req.get_body() or b''
+    if len(raa) > MAKS_KROP:
+        return svar(413, {'fejl': 'Forespørgslen er for stor'})
+    try:
+        job = fremdrift_modul.job_af(json.loads(raa.decode('utf-8')))
+    except (UnicodeDecodeError, ValueError):
+        job = None
+    if job is None:
+        return svar(400, {'fejl': 'Ugyldigt job'})
+    return svar(200, fremdrift_modul.hent(cache(), job))
 
 
 @app.route(route='kortforloeb', methods=['POST'])
