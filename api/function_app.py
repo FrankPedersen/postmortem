@@ -13,6 +13,7 @@ import urllib.parse
 import azure.functions as func
 
 from postmortem import cache as cache_modul
+from postmortem import dbfliste as dbf_modul
 from postmortem import graense as graense_modul
 from postmortem import kortforloeb as kort_modul
 from postmortem.slutloeser import TidenUde
@@ -146,6 +147,43 @@ def kortforloeb(req: func.HttpRequest) -> func.HttpResponse:
     c.set(noegle, ud)
     logging.info('postmortem: 200 kortforloeb, %d kort, %.1f s', antal, time.perf_counter() - start)
     return svar(200, ud)
+
+
+DBF_MAKS = 20  # opslag pr. IP pr. 10 minutter; egen tæller, så den ikke tager af analyserne
+
+
+@app.route(route='dbfliste', methods=['POST'])
+def dbfliste(req: func.HttpRequest) -> func.HttpResponse:
+    """DBf-opslaget: nummer ind, de 10 seneste turneringer ud (postmortem/dbfliste.py). Én hentning hos bridge.dk, ingen
+    navne i svaret, ingen cache af spillersiden. Loggen har kun status og antal rækker, aldrig nummeret."""
+    start = time.perf_counter()
+    raa = req.get_body() or b''
+    if len(raa) > MAKS_KROP:
+        return svar(413, {'fejl': 'Forespørgslen er for stor'})
+    try:
+        krop = json.loads(raa.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        krop = None
+    try:
+        dbf_modul.nummer(krop)
+    except dbf_modul.Ugyldigt as e:
+        return svar(400, {'fejl': str(e)})
+    ip = klient_ip(req)
+    if ip:
+        g = graensen()
+        if g is None:
+            logging.warning('postmortem: graensen er slået fra (IP_HASH_KEY eller lageret mangler)')
+        else:
+            vent = graense_modul.IpGraense(g.tabel, g.noegle + b'|dbfliste', DBF_MAKS, g.ur).tillad(ip)
+            if vent is not None:
+                logging.info('postmortem: 429 graense dbfliste')
+                ud = svar(429, {'fejl': 'For mange opslag lige nu. Prøv igen om lidt.'})
+                ud.headers['Retry-After'] = str(vent)
+                return ud
+    status, ud = dbf_modul.liste(krop)
+    logging.info('postmortem: %d dbfliste, %d rækker, %.1f s', status, len(ud.get('turneringer', [])),
+                 time.perf_counter() - start)
+    return svar(status, ud)
 
 
 @app.timer_trigger(schedule='0 */5 * * * *', arg_name='timer', run_on_startup=False, use_monitor=False)

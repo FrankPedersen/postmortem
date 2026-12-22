@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { analysér, type Resultat } from '../api';
 import { T } from '../tekster';
 import { Markeret, Side, Sidefod, TopBar } from '../ui/Ramme';
+import { DbfOpslag } from './DbfOpslag';
 
 /** Skærm 1, start og guide (`#/`). */
 export function Start({ url: forrige, onSvar }: { url: string; onSvar: (url: string, r: Resultat) => void }) {
@@ -62,6 +63,8 @@ export function Start({ url: forrige, onSvar }: { url: string; onSvar: (url: str
             {regner ? T.start.regner : ''}
           </p>
         </form>
+
+        <DbfOpslag />
 
         <section className="kort guide" aria-labelledby="h-guide">
           <div className="kort-hoved">

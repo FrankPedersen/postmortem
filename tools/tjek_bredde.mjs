@@ -36,6 +36,17 @@ import { createServer } from 'vite';
 const ROD = fileURLToPath(new URL('..', import.meta.url));
 const BILLEDER = process.argv.find((a) => a.startsWith('--billeder='))?.slice('--billeder='.length);
 const SERVER = process.argv.find((a) => a === '--server' || a.startsWith('--server='));
+// SPEC-dbf-opslag.md: funktionens svar på DBf-opslaget, så tjekket ikke kalder bridge.dk (src/test/data/dbf-liste.json).
+const dbfFalsk = {
+  name: 'dbf-falsk',
+  configureServer(s) {
+    s.middlewares.use('/api/dbfliste', (_req, res) => {
+      res.setHeader('Content-Type', 'application/json');
+      res.end(readFileSync(join(ROD, 'src', 'test', 'data', 'dbf-liste.json'), 'utf8'));
+    });
+  },
+};
+
 if (SERVER) {
   const data = (navn) => JSON.parse(readFileSync(join(ROD, 'src', 'test', 'data', `${navn}.json`), 'utf8'));
   const url = 'https://resultater.bridge.dk/';
@@ -54,7 +65,7 @@ if (SERVER) {
         + ` if (t) sessionStorage.setItem('postmortem', JSON.stringify(t)); }`,
     }],
   };
-  const s = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), plugins: [testsvar], server: { port: Number(SERVER.split('=')[1] ?? 5174), strictPort: true, host: '127.0.0.1' } });
+  const s = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), plugins: [testsvar, dbfFalsk], server: { port: Number(SERVER.split('=')[1] ?? 5174), strictPort: true, host: '127.0.0.1' } });
   await s.listen();
   console.log(`Serveren kører på ${s.resolvedUrls.local[0]} (stop med Ctrl+C)`);
   await new Promise(() => {});
@@ -100,7 +111,7 @@ const tjek = (ok, navn, detalje = '') => {
   console.log(`${ok ? 'ok  ' : 'FEJL'} ${navn}${!ok && detalje ? ` – ${detalje}` : ''}`);
 };
 
-const server = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), logLevel: 'error', server: { port: 0, host: '127.0.0.1' } });
+const server = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), logLevel: 'error', plugins: [dbfFalsk], server: { port: 0, host: '127.0.0.1' } });
 await server.listen();
 const BASE = server.resolvedUrls.local[0];
 
@@ -283,6 +294,16 @@ try {
     await indlæs('#/');
     await mål('start');
     await tjekRamme(`${bredde} px, start`);
+
+    // DBf-opslaget: nummer ind, listen ud (kort pr. turnering), uden vandret rulning og med 44 px trykflader.
+    await kør(`(() => { const i = document.querySelector('.dbf input[type=text]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, '12345'); i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+    await kør(`[...document.querySelectorAll('.dbf button')].find((b) => b.textContent.trim() === 'Find turneringer').click(); true`);
+    for (let i = 0; i < 50 && !(await kør(`!!document.querySelector('.dbf-liste')`)); i++) await vent(100);
+    const rækker = await kør(`document.querySelectorAll('.dbf-liste tbody tr').length`);
+    tjek(rækker === 10, `${bredde} px, DBf-opslaget: listen har 10 rækker`, String(rækker));
+    await mål('start med DBf-liste');
+    await elementBillede(`dbf-${bredde}-liste.png`, '.dbf-liste');
+    await kør(`sessionStorage.clear(); localStorage.removeItem('postmortem-dbfnr'); true`);
 
     // Valg af hold: holdlisten ligger, som når funktionen har svaret med vaelg.
     await gemSvar(undefined, HOLD_URL, VAELG);

@@ -3191,3 +3191,128 @@ h1:focus {
 .udskrift-kfk {
   break-inside: avoid;
 }
+
+
+/* DBf-opslaget (SPEC-dbf-opslag.md): afkrydsningsfelt og liste. På mobil bliver hver række et kort. */
+.formular .afkryds {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch-min);
+}
+
+.formular .afkryds input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  accent-color: var(--ink);
+}
+
+.dbf-liste .tabelrul {
+  overflow-x: auto;
+}
+
+.dbf-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.dbf-tabel th {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.dbf-tabel td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.dbf-tabel .tal {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dbf-tabel .lille {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Siden er 640 px bred, så rækkerne står som kort på alle skærme: turneringen øverst, dato og klub, så ændring og handicap. */
+.dbf-tabel thead {
+  display: none;
+}
+
+.dbf-tabel,
+.dbf-tabel tbody {
+  display: block;
+}
+
+.dbf-tabel tr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dbf-tabel td {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.dbf-tabel td:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  font-weight: 600;
+}
+
+.dbf-tabel td:nth-child(1) {
+  grid-row: 2;
+  color: var(--muted);
+}
+
+.dbf-tabel td:nth-child(3) {
+  grid-row: 2;
+  color: var(--muted);
+  text-align: right;
+}
+
+.dbf-tabel td:nth-child(4),
+.dbf-tabel td:nth-child(5) {
+  grid-row: 3;
+  text-align: left;
+}
+
+.dbf-tabel td:nth-child(5) {
+  text-align: right;
+}
+
+.dbf-tabel td:nth-child(4)::before,
+.dbf-tabel td:nth-child(5)::before {
+  content: attr(data-l) ' ';
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.dbf-tabel td.hand {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  padding-top: 8px;
+}
+
+.dbf-tabel td.hand .lille {
+  width: 100%;
+  justify-content: center;
+}

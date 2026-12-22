@@ -17,6 +17,11 @@ export const BYDEFORMER: ReadonlySet<string> = new Set(
 /** Knapper og links, der bliver i bydeform. */
 export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Analysér',
+  // SPEC-dbf-opslag.md: knappen og linkene i DBf-opslaget.
+  'Find turneringer',
+  'Find aftenen med DBf-nummer',
+  'Se turnering på bridge.dk',
+  /^Se turnering på bridge\.dk: /,
   // Funktionens svar ved 429 og appens besked ved en netfejl, som "Prøv igen senere" i de andre repoer.
   'Prøv igen om lidt.',
   // SPEC-postmortem-2a-vaerd-at-se-paa.md: knapperne og linket til at dele aftenen og "Spørg hinanden", afsnittets navn
