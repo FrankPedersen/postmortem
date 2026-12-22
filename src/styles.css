@@ -7,24 +7,24 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #f2f3f4;
-  --surface: #ffffff;
+  --bg: var(--sg-canvas-soft);
+  --surface: var(--sg-canvas);
   --surface-2: #eceff3;
-  --text: #1a1a1a;
-  --muted: #4a4a4a;
-  --line: rgba(26,26,26,.12);
+  --text: var(--sg-ink);
+  --muted: var(--sg-body);
+  --line: var(--sg-hairline);
   /* Målere, fremdrift og andre mørke markeringer. */
-  --ink: #1a1a1a;
-  --ink-text: #ffffff;
+  --ink: var(--sg-ink);
+  --ink-text: var(--sg-canvas);
   /* Forsidens orange (SPEC-design-som-forsiden.md): primærknapper med mørk tekst; valgte elementer har den lyse flade og en mørk kant. */
-  --accent: #ff9f4a;
-  --accent-soft: #fff1e3;
-  --accent-text: #1a1a1a;
-  --accent-line: #1a1a1a;
+  --accent: var(--sg-primary);
+  --accent-soft: var(--sg-primary-pale);
+  --accent-text: var(--sg-on-primary);
+  --accent-line: var(--sg-ink);
   /* Fokusringen er mørk på lyse flader som på forsiden, fordi orange kun giver ca. 2:1 mod dem. */
-  --focus: #1a1a1a;
-  --table: #1f5c4a;
-  --table-text: #ffffff;
+  --focus: var(--sg-ink);
+  --table: var(--sg-table);
+  --table-text: var(--sg-table-text);
   --fb-hit: #d6e4f5;
   --fb-hit-text: #163e73;
   --fb-hit-line: #8daad3;
@@ -42,14 +42,14 @@
   /* Kulørernes røde farve til ♥ og ♦ i tekst. */
   --suit-red: #c62828;
   /* Sidefoden (SPEC-forside-spor.md): som på www.kontraktbridge.dk, ens i lys og mørk tilstand. */
-  --footer-bg: #1a1a1a;
-  --footer-text: #f2f3f4;
-  --footer-accent: #ff9f4a;
+  --footer-bg: var(--sg-ink);
+  --footer-text: var(--sg-canvas-soft);
+  --footer-accent: var(--sg-primary);
   /* Kort 24 px, felter og knapper 12 px, chips og piller 9999 px. */
-  --radius: 24px;
+  --radius: var(--sg-radius-xl);
   --radius-16: 16px;
   --radius-12: 12px;
-  --radius-pill: 9999px;
+  --radius-pill: var(--sg-radius-pill);
   /* Skriften er selvhostet i public/fonts som på forsiden; symbolskriften giver ♠ ♥ ♦ ♣, som Inter ikke har. */
   --font-sans: Inter, 'Noto Sans Symbols 2', -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: Manrope, Inter, 'Noto Sans Symbols 2', -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -3343,4 +3343,10 @@ h1:focus {
 .dbf-tabel .primaer.lille {
   min-height: var(--touch-min);
   padding: 0 14px;
+}
+
+/* Sidehovedets titel har samme størrelse på hele sitet (docs/DESIGN.md). */
+.hoved h1 {
+  font-size: var(--sg-h1-size);
+  line-height: var(--sg-h1-line);
 }
