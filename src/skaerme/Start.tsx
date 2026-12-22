@@ -64,7 +64,7 @@ export function Start({ url: forrige, onSvar }: { url: string; onSvar: (url: str
           </p>
         </form>
 
-        <DbfOpslag />
+        <DbfOpslag onSvar={onSvar} />
 
         <section className="kort guide" aria-labelledby="h-guide">
           <div className="kort-hoved">

@@ -19,6 +19,8 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Analysér',
   // SPEC-dbf-opslag.md: knappen og linkene i DBf-opslaget.
   'Find turneringer',
+  'Fortsæt',
+  /^Analysér .+, \d{2}-\d{2}-\d{4}$/,
   'Find aftenen med DBf-nummer',
   'Se turnering på bridge.dk',
   /^Se turnering på bridge\.dk: /,
