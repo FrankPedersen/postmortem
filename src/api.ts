@@ -121,3 +121,49 @@ export async function dbfListe(nummer: string): Promise<DbfResultat> {
   if (!krop || typeof krop.handicap !== 'string' || !Array.isArray(krop.turneringer)) return { type: 'fejl', tekst: T.dbf.fejl.net };
   return { type: 'liste', liste: krop as DbfListe };
 }
+
+// DBf-opslaget, trin 2: fra en række på listen til linket til Personligt regnskab (postmortem/dbfregnskab.py).
+const REG_ADRESSE = ADRESSE.replace(/\/analyse$/, '/dbfregnskab');
+const REG_MÅL = import.meta.env.DEV ? '/api/dbfregnskab' : REG_ADRESSE;
+
+/** Knappen Analysér på listen vises først, når funktionen /api/dbfregnskab er udrullet (SPEC-dbf-opslag.md). */
+export const DBF_ANALYSE_KLAR = false;
+
+export interface Underklub {
+  clubno: string;
+  navn: string;
+}
+
+export type RegnskabResultat =
+  | { type: 'url'; url: string }
+  | { type: 'vaelg'; hovedklub: string; underklubber: Underklub[] }
+  | { type: 'fejl'; tekst: string };
+
+export async function dbfRegnskab(dbfnr: string, turnid: string, clubno?: string): Promise<RegnskabResultat> {
+  let svar: Response;
+  try {
+    svar = await fetch(REG_MÅL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(clubno ? { dbfnr, turnid, clubno } : { dbfnr, turnid }),
+    });
+  } catch {
+    return { type: 'fejl', tekst: T.dbf.fejl.net };
+  }
+  if (svar.status === 429) return { type: 'fejl', tekst: T.dbf.fejl.forMange };
+  let krop: { url?: unknown; hovedklub?: unknown; underklubber?: unknown; fejl?: unknown } | null = null;
+  try {
+    krop = await svar.json();
+  } catch {
+    krop = null;
+  }
+  if (!svar.ok) {
+    if (typeof krop?.fejl === 'string') return { type: 'fejl', tekst: krop.fejl };
+    return { type: 'fejl', tekst: svar.status === 404 ? T.dbf.fejl.ikkeKlar : T.dbf.fejl.net };
+  }
+  if (typeof krop?.url === 'string' && erBridgeDk(krop.url)) return { type: 'url', url: krop.url };
+  if (typeof krop?.hovedklub === 'string' && Array.isArray(krop.underklubber)) {
+    return { type: 'vaelg', hovedklub: krop.hovedklub, underklubber: krop.underklubber as Underklub[] };
+  }
+  return { type: 'fejl', tekst: T.dbf.fejl.net };
+}

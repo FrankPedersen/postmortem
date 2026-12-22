@@ -1,19 +1,46 @@
 import { useId, useState, type FormEvent } from 'react';
-import { dbfListe, erDbfNummer } from '../api';
+import { analysér, DBF_ANALYSE_KLAR, dbfListe, dbfRegnskab, erDbfNummer, type Resultat, type Underklub } from '../api';
 import { gemDbfNummer, hentDbfNummer } from '../lager-dbf';
 import { T } from '../tekster';
 import type { DbfListe } from '../typer';
 
 const turneringsside = (id: string) => `https://medlemmer.bridge.dk/LookUpTURN.php?TurnID=${id}`;
 
+const UNDERKLUB = (hovedklub: string) => `postmortem-underklub-${hovedklub}`;
+const hentUnderklub = (hovedklub: string): string | null => {
+  try {
+    return sessionStorage.getItem(UNDERKLUB(hovedklub));
+  } catch {
+    return null;
+  }
+};
+const gemUnderklub = (hovedklub: string, clubno: string) => {
+  try {
+    sessionStorage.setItem(UNDERKLUB(hovedklub), clubno);
+  } catch {
+    // Privat vindue: klubben spørges bare igen.
+  }
+};
+
+/** Hvilken række der arbejdes på, og hvad den venter på: en fejl, eller at brugeren vælger underklub. */
+interface Række {
+  turnid: string;
+  fejl?: string;
+  vaelg?: { hovedklub: string; underklubber: Underklub[] };
+}
+
 /** "Find aftenen med DBf-nummer" på startskærmen (SPEC-dbf-opslag.md): nummer ind, de ti seneste turneringer ud. */
-export function DbfOpslag() {
+export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: string, r: Resultat) => void; klar?: boolean }) {
   const huskedeNr = hentDbfNummer();
   const [nr, setNr] = useState(huskedeNr);
   const [husk, setHusk] = useState(huskedeNr !== '');
   const [henter, setHenter] = useState(false);
   const [fejl, setFejl] = useState<string | null>(null);
   const [liste, setListe] = useState<DbfListe | null>(null);
+  const [listeNr, setListeNr] = useState('');
+  const [række, setRække] = useState<Række | null>(null);
+  const [arbejder, setArbejder] = useState<string | null>(null);
+  const [valgtKlub, setValgtKlub] = useState('');
   const felt = useId();
   const hjaelp = useId();
   const k = T.dbf.kolonner;
@@ -35,6 +62,36 @@ export function DbfOpslag() {
     }
     gemDbfNummer(husk ? nr.trim() : null);
     setListe(r.liste);
+    setListeNr(nr.trim());
+    setRække(null);
+  }
+
+  /** Fra en række til analysen: finder linket til regnskabet og kører den almindelige analyse (højst én ad gangen). */
+  async function analysér_(turnid: string, clubno?: string) {
+    if (arbejder || !onSvar) return;
+    const hovedklubSet = række?.vaelg?.hovedklub;
+    setArbejder(turnid);
+    setRække({ turnid });
+    const r = await dbfRegnskab(listeNr, turnid, clubno ?? (hovedklubSet ? hentUnderklub(hovedklubSet) ?? undefined : undefined));
+    if (r.type === 'vaelg') {
+      const gemt = hentUnderklub(r.hovedklub);
+      if (gemt && !clubno && r.underklubber.some((u) => u.clubno === gemt)) {
+        setArbejder(null);
+        return analysér_(turnid, gemt);
+      }
+      setValgtKlub('');
+      setRække({ turnid, vaelg: { hovedklub: r.hovedklub, underklubber: r.underklubber } });
+    } else if (r.type === 'fejl') {
+      setRække({ turnid, fejl: r.tekst });
+    } else {
+      const a: Resultat = await analysér(r.url);
+      if (a.type === 'fejl') setRække({ turnid, fejl: a.tekst });
+      else {
+        if (clubno && række?.vaelg) gemUnderklub(række.vaelg.hovedklub, clubno);
+        onSvar(r.url, a);
+      }
+    }
+    setArbejder(null);
   }
 
   function skiftHusk(til: boolean) {
@@ -121,7 +178,47 @@ export function DbfOpslag() {
                       {t.handicap}
                     </td>
                     <td className="hand">
-                      {/\d+/.test(t.turnid) && (
+                      {klar && onSvar && !t.realbridge && /^\d+$/.test(t.turnid) && (
+                        <button
+                          type="button"
+                          className="primaer lille"
+                          disabled={arbejder !== null}
+                          aria-label={T.dbf.analyserTil(t.turnering, t.dato)}
+                          onClick={() => analysér_(t.turnid)}
+                        >
+                          {T.dbf.analyser}
+                        </button>
+                      )}
+                      {arbejder === t.turnid && (
+                        <p className="status" role="status">
+                          {T.dbf.finder}
+                        </p>
+                      )}
+                      {række?.turnid === t.turnid && række.fejl && (
+                        <p className="fejl" role="alert">
+                          {række.fejl}
+                        </p>
+                      )}
+                      {række?.turnid === t.turnid && række.vaelg && (
+                        <div className="klubvalg">
+                          <label className="eyebrow" htmlFor={`klub-${t.turnid}`}>
+                            {T.dbf.klubSpm}
+                          </label>
+                          <select id={`klub-${t.turnid}`} value={valgtKlub} onChange={(e) => setValgtKlub(e.target.value)}>
+                            <option value="" />
+                            {række.vaelg.underklubber.map((u) => (
+                              <option key={u.clubno} value={u.clubno}>
+                                {u.navn}
+                              </option>
+                            ))}
+                          </select>
+                          <p className="hjaelp">{T.dbf.klubHjaelp}</p>
+                          <button type="button" className="primaer lille" disabled={!valgtKlub || arbejder !== null} onClick={() => analysér_(t.turnid, valgtKlub)}>
+                            {T.dbf.klubKnap}
+                          </button>
+                        </div>
+                      )}
+                      {/^\d+$/.test(t.turnid) && (
                         <a
                           className="sekundaer lille"
                           href={turneringsside(t.turnid)}

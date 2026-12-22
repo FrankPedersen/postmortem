@@ -14,6 +14,7 @@ import azure.functions as func
 
 from postmortem import cache as cache_modul
 from postmortem import dbfliste as dbf_modul
+from postmortem import dbfregnskab as dbfreg_modul
 from postmortem import graense as graense_modul
 from postmortem import kortforloeb as kort_modul
 from postmortem.slutloeser import TidenUde
@@ -183,6 +184,40 @@ def dbfliste(req: func.HttpRequest) -> func.HttpResponse:
     status, ud = dbf_modul.liste(krop)
     logging.info('postmortem: %d dbfliste, %d rækker, %.1f s', status, len(ud.get('turneringer', [])),
                  time.perf_counter() - start)
+    return svar(status, ud)
+
+
+@app.route(route='dbfregnskab', methods=['POST'])
+def dbfregnskab(req: func.HttpRequest) -> func.HttpResponse:
+    """DBf-opslaget, trin 2 (postmortem/dbfregnskab.py): fra en turnering på spillerlisten til linket til Personligt
+    regnskab. Brugeren vælger underklub første gang (svaret har så `underklubber`). Ingen navne læses, `pairno` caches
+    aldrig, og loggen har kun status og tid, aldrig nummeret."""
+    start = time.perf_counter()
+    raa = req.get_body() or b''
+    if len(raa) > MAKS_KROP:
+        return svar(413, {'fejl': 'Forespørgslen er for stor'})
+    try:
+        krop = json.loads(raa.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        krop = None
+    try:
+        dbfreg_modul.laes_krop(krop)
+    except dbfreg_modul.Ugyldigt as e:
+        return svar(400, {'fejl': str(e)})
+    ip = klient_ip(req)
+    if ip:
+        g = graensen()
+        if g is None:
+            logging.warning('postmortem: graensen er slået fra (IP_HASH_KEY eller lageret mangler)')
+        else:
+            vent = graense_modul.IpGraense(g.tabel, g.noegle + b'|dbfregnskab', DBF_MAKS, g.ur).tillad(ip)
+            if vent is not None:
+                logging.info('postmortem: 429 graense dbfregnskab')
+                ud = svar(429, {'fejl': 'For mange opslag lige nu. Prøv igen om lidt.'})
+                ud.headers['Retry-After'] = str(vent)
+                return ud
+    status, ud = dbfreg_modul.find(krop, cache=cache())
+    logging.info('postmortem: %d dbfregnskab, %.1f s', status, time.perf_counter() - start)
     return svar(status, ud)
 
 
