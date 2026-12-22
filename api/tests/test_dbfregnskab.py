@@ -28,7 +28,7 @@ class Net:
     def medlem(self, url):
         self.adresser.append(url)
         assert url.startswith('https://medlemmer.bridge.dk/LookUpTURN.php?TurnID=')
-        return side({'800001': 'lookupturn-800001.html', '800002': 'lookupturn-800002.html', '800003': 'lookupturn-800003.html'}[url.rsplit('=', 1)[1]])
+        return side({'800001': 'lookupturn-800001.html', '800003': 'lookupturn-800003.html', '800004': 'lookupturn-800004.html', '800005': 'lookupturn-800005.html'}[url.rsplit('=', 1)[1]])
 
     def resultater(self, url):
         self.adresser.append(url)
@@ -36,8 +36,15 @@ class Net:
         assert dele.hostname == 'resultater.bridge.dk'
         navn = dele.path.rsplit('/', 1)[-1]
         q = urllib.parse.parse_qs(dele.query)
+        if q.get('mainclubno') == ['9003']:
+            if navn == 'overview.php':
+                return side('overview-9003-tom.html')
+            assert q['clubno'] == ['1']
+            return side('overview-club-9003-1.html') if navn == 'overview_club.php' else side('turnering-9200.html')
         if navn == 'overview.php':
             return side(self.overview)
+        if navn == 'overview_club.php' and self.overview == 'overview-8800-findes-ikke.html':
+            return 'Data blev ikke fundet!'
         if navn == 'overview_club.php':
             assert q['clubno'] == ['14']
             return side('overview-club-9001-14.html')
@@ -97,7 +104,7 @@ def test_forkert_underklub_giver_ikke_fundet_og_ukendt_underklub_afvises():
 
 
 def test_holdturnering_og_realbridge_har_egne_beskeder():
-    (status, svar), net = kør({'dbfnr': '1', 'turnid': '800002', 'clubno': '14'})
+    (status, svar), net = kør({'dbfnr': '1', 'turnid': '800005'})
     assert (status, svar) == (422, {'fejl': d.HOLD})
     assert len(net.adresser) == 1
     net = Net(overview='overview-8800-findes-ikke.html')
@@ -137,3 +144,33 @@ def test_datoer_og_parserne():
 def test_ingen_navne_i_svaret():
     (_, svar), _ = kør({'dbfnr': '100013', 'turnid': '800001', 'clubno': '14'})
     assert 'Spiller' not in json.dumps(svar)
+
+
+def test_holdkamp_giver_siderne_for_hver_række_med_halvlegen():
+    (status, svar), net = kør({'dbfnr': '100013', 'turnid': '800004'})
+    assert status == 200
+    assert [r['navn'] for r in svar['raekker']] == ['A-rækken', 'B-rækken']
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(svar['raekker'][1]['url']).query)
+    assert urllib.parse.urlsplit(svar['raekker'][0]['url']).path.endswith('/multihold_bordresultater.php')
+    assert q == {'filename': ['9003/MT204GT702.XML'], 'tournament': ['204'], 'section': ['6'], 'round': ['6'], 'half': ['2']}
+    # En klub uden underklubber: ingen liste, ingen spørgsmål om klub, og højst fem hentninger i alt
+    assert typer(net) == ['LookUpTURN.php', 'overview.php', 'overview_club.php', 'overview_club.php', 'turnering.php']
+
+
+def test_holdkamp_uden_halvleg_i_navnet_får_en_klar_tekst():
+    (status, svar), _ = kør({'dbfnr': '100013', 'turnid': '800005'})
+    assert status == 422 and svar == {'fejl': d.HOLD}
+
+
+def test_holdkampens_cache_rummer_ingen_numre_og_spares_næste_gang():
+    c = cache_modul.HukommelsesCache()
+    kør({'dbfnr': '100013', 'turnid': '800004'}, cache=c)
+    assert '100013' not in json.dumps(c.__dict__, default=str)
+    (status, svar), net = kør({'dbfnr': '100013', 'turnid': '800004'}, cache=c)
+    assert status == 200 and len(svar['raekker']) == 2
+    assert typer(net) == ['LookUpTURN.php']
+
+
+def test_navn_og_halvleg():
+    assert d.hold_navn_og_halvleg('serie-hold (Kamp 4 - 2. halvleg)') == ('serie-hold', 2)
+    assert d.hold_navn_og_halvleg('Holdturnering (Kamp 6)') == ('Holdturnering', None)

@@ -25,7 +25,7 @@ Brugeren taster sit DBf-nummer og får de ti seneste turneringer (dato, turnerin
 1. Direkte analyse er bygget (`POST /api/dbfregnskab`, `api/postmortem/dbfregnskab.py`, knappen "Analysér" i `DbfOpslag.tsx`), men knappen er skjult (`DBF_ANALYSE_KLAR = false` i `src/api.ts`), til funktionen er udrullet. Underklubben vælges af brugeren én gang (huskes i sessionStorage); cachen rummer kun serier, aldrig `pairno` eller DBf-nummer; holdturneringer og RealBridge får en klar tekst.
 2. **Application Insights:** om udgående kald til `LookupHAC.php?DBFNr=<nr>` bliver logget som afhængigheder med hele adressen, er ikke afgjort. host.json og koden bruger ikke OpenTelemetry, og `urllib` instrumenteres ikke af sig selv, men det skal kontrolleres i Azure efter udrulning (`dependencies | where target has "medlemmer.bridge.dk"`), før noget lover, at nummeret ikke logges. Teksterne i appen lover det derfor ikke.
 3. Privatlivsteksten på Om mig (Forside) skal have et afsnit om DBf-opslaget.
-4. Holdturneringer (holdnumre i stedet for parnumre).
+4. Holdkampe er bygget (22. dec): `/api/dbfregnskab` finder kampens side (`multihold_bordresultater.php` med runde og halvleg fra turneringens navn, "Kamp n - m. halvleg") og giver én adresse pr. række (A-rækken, B-rækken); brugeren vælger række, og holdet vælges bagefter som ved et indsat link, fordi holdsiderne hverken har DBf-numre eller andet, der knytter spilleren til et hold uden navne. En klub uden underklubber har ingen liste på overview.php; dens turneringer ligger under klubnummer 1.
 
 ## Accepttest
 

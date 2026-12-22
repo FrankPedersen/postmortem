@@ -67,6 +67,8 @@ export const T = {
     klubSpm: 'Hvilken klub spillede aftenen i?',
     klubHjaelp: 'Klubben vælges kun denne ene gang i denne fane.',
     klubKnap: 'Fortsæt',
+    raekkeSpm: 'Hvilken række spillede holdet i?',
+    raekkeHjaelp: 'Rækken står ikke på spillersiden. Holdet vælges bagefter.',
     seTurnering: 'Se turnering på bridge.dk',
     seTurneringTil: (navn: string, dato: string) => `Se turnering på bridge.dk: ${navn}, ${dato}`,
     note: 'Navne hentes ikke frem og gemmes ikke. Opslaget viser kun dato, turnering, klub og handicap.',

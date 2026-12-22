@@ -8,3 +8,7 @@ Efter udrulningen:
 2. Knappen er tændt (`DBF_ANALYSE_KLAR = true` i `src/api.ts`).
 3. Slå dit eget nummer op, tryk "Analysér" ved en parturnering og vælg underklub første gang.
 4. Application Insights: samme kontrol som i `DEPLOY-dbfliste.md` punkt 3 (nummeret må ikke stå i `dependencies`).
+
+## Holdkampe (22. dec)
+
+Samme funktion, ny kode: `/api/dbfregnskab` svarer for en holdkamp med `{"url": …}` (én række) eller `{"raekker": [{"navn", "url"}, …]}` (A-rækken, B-rækken), og for en klub uden underklubber spørges der ikke om klub. Ingen nye indstillinger. Efter udrulningen: slå en holdkamp op i appen, vælg række, og tjek, at valget af hold kommer.

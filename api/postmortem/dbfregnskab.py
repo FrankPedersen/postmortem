@@ -21,7 +21,7 @@ RESULTATER = 'https://resultater.bridge.dk/template/'
 LOOKUPTURN = 'https://medlemmer.bridge.dk/LookUpTURN.php?TurnID={}'
 
 UGYLDIGT = 'Forespørgslen er ugyldig.'
-HOLD = 'Holdturneringer kan endnu ikke åbnes direkte. Åbn aftenen på resultater.bridge.dk, og sæt linket ind ovenfor.'
+HOLD = 'Holdkampen kunne ikke åbnes direkte. Åbn aftenen på resultater.bridge.dk, og sæt linket ind ovenfor.'
 IKKE_PAA_RESULTATER = 'Aftenen findes ikke på resultater.bridge.dk (fx RealBridge). Brug linket til turneringen på bridge.dk.'
 IKKE_FUNDET = 'Linket til aftenens regnskab kunne ikke findes. Åbn aftenen på resultater.bridge.dk, og sæt linket ind ovenfor.'
 SVARER_IKKE = 'bridge.dk svarer ikke lige nu'
@@ -79,6 +79,13 @@ def laes_lookupturn(side):
             'hold': bool(re.search(r'<TD[^>]*>\s*Holdnummer', side, re.I))}
 
 
+def hold_navn_og_halvleg(navn):
+    """('Holdturnering', 2) af 'Holdturnering (Kamp 6 - 2. halvleg)'; halvlegen er None, når navnet ikke angiver den."""
+    halv = re.search(r'(\d)\.\s*halvleg', navn, re.I)
+    rent = re.sub(r'\s*\((?:Kamp|Runde)\b[^)]*\)\s*$', '', navn, flags=re.I).strip()
+    return rent, (int(halv.group(1)) if halv else None)
+
+
 def laes_underklubber(side):
     """[{'clubno', 'navn'}] fra overview.php."""
     return [{'clubno': c, 'navn': _tekst(n)} for c, n in re.findall(r'overview_club\.php\?mainclubno=\d+&(?:amp;)?clubno=(\d+)"[^>]*>(.*?)</a>', side, re.S)]
@@ -109,6 +116,29 @@ def laes_serier(side, dato):
                     ud.append((fn, t, s))
             return ud
     return []
+
+
+def laes_hold_raekker(side, dato):
+    """[(rækkens navn, filename, tournament, section, round)] fra datoens række i turnering.php for en holdturnering:
+    en række (A-rækken, B-rækken …) pr. kolonne, hver med et link til kampresultat.php."""
+    navne = [_tekst(x) for x in re.findall(r'<div class="uk-text-center"[^>]*>(.*?)</div>', side.split('<ul', 1)[0], re.S)]
+    navne = [n for n in navne if n and n != 'Dato']
+    for blok in re.findall(r'<li>(.*?)</li>', side, re.S):
+        dele = re.split(r'<div class="uk-text-center"', blok)
+        if len(dele) < 3 or dato not in datoer(_tekst(dele[1])):
+            continue
+        ud = []
+        for i, kolonne in enumerate(dele[2:]):
+            m = re.search(r'kampresultat\.php\?filename=([^&"]+)&(?:amp;)?tournament=(\d+)&(?:amp;)?section=(\d+)&(?:amp;)?round=(\d+)', kolonne)
+            if m and FILNAVN.fullmatch(m.group(1)):
+                ud.append((navne[i] if i < len(navne) else f'Række {i + 1}', m.group(1), m.group(2), m.group(3), m.group(4)))
+        return ud
+    return []
+
+
+def holdkamp_url(filename, tournament, section, runde, halvleg):
+    q = urllib.parse.urlencode({'filename': filename, 'tournament': tournament, 'section': section, 'round': runde, 'half': halvleg}, safe='/')
+    return RESULTATER + 'multihold_bordresultater.php?' + q
 
 
 def find_parnummer(side, dbfnr):
@@ -145,29 +175,41 @@ def _find(dbfnr, turnid, clubno, hent_medlem, hent, cache):
     t = laes_lookupturn(hent_medlem(LOOKUPTURN.format(turnid)))
     if t is None:
         return 404, {'fejl': IKKE_FUNDET}
-    if t['hold']:
-        return 422, {'fejl': HOLD}
     hovedklub = t['hovedklub']
+    navn = t['navn']
+    halvleg = None
+    if t['hold']:
+        navn, halvleg = hold_navn_og_halvleg(navn)
+        if halvleg is None:
+            return 422, {'fejl': HOLD}
     nøgle_klubber = f'dbfklubber:{hovedklub}'
     klubber = cache.get(nøgle_klubber) if cache else None
     if klubber is None:
         side = hent(RESULTATER + f'overview.php?mainclubno={hovedklub}')
         klubber = laes_underklubber(side)
         if not klubber:
-            return 422, {'fejl': IKKE_PAA_RESULTATER}
+            # En klub uden underklubber har ingen liste; dens turneringer ligger under klubnummer 1.
+            if 'Turneringer i klubben' not in hent(RESULTATER + f'overview_club.php?mainclubno={hovedklub}&clubno=1'):
+                return 422, {'fejl': IKKE_PAA_RESULTATER}
+            klubber = [{'clubno': '1', 'navn': ''}]
         if cache:
             cache.set(nøgle_klubber, klubber)
+    if clubno is None and len(klubber) == 1:
+        clubno = klubber[0]['clubno']
     if clubno is None:
         return 200, {'hovedklub': hovedklub, 'underklubber': klubber}
     if not any(k['clubno'] == clubno for k in klubber):
         return 400, {'fejl': UGYLDIGT}
+
+    if t['hold']:
+        return _holdkamp(t, navn, halvleg, hovedklub, clubno, turnid, hent, cache)
 
     nøgle_serie = f'dbfserier:{turnid}:{clubno}'
     serier = cache.get(nøgle_serie) if cache else None
     if serier is None:
         side = hent(RESULTATER + f'overview_club.php?mainclubno={hovedklub}&clubno={clubno}')
         kandidater = [x for x in laes_klubbens_turneringer(side)
-                      if x['navn'].casefold() == t['navn'].casefold() and x['fra'] <= t['dato'] <= x['til']]
+                      if x['navn'].casefold() == navn.casefold() and x['fra'] <= t['dato'] <= x['til']]
         serier = []
         for k in kandidater[:MAKS_KANDIDATER]:
             side = hent(RESULTATER + f'turnering.php?mainclubno={hovedklub}&clubno={clubno}&tournament={k["tournament"]}')
@@ -180,3 +222,25 @@ def _find(dbfnr, turnid, clubno, hent_medlem, hent, cache):
         if pairno:
             return 200, {'url': regnskabs_url(filename, tournament, section, pairno)}
     return 404, {'fejl': IKKE_FUNDET}
+
+
+def _holdkamp(t, navn, halvleg, hovedklub, clubno, turnid, hent, cache):
+    """Holdkampens side hos bridge.dk (uden valg af hold): en pr. række, og brugeren vælger række, når der er flere.
+    Rækkerne står ikke på spillersiden, og holdsiderne har ingen DBf-numre, så holdet vælges bagefter som i dag."""
+    nøgle = f'dbfhold:{turnid}:{clubno}'
+    raekker = cache.get(nøgle) if cache else None
+    if raekker is None:
+        side = hent(RESULTATER + f'overview_club.php?mainclubno={hovedklub}&clubno={clubno}')
+        kandidater = [x for x in laes_klubbens_turneringer(side) if x['navn'].casefold() == navn.casefold() and x['fra'] <= t['dato'] <= x['til']]
+        raekker = []
+        for k in kandidater[:MAKS_KANDIDATER]:
+            side = hent(RESULTATER + f'turnering.php?mainclubno={hovedklub}&clubno={clubno}&tournament={k["tournament"]}')
+            raekker += [list(r) for r in laes_hold_raekker(side, t['dato'])]
+        if raekker and cache:
+            cache.set(nøgle, raekker)  # ingen DBf-numre og ingen spillere
+    if not raekker:
+        return 404, {'fejl': IKKE_FUNDET}
+    valg = [{'navn': r[0], 'url': holdkamp_url(r[1], r[2], r[3], r[4], halvleg)} for r in raekker[:MAKS_SERIER]]
+    if len(valg) == 1:
+        return 200, {'url': valg[0]['url']}
+    return 200, {'raekker': valg}

@@ -68,4 +68,25 @@ describe('DBf-opslag: direkte analyse', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Analysér Mandagspar/ }));
     expect((await screen.findByRole('alert')).textContent).toContain('Holdturneringer');
   });
+
+  it('en holdkamp med flere rækker spørger om rækken og åbner så kampens side uden valg af hold', async () => {
+    const A = 'https://resultater.bridge.dk/template/multihold_bordresultater.php?filename=9003/MT204GT701.XML&tournament=204&section=6&round=6&half=2';
+    const B = A.replace('GT701', 'GT702');
+    const f = falskFetch(svar(200, LISTE), svar(200, { raekker: [{ navn: 'A-rækken', url: A }, { navn: 'B-rækken', url: B }] }), svar(200, par()));
+    const onSvar = await sog(true);
+    fireEvent.click(screen.getByRole('button', { name: /^Analysér Mandagspar/ }));
+    const valg = await screen.findByRole('combobox', { name: 'Hvilken række spillede holdet i?' });
+    fireEvent.change(valg, { target: { value: B } });
+    fireEvent.click(screen.getByRole('button', { name: 'Fortsæt' }));
+    await waitFor(() => expect(onSvar).toHaveBeenCalled());
+    expect(krop(f, 2)).toEqual({ url: B });
+    expect(onSvar.mock.calls[0][0]).toBe(B);
+  });
+
+  it('afviser rækker, der ikke peger på bridge.dk', async () => {
+    falskFetch(svar(200, LISTE), svar(200, { raekker: [{ navn: 'A-rækken', url: 'https://example.com/x' }] }));
+    await sog(true);
+    fireEvent.click(screen.getByRole('button', { name: /^Analysér Mandagspar/ }));
+    expect((await screen.findByRole('alert')).textContent).toBeTruthy();
+  });
 });
