@@ -17,6 +17,7 @@ IKKE_BRIDGE_DK = 'Det er ikke et link fra resultater.bridge.dk'
 BRUG_SIDETYPE = 'Brug Bordresultater eller Personligt regnskab'
 SVARER_IKKE = 'bridge.dk svarer ikke lige nu'
 INGEN_SPIL = 'Siden har ingen spil'
+INGEN_KORT = 'Aftenen har ingen kortfordeling på bridge.dk, så der kan ikke regnes dobbeltdummy.'
 UKENDT_HOLD = 'Holdet findes ikke på siden'
 
 HOLD_SIDE = 'multihold_bordresultater.php'
@@ -67,7 +68,7 @@ def holdliste(side):
 def _holdturnering(url, q, hold_id, hent, cache):
     side = laes.laes_bordresultater(hent(url))
     if not side.spil:
-        return 422, fejl(INGEN_SPIL)
+        return 422, fejl(INGEN_KORT if side.uden_kort else INGEN_SPIL)
     turnering = {'navn': side.turnering['navn'], 'titel': side.turnering.get('titel', ''), 'dato': side.turnering['dato'],
                  'form': 'hold', 'skala': 'imp', 'top': None, 'id': q.get('tournament'), 'sektion': q.get('section'),
                  'runde': q.get('round'), 'halvleg': q.get('half')}
@@ -121,7 +122,7 @@ def _parturnering(url, q, hent, cache):
         spil = laes.Spil(nummer, giver, zone, haender, dd_side, felt_raekker)
         alle.append((spil, regnskab.spil[nummer]))
     if not alle:
-        return 422, fejl(INGEN_SPIL)
+        return 422, fejl(INGEN_KORT if regnskab.spil else INGEN_SPIL)
     turnering = {'navn': regnskab.turnering['navn'], 'titel': None, 'dato': regnskab.turnering['dato'], 'form': 'par',
                  'skala': 'matchpoint', 'top': None, 'id': q.get('tournament'), 'sektion': q.get('section'),
                  'runde': None, 'halvleg': None}

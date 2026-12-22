@@ -69,6 +69,7 @@ class Spil:
 class Side:
     turnering: dict
     spil: list
+    uden_kort: int = 0   # spil på siden, hvor alle hænder er tomme (ingen kortfordeling på bridge.dk)
 
 
 def tekst(stykke):
@@ -119,6 +120,11 @@ def blokke(side):
             for i, m in enumerate(fund)}
 
 
+def er_tomme(haender):
+    """Ingen kort i nogen hånd (klubben har ikke lagt kortfordelingen ind)."""
+    return not any(h.replace('.', '') for h in haender.values())
+
+
 def laes_diagram(blok):
     """Giver, zone og hænder fra diagrammet (danske bogstaver: E, K, D, B, T)."""
     giver = re.search(r'<span class="dealer">\s*([^<]+?)\s*</span>', blok)
@@ -135,6 +141,8 @@ def laes_diagram(blok):
             kort = re.sub(r'[♠♥♦♣\-—–]', '', kort).replace(' ', '')
             farver.append(''.join(RANG.get(k, k) for k in re.findall(r'10|.', kort)))
         haender[s] = '.'.join(farver)
+    if er_tomme(haender):
+        return None  # alle fire hænder er tomme: aftenen har ingen kortfordeling på bridge.dk
     return (DANSKE_GIVERE.get(giver.group(1).strip(), '') if giver else '',
             DANSKE_ZONER.get(zone.group(1).strip(), 'None') if zone else 'None',
             haender)
@@ -149,6 +157,8 @@ def laes_solver_link(blok):
     try:
         haender = {s: q[n] for s, n in (('N', 'north'), ('E', 'east'), ('S', 'south'), ('W', 'west'))}
     except KeyError:
+        return None
+    if er_tomme(haender):
         return None
     return q.get('dealer', ''), {'None': 'None', 'NS': 'NS', 'EW': 'EW', 'All': 'All', 'Both': 'All'}.get(q.get('vul', 'None'), 'None'), haender
 
@@ -194,10 +204,12 @@ def laes_bordresultater(side):
     titel = re.search(r'<h1 class="title">(.*?)</h1>', side, re.S)
     hoved['titel'] = tekst(titel.group(1)) if titel else ''
     spil = []
+    uden_kort = 0
     for nummer, blok in blokke(side).items():
         link = laes_solver_link(blok)
         diagram = link or laes_diagram(blok)
         if not diagram:
+            uden_kort += 1
             continue
         s = Spil(nummer, diagram[0], diagram[1], diagram[2], laes_dd_tabel(blok))
         for raekke in blok.split('<li class="table">')[1:]:
@@ -217,7 +229,7 @@ def laes_bordresultater(side):
                 r.score_ns = score_ns(score)
             s.resultater.append(r)
         spil.append(s)
-    return Side(hoved, spil)
+    return Side(hoved, spil, uden_kort)
 
 
 # Parturnering: personligt_regnskab.php, kortfordeling.php og spilresultater.php
