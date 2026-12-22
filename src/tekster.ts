@@ -44,7 +44,32 @@ export const T = {
       'Står udspillet forkert på bridge.dk, bruger analysen det bedste udspil.',
     ],
     lagring:
-      'Siden hentes én gang. Kun spil, kontrakter og tal gemmes, ingen navne. Appen gemmer kun det, du selv trykker på; knappen Gem aftenen lægger tal og notater i din egen browser, og intet sendes til os. Taster du kortene i et spil, sendes hænderne og kortene uden navne til samme funktion for at blive regnet, og forløbet gemmes ikke hos os. Makker indsætter samme link. Din IP-adresse gemmes i højst 20 minutter som en kode, der ikke kan føres tilbage til adressen uden en hemmelig nøgle, for at begrænse antallet af analyser.',
+      'Siden hentes én gang. Kun spil, kontrakter og tal gemmes, ingen navne. Appen gemmer kun det, du selv trykker på; knappen Gem aftenen lægger tal og notater i din egen browser, og intet sendes til os. Taster du kortene i et spil, sendes hænderne og kortene uden navne til samme funktion for at blive regnet, og forløbet gemmes ikke hos os. Makker indsætter samme link. Slår du et DBf-nummer op, sendes nummeret til funktionen, som henter spillersiden hos bridge.dk og kun sender dato, turnering, klub og handicap tilbage; nummeret huskes kun, hvis du selv sætter flueben. Din IP-adresse gemmes i højst 20 minutter som en kode, der ikke kan føres tilbage til adressen uden en hemmelig nøgle, for at begrænse antallet af analyser.',
+  },
+
+  // DBf-opslaget (SPEC-dbf-opslag.md): nummer ind, de ti seneste turneringer ud, uden navne.
+  dbf: {
+    titel: 'Find aftenen med DBf-nummer',
+    maerke: 'Nyt',
+    intro: 'I stedet for at finde linket selv. Viser de seneste ti turneringer for nummeret.',
+    label: 'DBf-nummer',
+    pladsholder: 'Fx 12345',
+    husk: 'Nummeret huskes i denne browser',
+    huskHjaelp: 'Nummeret gemmes kun, hvis feltet er afkrydset, og kun i din egen browser. Det er meningen, at man kun slår sig selv og sin makker op.',
+    knap: 'Find turneringer',
+    henter: 'Henter de seneste turneringer …',
+    listeTitel: 'Dine seneste turneringer',
+    handicap: (h: string) => `Aktuelt handicap ${h}`,
+    kolonner: { dato: 'Dato', turnering: 'Turnering', klub: 'Klub', aendring: 'Ændring', handicap: 'Handicap', handling: 'Handling' },
+    seTurnering: 'Se turnering på bridge.dk',
+    seTurneringTil: (navn: string, dato: string) => `Se turnering på bridge.dk: ${navn}, ${dato}`,
+    note: 'Navne hentes ikke frem og gemmes ikke. Opslaget viser kun dato, turnering, klub og handicap.',
+    fejl: {
+      ugyldigt: 'Et DBf-nummer består kun af 1 til 7 cifre.',
+      forMange: 'For mange opslag lige nu. Prøv igen om lidt.',
+      net: 'Opslaget kunne ikke hentes lige nu. Prøv igen om lidt.',
+      ikkeKlar: 'Opslaget er ikke klar endnu. Linket til aftenen kan stadig sættes ind ovenfor.',
+    },
   },
 
   fejl: {

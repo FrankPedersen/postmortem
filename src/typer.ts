@@ -222,3 +222,21 @@ export interface Analyse {
 }
 
 export const FAKTORER: readonly Faktor[] = ['meldinger', 'spilfoering', 'modspil', 'held'];
+
+/** DBf-opslaget (`POST /api/dbfliste`, api/postmortem/dbfliste.py): de 10 seneste turneringer for et DBf-nummer, uden navne. */
+export interface DbfTurnering {
+  dato: string;
+  turnering: string;
+  klub: string;
+  aendring: string;
+  handicap: string;
+  /** DBf's id for turneringen (kun cifre). */
+  turnid: string;
+  /** Rækken er fra RealBridge, og findes ikke på resultater.bridge.dk. */
+  realbridge: boolean;
+}
+
+export interface DbfListe {
+  handicap: string;
+  turneringer: DbfTurnering[];
+}

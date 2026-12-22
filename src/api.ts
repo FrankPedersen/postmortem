@@ -4,7 +4,7 @@
  */
 import { T } from './tekster';
 import type { KortSvar } from './kort';
-import type { Analyse, VaelgSvar } from './typer';
+import type { Analyse, DbfListe, VaelgSvar } from './typer';
 
 export const ADRESSE = 'https://kontraktbridge-postmortem.azurewebsites.net/api/analyse';
 const MÅL = import.meta.env.DEV ? '/api/analyse' : ADRESSE;
@@ -88,4 +88,36 @@ export async function kortForKort(krop: KortForespoergsel): Promise<KortResultat
   if (!svar.ok) return { type: 'fejl', tekst: typeof ud?.fejl === 'string' ? ud.fejl : T.kort.fejl.net };
   if (!ud || !Array.isArray(ud.dd) || !Array.isArray(ud.kort)) return { type: 'fejl', tekst: T.kort.fejl.net };
   return { type: 'svar', svar: ud as KortSvar };
+}
+
+// DBf-opslaget (SPEC-dbf-opslag.md): nummeret sendes i kroppen (ikke i adressen) til funktionen, som henter spillersiden.
+const DBF_ADRESSE = ADRESSE.replace(/\/analyse$/, '/dbfliste');
+const DBF_MÅL = import.meta.env.DEV ? '/api/dbfliste' : DBF_ADRESSE;
+
+export type DbfResultat = { type: 'liste'; liste: DbfListe } | { type: 'fejl'; tekst: string };
+
+export const erDbfNummer = (s: string) => /^[0-9]{1,7}$/.test(s.trim());
+
+export async function dbfListe(nummer: string): Promise<DbfResultat> {
+  if (!erDbfNummer(nummer)) return { type: 'fejl', tekst: T.dbf.fejl.ugyldigt };
+  let svar: Response;
+  try {
+    svar = await fetch(DBF_MÅL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dbfnr: nummer.trim() }) });
+  } catch {
+    return { type: 'fejl', tekst: T.dbf.fejl.net };
+  }
+  if (svar.status === 429) return { type: 'fejl', tekst: T.dbf.fejl.forMange };
+  let krop: (Partial<DbfListe> & { fejl?: unknown }) | null = null;
+  try {
+    krop = await svar.json();
+  } catch {
+    krop = null;
+  }
+  // Funktionens egne fejltekster vises; et svar uden dem (fx 404 fra en funktion, der ikke er udrullet endnu) er "ikke klar".
+  if (!svar.ok) {
+    if (typeof krop?.fejl === 'string') return { type: 'fejl', tekst: krop.fejl };
+    return { type: 'fejl', tekst: svar.status === 404 ? T.dbf.fejl.ikkeKlar : T.dbf.fejl.net };
+  }
+  if (!krop || typeof krop.handicap !== 'string' || !Array.isArray(krop.turneringer)) return { type: 'fejl', tekst: T.dbf.fejl.net };
+  return { type: 'liste', liste: krop as DbfListe };
 }

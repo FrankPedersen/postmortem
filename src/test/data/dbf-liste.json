@@ -1,0 +1,95 @@
+{
+ "handicap": "28,31",
+ "turneringer": [
+  {
+   "dato": "14-12-2026",
+   "turnering": "Mandagspar",
+   "klub": "Klub A",
+   "aendring": "-0,02",
+   "handicap": "28,31",
+   "turnid": "900001",
+   "realbridge": false
+  },
+  {
+   "dato": "07-12-2026",
+   "turnering": "Mandagspar",
+   "klub": "Klub A",
+   "aendring": "-0,22",
+   "handicap": "28,33",
+   "turnid": "900002",
+   "realbridge": false
+  },
+  {
+   "dato": "06-12-2026",
+   "turnering": "serie-hold (Kamp 4 - 2. halvleg)",
+   "klub": "Distrikt B",
+   "aendring": "-0,26",
+   "handicap": "28,55",
+   "turnid": "900003",
+   "realbridge": false
+  },
+  {
+   "dato": "06-12-2026",
+   "turnering": "serie-hold (Kamp 4 - 1. halvleg)",
+   "klub": "Distrikt B",
+   "aendring": "-0,06",
+   "handicap": "28,81",
+   "turnid": "900004",
+   "realbridge": false
+  },
+  {
+   "dato": "02-12-2026",
+   "turnering": "Åbent hus onsdag den 2/12 kl. 19:00",
+   "klub": "RealBridge",
+   "aendring": "0,13",
+   "handicap": "28,56",
+   "turnid": "900005",
+   "realbridge": true
+  },
+  {
+   "dato": "30-11-2026",
+   "turnering": "Mandagspar",
+   "klub": "Klub A",
+   "aendring": "-0,12",
+   "handicap": "28,43",
+   "turnid": "900006",
+   "realbridge": false
+  },
+  {
+   "dato": "20-11-2026",
+   "turnering": "Klubmesterskab finale",
+   "klub": "RealBridge",
+   "aendring": "-0,16",
+   "handicap": "28,55",
+   "turnid": "900007",
+   "realbridge": true
+  },
+  {
+   "dato": "16-11-2026",
+   "turnering": "Efterårs Hold og Par",
+   "klub": "Klub A",
+   "aendring": "0,46",
+   "handicap": "29,39",
+   "turnid": "900008",
+   "realbridge": false
+  },
+  {
+   "dato": "02-11-2026",
+   "turnering": "Efterårs Hold og Par (Kamp 5 - 2. halvleg)",
+   "klub": "Klub A",
+   "aendring": "-0,28",
+   "handicap": "29,04",
+   "turnid": "900009",
+   "realbridge": false
+  },
+  {
+   "dato": "02-11-2026",
+   "turnering": "Efterårs Hold og Par (Kamp 5 - 1. halvleg)",
+   "klub": "Klub A",
+   "aendring": "-0,29",
+   "handicap": "29,32",
+   "turnid": "900010",
+   "realbridge": false
+  }
+ ]
+}
