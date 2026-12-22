@@ -33,6 +33,12 @@ function udklipsholder() {
 }
 
 describe('Send aftenen til makker (#/mail)', () => {
+  it('har en knap Tilbage til oversigten, der fører til aftenen', () => {
+    vis('#/mail', par3287(), PAR_3287_URL);
+    const knap = screen.getByRole('link', { name: 'Tilbage til oversigten' });
+    expect(knap.getAttribute('href')).toBe('#/aften');
+  });
+
   it('mail-teksten for spil værd at se på den 16. november svarer til den gemte reference', () => {
     vis('#/mail', par3287(), PAR_3287_URL);
     expect(tekst(screen.getByRole('heading', { level: 1 }))).toBe('Aftenen til makker');

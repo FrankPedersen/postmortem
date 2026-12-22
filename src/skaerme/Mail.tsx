@@ -55,6 +55,11 @@ export function Mail({ svar }: { svar: Analyse }) {
           <pre className="mail-tekst">{tekst}</pre>
           <p className="note">{T.mail.note}</p>
         </section>
+        <div className="mail-knapper">
+          <a className="sekundaer knap-link" href={FORAELDRE.aften.href}>
+            {T.mail.tilbage}
+          </a>
+        </div>
       </Side>
       <Sidefod />
     </>
