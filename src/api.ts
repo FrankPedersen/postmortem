@@ -134,9 +134,16 @@ export interface Underklub {
   navn: string;
 }
 
+/** En holdturnering kan have flere rækker (A-rækken, B-rækken); hver har sin side hos bridge.dk. */
+export interface Raekke {
+  navn: string;
+  url: string;
+}
+
 export type RegnskabResultat =
   | { type: 'url'; url: string }
   | { type: 'vaelg'; hovedklub: string; underklubber: Underklub[] }
+  | { type: 'raekker'; raekker: Raekke[] }
   | { type: 'fejl'; tekst: string };
 
 export async function dbfRegnskab(dbfnr: string, turnid: string, clubno?: string): Promise<RegnskabResultat> {
@@ -151,7 +158,7 @@ export async function dbfRegnskab(dbfnr: string, turnid: string, clubno?: string
     return { type: 'fejl', tekst: T.dbf.fejl.net };
   }
   if (svar.status === 429) return { type: 'fejl', tekst: T.dbf.fejl.forMange };
-  let krop: { url?: unknown; hovedklub?: unknown; underklubber?: unknown; fejl?: unknown } | null = null;
+  let krop: { url?: unknown; hovedklub?: unknown; underklubber?: unknown; raekker?: unknown; fejl?: unknown } | null = null;
   try {
     krop = await svar.json();
   } catch {
@@ -162,6 +169,10 @@ export async function dbfRegnskab(dbfnr: string, turnid: string, clubno?: string
     return { type: 'fejl', tekst: svar.status === 404 ? T.dbf.fejl.ikkeKlar : T.dbf.fejl.net };
   }
   if (typeof krop?.url === 'string' && erBridgeDk(krop.url)) return { type: 'url', url: krop.url };
+  if (Array.isArray(krop?.raekker)) {
+    const raekker = (krop.raekker as Raekke[]).filter((r) => r && typeof r.navn === 'string' && typeof r.url === 'string' && erBridgeDk(r.url));
+    if (raekker.length > 0) return { type: 'raekker', raekker };
+  }
   if (typeof krop?.hovedklub === 'string' && Array.isArray(krop.underklubber)) {
     return { type: 'vaelg', hovedklub: krop.hovedklub, underklubber: krop.underklubber as Underklub[] };
   }
