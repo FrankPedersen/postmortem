@@ -483,3 +483,7 @@ Værdierne er spilførersidens stik i alt. Teleskopsummen: `ddFoer + sum.udspil 
 | `forloeb` | tal | summen af `delta` for kort 2 og frem |
 | `differens` | tal | 0 ved hele spil, ellers `claim.differens` |
 | `slut` | tal | `stik` fra bridge.dk |
+
+## Fremdrift under analysen: `POST /api/fremdrift`
+
+`/api/analyse` tager et valgfrit `job` (32 hex-tegn, valgt af appen). Imens svarer `POST /api/fremdrift` med `{"job": …}`: status 200 og `{"trin": "hent" | "dd" | "spil", "spil": i, "af": n}`, eller `{}`, når der ikke er noget at melde. Et ugyldigt job giver 400.

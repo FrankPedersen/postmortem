@@ -1,7 +1,8 @@
 import { useId, useState, type FormEvent } from 'react';
-import { analysér, DBF_ANALYSE_KLAR, dbfListe, dbfRegnskab, erDbfNummer, type Raekke, type Resultat, type Underklub } from '../api';
+import { analysér, DBF_ANALYSE_KLAR, dbfListe, dbfRegnskab, erDbfNummer, type Fremdrift as Tal, type Raekke, type Resultat, type Underklub } from '../api';
 import { gemDbfNummer, hentDbfNummer } from '../lager-dbf';
 import { T } from '../tekster';
+import { Fremdrift } from '../ui/Fremdrift';
 import type { DbfListe } from '../typer';
 
 const turneringsside = (id: string) => `https://medlemmer.bridge.dk/LookUpTURN.php?TurnID=${id}`;
@@ -42,6 +43,8 @@ export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: 
   const [række, setRække] = useState<Række | null>(null);
   const [arbejder, setArbejder] = useState<string | null>(null);
   const [valgtKlub, setValgtKlub] = useState('');
+  const [regner, setRegner] = useState(false);
+  const [tal, setTal] = useState<Tal | null>(null);
   const felt = useId();
   const hjaelp = useId();
   const k = T.dbf.kolonner;
@@ -97,7 +100,10 @@ export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: 
 
   /** Kører den almindelige analyse af linket og giver svaret videre; en holdkamp giver valget af hold. */
   async function aabn(turnid: string, url: string) {
-    const a: Resultat = await analysér(url);
+    setTal(null);
+    setRegner(true);
+    const a: Resultat = await analysér(url, undefined, setTal);
+    setRegner(false);
     if (a.type === 'fejl') setRække({ turnid, fejl: a.tekst });
     else onSvar?.(url, a);
   }
@@ -205,7 +211,8 @@ export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: 
                           {T.dbf.analyser}
                         </button>
                       )}
-                      {arbejder === t.turnid && (
+                      {arbejder === t.turnid && regner && <Fremdrift aktiv tal={tal} />}
+                      {arbejder === t.turnid && !regner && (
                         <p className="status" role="status">
                           {T.dbf.finder}
                         </p>

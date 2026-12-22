@@ -38,8 +38,8 @@ describe('Holdturnering', () => {
     const f = falskFetch(svar(200, vaelg()), svar(200, hold()));
     vis('#/');
     await vælgHold('Hold 1', /^Nord–Syd/);
-    expect(krop(f, 0)).toEqual({ url: HOLD_URL });
-    expect(krop(f, 1)).toEqual({ url: HOLD_URL, hold: '2-NS' });
+    expect(krop(f, 0)).toEqual({ url: HOLD_URL, job: expect.stringMatching(/^[0-9a-f]{32}$/) });
+    expect(krop(f, 1)).toEqual({ url: HOLD_URL, hold: '2-NS', job: expect.stringMatching(/^[0-9a-f]{32}$/) });
     expect(await screen.findByRole('heading', { level: 1, name: 'Holdturnering, A-rækken' })).toBeTruthy();
     const resultat = tekst(document.querySelector('.resultat'));
     expect(resultat).toContain('−15 imp mod jeres andet bord');
@@ -50,7 +50,7 @@ describe('Holdturnering', () => {
     const f = falskFetch(svar(200, vaelg()), svar(200, hold()));
     vis('#/');
     await vælgHold('Hold 1', /^Øst–Vest/);
-    expect(krop(f, 1)).toEqual({ url: HOLD_URL, hold: '6-OV' });
+    expect(krop(f, 1)).toEqual({ url: HOLD_URL, hold: '6-OV', job: expect.stringMatching(/^[0-9a-f]{32}$/) });
   });
 
   it('hvert hold og hver retning svarer til præcis ét id i vaelg.hold', () => {

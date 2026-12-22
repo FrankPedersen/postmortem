@@ -29,8 +29,10 @@ def fejl(tekst):
     return {'fejl': tekst}
 
 
-def analyser(krop, hent=None, cache=None):
+def analyser(krop, hent=None, cache=None, meld=None):
+    """`meld(trin, spil, af)` får at vide, hvor langt analysen er (fremdrift.py)."""
     hent = hent or hent_side
+    meld = meld or (lambda *_: None)
     url = krop.get('url') if isinstance(krop, dict) else None
     if not isinstance(url, str) or not er_bridge_dk(url):
         return 400, fejl(IKKE_BRIDGE_DK)
@@ -40,9 +42,10 @@ def analyser(krop, hent=None, cache=None):
         return 400, fejl(BRUG_SIDETYPE)
     q = {k: v[0] for k, v in urllib.parse.parse_qs(dele.query).items()}
     try:
+        meld('hent')
         if sidetype == HOLD_SIDE:
-            return _holdturnering(url, q, krop.get('hold'), hent, cache)
-        return _parturnering(url, q, hent, cache)
+            return _holdturnering(url, q, krop.get('hold'), hent, cache, meld)
+        return _parturnering(url, q, hent, cache, meld)
     except IkkeBridgeDk:
         return 400, fejl(IKKE_BRIDGE_DK)
     except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException):
@@ -65,7 +68,7 @@ def holdliste(side):
     return liste
 
 
-def _holdturnering(url, q, hold_id, hent, cache):
+def _holdturnering(url, q, hold_id, hent, cache, meld):
     side = laes.laes_bordresultater(hent(url))
     if not side.spil:
         return 422, fejl(INGEN_KORT if side.uden_kort else INGEN_SPIL)
@@ -79,9 +82,11 @@ def _holdturnering(url, q, hold_id, hent, cache):
     if valgt is None:
         return 400, fejl(UKENDT_HOLD)
 
+    meld('dd')
     beregnet = _dd_og_par(side.spil, turnering, cache)
     spil_ud = []
-    for spil, (dd, par) in zip(side.spil, beregnet):
+    for i, (spil, (dd, par)) in enumerate(zip(side.spil, beregnet), 1):
+        meld('spil', i, len(side.spil))
         egen = next((r for r in spil.resultater if r.bord == valgt['bord']), None)
         s = 1 if valgt['retning'] == 'NS' else -1
         holdet, modstander = (egen.ns_navn, egen.ov_navn) if (egen and s == 1) else ((egen.ov_navn, egen.ns_navn) if egen else ('', ''))
@@ -103,7 +108,7 @@ def _holdturnering(url, q, hold_id, hent, cache):
 
 # Parturnering
 
-def _parturnering(url, q, hent, cache):
+def _parturnering(url, q, hent, cache, meld):
     regnskab = laes.laes_personligt_regnskab(hent(url))
     if not regnskab.spil or 'pairno' not in q:
         return 422, fejl(INGEN_SPIL)
@@ -131,9 +136,11 @@ def _parturnering(url, q, hent, cache):
     # sektionen, N resultater, med Neubergs formel. En justeret score ("M") er ikke et resultat og tæller hverken i
     # feltet eller i N.
     N = max((sum(1 for r in raekker if r.spillet) for _, raekker in resultater.values()), default=0)
+    meld('dd')
     beregnet = _dd_og_par([s for s, _ in alle], turnering, cache)
     spil_ud = []
-    for (spil, egen), (dd, par) in zip(alle, beregnet):
+    for i, ((spil, egen), (dd, par)) in enumerate(zip(alle, beregnet), 1):
+        meld('spil', i, len(alle))
         retning = egen.retning or 'NS'
         s = 1 if retning == 'NS' else -1
         andre = [r for r in spil.resultater if parnr not in (r.ns_nr, r.ov_nr) and r.spillet]

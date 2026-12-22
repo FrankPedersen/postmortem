@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { analysér, type Resultat } from '../api';
+import { analysér, type Fremdrift as Tal, type Resultat } from '../api';
 import { T } from '../tekster';
+import { Fremdrift } from '../ui/Fremdrift';
 import type { HoldValg, VaelgSvar } from '../typer';
 import { FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 
@@ -11,6 +12,7 @@ import { FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 export function Holdvalg({ url, vaelg, onSvar }: { url: string; vaelg: VaelgSvar; onSvar: (url: string, r: Resultat) => void }) {
   const [hold, setHold] = useState<string | null>(null);
   const [regner, setRegner] = useState(false);
+  const [tal, setTal] = useState<Tal | null>(null);
   const [fejl, setFejl] = useState<string | null>(null);
   const navne = [...new Set(vaelg.vaelg.hold.map((h) => h.hold))].sort((a, b) => a.localeCompare(b, 'da', { numeric: true }));
   const valg = hold ? vaelg.vaelg.hold.filter((h) => h.hold === hold).sort((a, b) => (a.retning === 'NS' ? -1 : b.retning === 'NS' ? 1 : 0)) : [];
@@ -19,7 +21,8 @@ export function Holdvalg({ url, vaelg, onSvar }: { url: string; vaelg: VaelgSvar
     if (regner) return;
     setFejl(null);
     setRegner(true);
-    const r = await analysér(url, h.id);
+    setTal(null);
+    const r = await analysér(url, h.id, setTal);
     setRegner(false);
     if (r.type === 'fejl') setFejl(r.tekst);
     else onSvar(url, r);
@@ -60,9 +63,7 @@ export function Holdvalg({ url, vaelg, onSvar }: { url: string; vaelg: VaelgSvar
                 {fejl}
               </p>
             )}
-            <p className="status" role="status">
-              {regner ? T.start.regner : ''}
-            </p>
+            <Fremdrift aktiv={regner} tal={tal} />
             <button type="button" className="sekundaer" disabled={regner} onClick={() => { setHold(null); setFejl(null); }}>
               {T.hold.andetHold}
             </button>

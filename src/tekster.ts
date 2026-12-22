@@ -13,6 +13,13 @@ export const T = {
   // Brødkrummen i topbjælken: siden Aftenen er forælder til spillene, mailen og læringen.
   krumme: { aften: 'Aftenen' },
 
+  fremdrift: {
+    navn: 'Fremdrift i analysen',
+    hent: 'Henter spillene fra bridge.dk …',
+    dd: 'Regner dobbeltdummy …',
+    spil: (i: number, n: number) => `Regner spil ${i} af ${n} …`,
+    sekunder: (s: number) => `${s} sek.`,
+  },
   start: {
     titel: 'Post Mortem',
     intro:

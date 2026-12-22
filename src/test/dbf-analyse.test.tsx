@@ -79,7 +79,7 @@ describe('DBf-opslag: direkte analyse', () => {
     fireEvent.change(valg, { target: { value: B } });
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt' }));
     await waitFor(() => expect(onSvar).toHaveBeenCalled());
-    expect(krop(f, 2)).toEqual({ url: B });
+    expect(krop(f, 2)).toEqual({ url: B, job: expect.stringMatching(/^[0-9a-f]{32}$/) });
     expect(onSvar.mock.calls[0][0]).toBe(B);
   });
 
