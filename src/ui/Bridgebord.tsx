@@ -43,11 +43,13 @@ export function Bridgebord({ spil }: { spil: Spil }) {
     return (
       <div className={`haand haand-${p}`} data-plads={p} key={p}>
         {p !== 'S' && navn}
-        {s.haender[p].split('.').map((f, i) => (
-          <span className="farve" key={i}>
-            <span className={FARVER[i] === 'H' || FARVER[i] === 'D' ? 'roed' : 'sort'}>{SYMBOL[FARVER[i]]}</span> {f ? kortene(f) : '—'}
-          </span>
-        ))}
+        <div className="haand-kort">
+          {s.haender[p].split('.').map((f, i) => (
+            <span className="farve" key={i}>
+              <span className={FARVER[i] === 'H' || FARVER[i] === 'D' ? 'roed' : 'sort'}>{SYMBOL[FARVER[i]]}</span> {f ? kortene(f) : '—'}
+            </span>
+          ))}
+        </div>
         {p === 'S' && navn}
       </div>
     );

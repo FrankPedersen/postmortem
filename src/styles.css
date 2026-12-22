@@ -1153,35 +1153,34 @@ h1:focus {
 
 .haand {
   display: grid;
+  justify-items: center;
   gap: 2px;
   min-width: 0;
 }
 
+/* Farvelinjerne står samlet, så farvetegnene flugter; blokken og pladsnavnet er midtstillet hver for sig (DESIGN.md). */
+.haand-kort {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .haand-N {
   grid-area: nord;
-  justify-self: center;
-  justify-items: start;
 }
 
 .haand-S {
   grid-area: syd;
-  justify-self: center;
-  justify-items: start;
 }
 
 .haand-W {
   grid-area: vest;
-  justify-items: start;
 }
 
 .haand-E {
   grid-area: oest;
-  justify-items: end;
-}
-
-.haand-E .farve {
-  text-align: left;
-  min-width: 0;
 }
 
 .plads-navn {
@@ -1761,7 +1760,11 @@ h1:focus {
   display: grid;
   gap: 1px;
   min-width: 0;
-  justify-items: start;
+  justify-items: center;
+}
+
+.stilling-haand .haand-kort {
+  gap: 1px;
 }
 
 .stilling-N {
@@ -1780,7 +1783,6 @@ h1:focus {
 
 .stilling-E {
   grid-area: oest;
-  justify-self: end;
 }
 
 .stilling .farve {
@@ -2421,6 +2423,11 @@ h1:focus {
 
   .udskrift-haand.haand-S {
     grid-area: s;
+  }
+
+  /* Syds navn står under hånden, som på skærmen (DESIGN.md, Hænder og bord). */
+  .udskrift-haand.haand-S .udskrift-plads {
+    order: 1;
   }
 
   .udskrift-kort + .udskrift-kort {

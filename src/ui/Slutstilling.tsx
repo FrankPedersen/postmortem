@@ -21,12 +21,15 @@ export function Slutstilling({ spil, stik }: { spil: Spil; stik: number }) {
   const label = `${titel}. ${PLADSER.map((p) => `${T.plads[p]}: ${oplaest(haender[p])}`).join('. ')}. ${spiller}.`;
   const hånd = (p: Plads) => (
     <div className={`stilling-haand stilling-${p}`} data-plads={p} key={p}>
-      <span className="plads-navn">{T.plads[p]}</span>
-      {haender[p].split('.').map((f, i) => (
-        <span className="farve" key={i}>
-          <span className={FARVER[i] === 'H' || FARVER[i] === 'D' ? 'roed' : 'sort'}>{SYMBOL[FARVER[i]]}</span> {f ? kortene(f) : '—'}
-        </span>
-      ))}
+      {p !== 'S' && <span className="plads-navn">{T.plads[p]}</span>}
+      <div className="haand-kort">
+        {haender[p].split('.').map((f, i) => (
+          <span className="farve" key={i}>
+            <span className={FARVER[i] === 'H' || FARVER[i] === 'D' ? 'roed' : 'sort'}>{SYMBOL[FARVER[i]]}</span> {f ? kortene(f) : '—'}
+          </span>
+        ))}
+      </div>
+      {p === 'S' && <span className="plads-navn">{T.plads[p]}</span>}
     </div>
   );
   return (
