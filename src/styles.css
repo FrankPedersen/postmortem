@@ -3408,3 +3408,107 @@ h1:focus {
   font-size: var(--sg-h1-size);
   line-height: var(--sg-h1-line);
 }
+
+/* Udspilsanalysen (SPEC-postmortem-5-udspilsanalyse.md) */
+
+.udspil-aabner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.udspil-haand {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+}
+
+.udspil-haand summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.udspil-haand .navn {
+  font-weight: 600;
+}
+
+.udspil-felter,
+.udspil-felter .raekke {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.udspil-felter {
+  padding: 0 12px 12px;
+}
+
+.udspil-felter .raekke {
+  grid-column: 1 / -1;
+}
+
+.udspil-felter input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.udspil-dom {
+  align-self: flex-start;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+.udspil-dom.fejl {
+  border-color: var(--fb-miss-text);
+  color: var(--fb-miss-text);
+}
+
+.udspil-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.udspil-tabel th,
+.udspil-tabel td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-weight: 400;
+}
+
+.udspil-tabel th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.udspil-tabel thead th {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.udspil-tabel tr.valgt {
+  background: var(--accent-soft);
+}
+
+.udspil-tabel .dit {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}

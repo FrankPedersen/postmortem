@@ -28,6 +28,10 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Prøv igen om lidt.',
   // SPEC-postmortem-2a-vaerd-at-se-paa.md: knapperne og linket til at dele aftenen og "Spørg hinanden", afsnittets navn
   // i specen (som navnene på opgaver og øvelser, fx "Spil den selv").
+  // SPEC-postmortem-5-udspilsanalyse.md: knapperne på udspilsanalysen.
+  'Stop',
+  'Ret kravene',
+  'Undersøg udspillet',
   'Udskriv',
   'Udskriv nu',
   'Kopiér',

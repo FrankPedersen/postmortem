@@ -4,6 +4,7 @@
  */
 import { T } from './tekster';
 import type { KortSvar } from './kort';
+import type { Forespoergsel, Pakke } from './udspil';
 import type { Analyse, DbfListe, VaelgSvar } from './typer';
 
 export const ADRESSE = 'https://kontraktbridge-postmortem.azurewebsites.net/api/analyse';
@@ -218,4 +219,32 @@ export async function dbfRegnskab(dbfnr: string, turnid: string, clubno?: string
     return { type: 'vaelg', hovedklub: krop.hovedklub, underklubber: krop.underklubber as Underklub[] };
   }
   return { type: 'fejl', tekst: T.dbf.fejl.net };
+}
+
+// Udspilsanalysen (SPEC-postmortem-5-udspilsanalyse.md): en pakke giv pr. kald. Kun egen hånd, plads, trumf og krav sendes.
+const UDSPIL_ADRESSE = ADRESSE.replace(/\/analyse$/, '/udspil');
+const UDSPIL_MÅL = import.meta.env.DEV ? '/api/udspil' : UDSPIL_ADRESSE;
+
+export type UdspilResultat = { type: 'pakke'; pakke: Pakke } | { type: 'fejl'; tekst: string };
+
+export async function udspilPakke(krop: Forespoergsel, signal?: AbortSignal): Promise<UdspilResultat> {
+  let svar: Response;
+  try {
+    svar = await fetch(UDSPIL_MÅL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(krop), signal });
+  } catch {
+    return { type: 'fejl', tekst: T.udspil.fejl.net };
+  }
+  if (svar.status === 429) return { type: 'fejl', tekst: T.fejl.forMange };
+  let ud: (Partial<Pakke> & { fejl?: unknown }) | null = null;
+  try {
+    ud = await svar.json();
+  } catch {
+    ud = null;
+  }
+  if (!svar.ok) {
+    if (typeof ud?.fejl === 'string') return { type: 'fejl', tekst: ud.fejl };
+    return { type: 'fejl', tekst: svar.status === 404 ? T.udspil.fejl.ikkeKlar : T.udspil.fejl.net };
+  }
+  if (!ud || typeof ud.giv !== 'number' || !Array.isArray(ud.kort) || !Array.isArray(ud.stik)) return { type: 'fejl', tekst: T.udspil.fejl.net };
+  return { type: 'pakke', pakke: ud as Pakke };
 }
