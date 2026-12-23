@@ -95,7 +95,7 @@ describe('Tast kortene', () => {
     expect(tekst(await screen.findByRole('alert'))).toContain(T.fejl.forMange);
   });
 
-  it('et spil uden resultat ved bordet har ingen Tast kortene og sender tilbage til aftenen', async () => {
+  it('et spil uden resultat ved bordet har ingen Tast kortene og sender tilbage til turneringen', async () => {
     const a = par();
     a.spil[0] = ikkeSpillet(a.spil[0]);
     vis('#/kort/1', a);
@@ -105,7 +105,7 @@ describe('Tast kortene', () => {
 });
 
 describe('Resultatet og faktorerne', () => {
-  it('spillets faktorer er de nye, med v1 på en lille linje, og aftenens sum og procent er uændrede', () => {
+  it('spillets faktorer er de nye, med v1 på en lille linje, og turneringens sum og procent er uændrede', () => {
     const a = par();
     visMedKort('#/aften', a, { 1: g, 2: kort['2'], 3: kort['3'] });
     const procent = tekst(document.body);
@@ -129,7 +129,7 @@ describe('Resultatet og faktorerne', () => {
 });
 
 describe('Notat, mail og udskrift', () => {
-  it('Gem aftenen lægger forløbet i notatet, og mailen får en linje om kortene, der kostede', async () => {
+  it('Gem turneringen lægger forløbet i notatet, og mailen får en linje om kortene, der kostede', async () => {
     const { gemAftenen, aftener } = await import('../lager-aftener');
     const { gennemgang } = await import('../vaerd');
     const { medKortForKort } = await import('../kortfaktorer');

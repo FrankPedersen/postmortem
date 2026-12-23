@@ -127,7 +127,7 @@ describe('Analysevinduet, spil 7 i 452', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Næste spil' }));
     expect(tekst(await screen.findByRole('heading', { level: 1, name: 'Spil 8' }))).toBe('Spil 8');
     expect(screen.getByRole('link', { name: 'Næste spil' }).getAttribute('href')).toBe('#/spil/9');
-    expect(within(screen.getByRole('navigation', { name: 'Brødkrumme' })).getByRole('link', { name: 'Aftenen' }).getAttribute('href')).toBe('#/aften');
+    expect(within(screen.getByRole('navigation', { name: 'Brødkrumme' })).getByRole('link', { name: 'Turneringen' }).getAttribute('href')).toBe('#/aften');
   });
 
   it('første og sidste spil har kun den ene vej', () => {
@@ -151,7 +151,7 @@ describe('Analysevinduet, spil 7 i 452', () => {
     expect(tekst(screen.getByRole('table', { name: 'Stik med åbne kort' }).querySelector('td.kontrakt'))).toBe('');
   });
 
-  it('spillet: false står også rigtigt i aftenens liste', () => {
+  it('spillet: false står også rigtigt i turneringens liste', () => {
     const a = par();
     a.spil = a.spil.map((s) => (s.nummer === 7 ? ikkeSpillet(s) : s));
     vis('#/aften', a);

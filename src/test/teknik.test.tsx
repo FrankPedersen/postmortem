@@ -10,7 +10,7 @@ beforeEach(() => sessionStorage.clear());
 afterEach(cleanup);
 
 const spilListe = () => within(screen.getByRole('list', { name: 'Spillene' })).queryAllByRole('link');
-const kortet = () => screen.getByRole('region', { name: 'Teknikker i aftenens spil' });
+const kortet = () => screen.getByRole('region', { name: 'Teknikker i turneringens spil' });
 const viSpillede = (s: Analyse['spil'][number]) => s.spilfoerer !== null && (s.retning === 'NS') === (s.spilfoerer === 'N' || s.spilfoerer === 'S');
 
 describe('Testsvarene', () => {
@@ -36,7 +36,7 @@ describe('Testsvarene', () => {
   });
 });
 
-describe('Teknikker i aftenens spil', () => {
+describe('Teknikker i turneringens spil', () => {
   it('452: kortet viser Skvis 1 og Indspil 1 og linjen "Taget ved jeres bord: 2 af 2"', () => {
     vis('#/aften', par());
     const k = kortet();
@@ -72,7 +72,7 @@ describe('Teknikker i aftenens spil', () => {
     }
     a.teknikker = { ...a.teknikker!, skvis: { spil: 0, somSpilfoerer: 0, taget: 0 }, indspil: { spil: 0, somSpilfoerer: 0, taget: 0 } };
     vis('#/aften', a);
-    expect(tekst(kortet())).toContain('Ingen af aftenens spil krævede en skvis, et indspil, et dyk eller et hold-up.');
+    expect(tekst(kortet())).toContain('Ingen af turneringens spil krævede en skvis, et indspil, et dyk eller et hold-up.');
     expect((screen.getByRole('button', { name: 'Skvis · 0' }) as HTMLButtonElement).disabled).toBe(true);
     expect((screen.getByRole('button', { name: 'Indspil · 0' }) as HTMLButtonElement).disabled).toBe(true);
     for (const n of ['Eliminering · 0', 'Dyk · 0', 'Hold-up · 0']) {
@@ -84,7 +84,7 @@ describe('Teknikker i aftenens spil', () => {
     vis('#/aften', par());
     const overskrifter = screen.getAllByRole('heading', { level: 2 }).map(tekst);
     // Fra SPEC-postmortem-2a står kortet "Spil værd at se på" først (skærm 1); resten er som før.
-    expect(overskrifter.slice(0, 4)).toEqual(['Spil værd at se på', 'Hvor gik pointene?', 'Teknikker i aftenens spil', 'Spillene']);
+    expect(overskrifter.slice(0, 4)).toEqual(['Spil værd at se på', 'Hvor gik pointene?', 'Teknikker i turneringens spil', 'Spillene']);
   });
 });
 
@@ -169,7 +169,7 @@ describe('Et svar uden de nye felter', () => {
       delete s.vaerd;
     }
     vis('#/aften', a);
-    expect(screen.queryByRole('region', { name: 'Teknikker i aftenens spil' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Teknikker i turneringens spil' })).toBeNull();
     expect(within(screen.getByRole('group', { name: 'Filter' })).getAllByRole('button')).toHaveLength(2);
     expect(document.querySelectorAll('.teknik-maerke')).toHaveLength(0);
     expect(spilListe()).toHaveLength(32);

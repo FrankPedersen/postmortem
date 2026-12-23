@@ -46,7 +46,7 @@ describe('Tilgængelighed', () => {
     expect(klikbareAndre()).toEqual([]);
   });
 
-  it('aftenens oversigt og valget af hold har ingen klikbare div’er', async () => {
+  it('turneringens oversigt og valget af hold har ingen klikbare div’er', async () => {
     vis('#/aften', hold(), HOLD_URL, vaelg());
     expect(klikbareAndre()).toEqual([]);
     for (const a of screen.getAllByRole('link')) expect(a.getAttribute('href')).toBeTruthy();

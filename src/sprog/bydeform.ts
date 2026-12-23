@@ -42,7 +42,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Spørg hinanden',
   'Spørg hinanden:',
   // SPEC-postmortem-2b-spilnotater.md: knapperne til notater, lager, eksport og import.
-  'Gem aftenen',
+  'Gem turneringen',
   'Gem en kopi',
   'Gem og næste spil',
   'Næste punkt',
@@ -56,7 +56,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Prøv igen',
   'Kopiér aftalerne',
   /^Overskriv dem\b/,
-  /^Slet aftenen\b/,
+  /^Slet turneringen\b/,
   'Send til makker',
   // SPEC-postmortem-2b, del 3: knapperne til træningsmærker.
   'Tilføj træningsmærke',

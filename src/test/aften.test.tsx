@@ -29,7 +29,7 @@ const spilListe = () => within(screen.getByRole('list', { name: 'Spillene' })).q
 describe.each([
   ['par 452', par, undefined, undefined],
   ['hold 450', hold, HOLD_URL, vaelg],
-] as const)('Aftenens oversigt, %s', (_navn, data, url, holdliste) => {
+] as const)('Turneringens oversigt, %s', (_navn, data, url, holdliste) => {
   const vísAften = () => vis('#/aften', data(), url, holdliste?.());
 
   it('turnering, dato, form og resultat står som i svaret', () => {
@@ -150,7 +150,7 @@ describe.each([
   });
 });
 
-describe('Aftenens oversigt uden svar', () => {
+describe('Turneringens oversigt uden svar', () => {
   it('går til start, når der ikke ligger et svar', async () => {
     vis('#/aften');
     expect(await screen.findByLabelText('Link til resultatsiden')).toBeTruthy();

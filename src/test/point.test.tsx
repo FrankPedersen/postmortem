@@ -34,7 +34,7 @@ const INFO_HOLD = [
 ];
 const FEDE_HOLD = ['Point'];
 
-describe('Accepttest 1 og 4: aftenen 16. november som bridge.dk', () => {
+describe('Accepttest 1 og 4: turneringen 16. november som bridge.dk', () => {
   it('resultatet er 50,4 % og 225,9 af 448 point', () => {
     vis('#/aften', par3287(), PAR_3287_URL);
     expect(tekst(document.querySelector('.resultat'))).toBe('Par 1 · 32 spil · 50,4 % (225,9 af 448 point)');
