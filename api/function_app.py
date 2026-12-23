@@ -17,6 +17,7 @@ from postmortem import dbfliste as dbf_modul
 from postmortem import dbfregnskab as dbfreg_modul
 from postmortem import fremdrift as fremdrift_modul
 from postmortem import graense as graense_modul
+from postmortem import kortdom as kortdom_modul
 from postmortem import kortforloeb as kort_modul
 from postmortem import udspil as udspil_modul
 from postmortem.slutloeser import TidenUde
@@ -291,6 +292,54 @@ def udspil(req: func.HttpRequest) -> func.HttpResponse:
         return svar(503, {'fejl': 'Beregningen tog for lang tid. Prøv igen om lidt.'})
     c.set(noegle, ud)
     logging.info('postmortem: 200 udspil, pakke %d, %.1f s', krop['pakke'], time.perf_counter() - start)
+    return svar(200, ud)
+
+
+@app.route(route='kortdom', methods=['POST'])
+def kortdom(req: func.HttpRequest) -> func.HttpResponse:
+    """Dom på hvert kort (SPEC-postmortem-6-kortdom.md): ét kald pr. spil, egen tæller. Loggen har kun status, antal kort
+    og tid, aldrig hænder."""
+    start = time.perf_counter()
+    raa = req.get_body() or b''
+    if len(raa) > MAKS_KROP:
+        return svar(413, {'fejl': 'Forespørgslen er for stor'})
+    try:
+        krop = json.loads(raa.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        krop = None
+    try:
+        noegle = kortdom_modul.noegle(krop)
+    except kortdom_modul.Ugyldigt as e:
+        return svar(400, {'fejl': str(e)})
+    antal = len(krop['forloeb'])
+    c = cache()
+    fundet = c.get(noegle)
+    if fundet is not None:
+        logging.info('postmortem: 200 kortdom, %d kort, cache, %.1f s', antal, time.perf_counter() - start)
+        return svar(200, fundet)
+    ip = klient_ip(req)
+    if ip:
+        g = graensen()
+        if g is None:
+            logging.warning('postmortem: graensen er slået fra (IP_HASH_KEY eller lageret mangler)')
+        else:
+            vent = graense_modul.IpGraense(g.tabel, g.noegle + b'|kortdom', g.maks, g.ur).tillad(ip)
+            if vent is not None:
+                logging.info('postmortem: 429 graense kortdom')
+                ud = svar(429, {'fejl': FOR_MANGE})
+                ud.headers['Retry-After'] = str(vent)
+                return ud
+    try:
+        ud = kortdom_modul.regn(krop)
+    except kortdom_modul.Ugyldigt as e:
+        return svar(400, {'fejl': str(e)})
+    except kortdom_modul.Umulige as e:
+        return svar(422, {'fejl': str(e)})
+    except kortdom_modul.TidenUde:
+        logging.warning('postmortem: 503 kortdom, %d kort, tiden var ude', antal)
+        return svar(503, {'fejl': 'Beregningen tog for lang tid. Prøv igen om lidt.'})
+    c.set(noegle, ud)
+    logging.info('postmortem: 200 kortdom, %d kort, %.1f s', antal, time.perf_counter() - start)
     return svar(200, ud)
 
 

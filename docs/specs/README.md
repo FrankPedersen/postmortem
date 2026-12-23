@@ -17,3 +17,4 @@ Planen, notatet fra afprøvningen og de udgivne specer til Post Mortem. En spec 
 - [SPEC-dbf-opslag.md](SPEC-dbf-opslag.md) – DBf-opslag: nummer ind, de ti seneste turneringer ud uden navne (`POST /api/dbfliste`, kortet på startskærmen), og den undersøgte vej videre til direkte analyse med valg af underklub (22. december 2026).
 - [SPEC-postmortem-4-fremdrift.md](SPEC-postmortem-4-fremdrift.md) – bjælke med "Regner spil i af n" under analysen (`POST /api/fremdrift`; funktionen udrulles efter Franks godkendelse, 22. december 2026).
 - [SPEC-postmortem-5-udspilsanalyse.md](SPEC-postmortem-5-udspilsanalyse.md) – "Var udspillet godt?" med mange mulige giv (`POST /api/udspil`; funktionen udrulles efter Franks godkendelse, 23. december 2026).
+- [SPEC-postmortem-6-kortdom.md](SPEC-postmortem-6-kortdom.md) – "Fejl eller uheld?": dom på hvert af parrets tastede kort (`POST /api/kortdom`; funktionen udrulles efter Franks godkendelse, 23. december 2026).
