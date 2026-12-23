@@ -32,6 +32,8 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Stop',
   'Ret kravene',
   'Undersøg udspillet',
+  // SPEC-postmortem-6-kortdom.md: knappen.
+  'Vurdér kortene',
   'Udskriv',
   'Udskriv nu',
   'Kopiér',

@@ -4,7 +4,8 @@
  */
 import { T } from './tekster';
 import type { KortSvar } from './kort';
-import type { Forespoergsel, Pakke } from './udspil';
+import type { KortDomSvar } from './kortdom';
+import type { Forespoergsel, Krav, Pakke } from './udspil';
 import type { Analyse, DbfListe, Periode, VaelgSvar } from './typer';
 
 export const ADRESSE = 'https://kontraktbridge-postmortem.azurewebsites.net/api/analyse';
@@ -252,4 +253,35 @@ export async function udspilPakke(krop: Forespoergsel, signal?: AbortSignal): Pr
   }
   if (!ud || typeof ud.giv !== 'number' || !Array.isArray(ud.kort) || !Array.isArray(ud.stik)) return { type: 'fejl', tekst: T.udspil.fejl.net };
   return { type: 'pakke', pakke: ud as Pakke };
+}
+
+// Dom på hvert kort (SPEC-postmortem-6-kortdom.md): ét kald pr. spil med hænder, kontrakt, forløb, parrets side og krav.
+const DOM_ADRESSE = ADRESSE.replace(/\/analyse$/, '/kortdom');
+const DOM_MÅL = import.meta.env.DEV ? '/api/kortdom' : DOM_ADRESSE;
+
+export type KortDomResultat = { type: 'dom'; svar: KortDomSvar } | { type: 'fejl'; tekst: string };
+
+export async function kortDom(
+  krop: { haender: Record<string, string>; trumf: string; spilfoerer: string; forloeb: string[]; side: 'NS' | 'EW'; krav: Krav },
+  signal?: AbortSignal,
+): Promise<KortDomResultat> {
+  let svar: Response;
+  try {
+    svar = await fetch(DOM_MÅL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(krop), signal });
+  } catch {
+    return { type: 'fejl', tekst: T.kortdom.fejl.net };
+  }
+  if (svar.status === 429) return { type: 'fejl', tekst: T.fejl.forMange };
+  let ud: (Partial<KortDomSvar> & { fejl?: unknown }) | null = null;
+  try {
+    ud = await svar.json();
+  } catch {
+    ud = null;
+  }
+  if (!svar.ok) {
+    if (typeof ud?.fejl === 'string') return { type: 'fejl', tekst: ud.fejl };
+    return { type: 'fejl', tekst: svar.status === 404 ? T.kortdom.fejl.ikkeKlar : T.kortdom.fejl.net };
+  }
+  if (!ud || !Array.isArray(ud.kort)) return { type: 'fejl', tekst: T.kortdom.fejl.net };
+  return { type: 'dom', svar: ud as KortDomSvar };
 }

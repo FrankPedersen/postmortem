@@ -3563,3 +3563,34 @@ h1:focus {
   font-size: 0.75rem;
   font-weight: 400;
 }
+
+/* Dom på hvert kort (SPEC-postmortem-6-kortdom.md) */
+.kd-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kd-liste > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.kd-linje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kd-stilling {
+  margin-bottom: 12px;
+}

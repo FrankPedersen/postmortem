@@ -207,7 +207,7 @@ export interface Spil {
   meldesamtale?: Meldesamtale | null;
   vaerd?: Vaerd | null;
   /** Sat af appen (ikke af funktionen), når brugeren har tastet forløbet kort for kort: forløbet, svaret og v1's faktorer. */
-  kortForKort?: { forloeb: string[]; svar: import('./kort').KortSvar; v1: Faktorer };
+  kortForKort?: { forloeb: string[]; svar: import('./kort').KortSvar; domme?: import('./kortdom').Domme; v1: Faktorer };
 }
 
 export interface Analyse {

@@ -56,6 +56,8 @@ export interface Notat {
   stjerne?: boolean;
   /** Kortene tastet kort for kort (SPEC-postmortem-2c-kort-for-kort.md): kun, når aftenen er gemt, og kun kortene, ingen navne. */
   forloeb?: string[];
+  /** Dom på hvert kort (SPEC-postmortem-6-kortdom.md): kort, dom og point (procentpoint af aftenens top eller imp). */
+  domme?: { nr: number; kort: string; dom: import('./udspil').Dom; point: number }[];
 }
 
 export type Noter = Record<number, Notat>;

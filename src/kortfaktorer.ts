@@ -5,6 +5,7 @@
  * kort og et claim (differensen) giver Held og uheld, udspillet er som i v1 Held og uheld for spilfører og Modspil for modspil.
  */
 import type { KortSvar } from './kort';
+import type { Domme } from './kortdom';
 import { spilfoerersSide } from './kort';
 import { laesKontrakt, punkter } from './point';
 import type { Analyse, Faktorer, Plads, Spil } from './typer';
@@ -13,6 +14,8 @@ export interface KortGemt {
   /** Kortene fra udspillet og frem, som tastet. */
   forloeb: string[];
   svar: KortSvar;
+  /** Dom på hvert kort (SPEC-postmortem-6-kortdom.md), når brugeren har bedt om den. */
+  domme?: Domme;
 }
 
 /** Spillets nye faktorer og v1's, eller null, når spillet ikke kan regnes om. */

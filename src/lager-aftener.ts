@@ -158,7 +158,13 @@ export function gemAftenen(a: Analyse, makker?: string): boolean {
   const navn = (makker ?? l[r.noegle]?.makker ?? '').trim();
   // Et forløb tastet kort for kort gemmes sammen med notatet (SPEC-postmortem-2c-kort-for-kort.md, Franks svar 5).
   const noterne: Noter = { ...(l[r.noegle]?.noter ?? læsKladde()[r.noegle] ?? {}) };
-  for (const s of a.spil) if (s.kortForKort) noterne[s.nummer] = { ...noterne[s.nummer], forloeb: s.kortForKort.forloeb };
+  const top = a.turnering.form === 'par' ? (a.resultat.top ?? 0) : 0;
+  const pct = (v: number) => (top > 0 ? Math.round((v / top) * 1000) / 10 : v);
+  for (const s of a.spil) {
+    if (!s.kortForKort) continue;
+    const domme = s.kortForKort.domme?.linjer.map((l) => ({ nr: l.nr, kort: l.kort, dom: l.dom, point: pct(l.point) }));
+    noterne[s.nummer] = { ...noterne[s.nummer], forloeb: s.kortForKort.forloeb, domme };
+  }
   const ok = skriv({
     ...l,
     [r.noegle]: { ...r, noter: noterne, gemt: new Date().toISOString(), ...(navn ? { makker: navn } : {}) },
