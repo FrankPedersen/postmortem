@@ -487,3 +487,7 @@ Værdierne er spilførersidens stik i alt. Teleskopsummen: `ddFoer + sum.udspil 
 ## Fremdrift under analysen: `POST /api/fremdrift`
 
 `/api/analyse` tager et valgfrit `job` (32 hex-tegn, valgt af appen). Imens svarer `POST /api/fremdrift` med `{"job": …}`: status 200 og `{"trin": "hent" | "dd" | "spil", "spil": i, "af": n}`, eller `{}`, når der ikke er noget at melde. Et ugyldigt job giver 400.
+
+## Udspilsanalysen: `POST /api/udspil`
+
+`SPEC-postmortem-5-udspilsanalyse.md` og `postmortem/udspil.py`. Kroppen har `haand`, `udspiller`, `trumf`, `krav` (pr. skjult plads `hp` og `S H D C` som `[mindst, højst]`) og `pakke` (0 til 7). Svaret har `giv` (250), `kort` (de 13 udspil) og `stik` (en tekst pr. kort: udspillersidens stik i hvert giv, ét hextegn pr. giv). Fejl er 400 (forespørgslen), 413 (over 4 kB), 422 (kravene passer næsten aldrig), 429 (egen tæller, 40 pakker pr. IP pr. 10 minutter; cachen tæller ikke) og 503 (tiden var ude).
