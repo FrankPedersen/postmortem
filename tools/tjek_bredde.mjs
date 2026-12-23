@@ -316,20 +316,20 @@ try {
     for (const [navn, svar, url, vaelg] of [['par 452', PAR, PAR_URL, undefined], ['hold 450', HOLD, HOLD_URL, VAELG], ['par 3287', PAR_3287, PAR_3287_URL, undefined]]) {
       await gemSvar(svar, url, vaelg);
       await indlæs('#/aften');
-      const m = await mål(`aftenen, ${navn}`);
-      tjek(m.h1 === svar.turnering.navn, `${bredde} px, aftenen, ${navn}: overskriften er turneringen`, m.h1);
-      await tjekRamme(`${bredde} px, aftenen, ${navn}`);
-      await tjekInfo(bredde, `aftenen, ${navn}`, svar.turnering.form);
+      const m = await mål(`turneringen, ${navn}`);
+      tjek(m.h1 === svar.turnering.navn, `${bredde} px, turneringen, ${navn}: overskriften er turneringen`, m.h1);
+      await tjekRamme(`${bredde} px, turneringen, ${navn}`);
+      await tjekInfo(bredde, `turneringen, ${navn}`, svar.turnering.form);
       await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Tabte point')).click(); true`);
       await vent(30);
-      await mål(`aftenen, ${navn}, Tabte point`);
+      await mål(`turneringen, ${navn}, Tabte point`);
       // Vindue 1b, del B: kortet med teknikker og filteret for indspil (de to første testsvar har ét spil med indspil).
       if (navn !== 'par 3287') {
       const teknik = await kør(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.startsWith('Indspil')); b.click(); return { kort: !!document.querySelector('#h-teknikker'), filter: b.textContent.trim() }; })()`);
       await vent(30);
       const vist = await kør(`document.querySelectorAll('.spil-liste li').length`);
-      tjek(teknik.kort && teknik.filter === 'Indspil · 1' && vist === 1, `${bredde} px, aftenen, ${navn}: kortet med teknikker står der, og filteret Indspil viser ét spil`, JSON.stringify({ teknik, vist }));
-      await mål(`aftenen, ${navn}, Indspil`);
+      tjek(teknik.kort && teknik.filter === 'Indspil · 1' && vist === 1, `${bredde} px, turneringen, ${navn}: kortet med teknikker står der, og filteret Indspil viser ét spil`, JSON.stringify({ teknik, vist }));
+      await mål(`turneringen, ${navn}, Indspil`);
       }
       // SPEC-postmortem-2a: "Spil værd at se på" med "Vis alle" åben (med Enter), valget under Udskriv og mailen.
       await indlæs('#/aften');
@@ -337,44 +337,44 @@ try {
         const k = [...document.querySelectorAll('button')].find((b) => /^Vis alle \\(\\d+\\)$/.test(b.textContent.trim()));
         return { kort: !!document.querySelector('#h-vaerd'), knap: k ? k.textContent.trim() : null, før: document.querySelectorAll('.vaerd-liste li').length };
       })()`);
-      tjek(vis.kort, `${bredde} px, aftenen, ${navn}: kortet "Spil værd at se på" står der`, JSON.stringify(vis));
+      tjek(vis.kort, `${bredde} px, turneringen, ${navn}: kortet "Spil værd at se på" står der`, JSON.stringify(vis));
       if (vis.knap) {
         await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === ${JSON.stringify(vis.knap)}).focus(); true`);
         await tast('Enter', 'Enter', 13);
         const åben = await kør(`({ udvidet: document.activeElement.getAttribute('aria-expanded'), efter: document.querySelectorAll('.vaerd-liste li').length })`);
         const n = Number(/\((\d+)\)/.exec(vis.knap)[1]);
-        tjek(åben.udvidet === 'true' && åben.efter === n && vis.før === Math.min(8, n), `${bredde} px, aftenen, ${navn}: "${vis.knap}" åbner med Enter og viser ${n} spil`, JSON.stringify({ vis, åben }));
-        await mål(`aftenen, ${navn}, Vis alle åben`);
+        tjek(åben.udvidet === 'true' && åben.efter === n && vis.før === Math.min(8, n), `${bredde} px, turneringen, ${navn}: "${vis.knap}" åbner med Enter og viser ${n} spil`, JSON.stringify({ vis, åben }));
+        await mål(`turneringen, ${navn}, Vis alle åben`);
         await tast('Enter', 'Enter', 13);
         const lukket = await kør(`document.querySelectorAll('.vaerd-liste li').length`);
-        tjek(lukket === vis.før, `${bredde} px, aftenen, ${navn}: knappen lukker igen med Enter`, String(lukket));
+        tjek(lukket === vis.før, `${bredde} px, turneringen, ${navn}: knappen lukker igen med Enter`, String(lukket));
       }
       await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Udskriv')?.click(); true`);
       await vent(30);
-      tjek(await kør(`!!document.querySelector('fieldset.udskriv-valg')`), `${bredde} px, aftenen, ${navn}: Udskriv viser valget af spil`);
+      tjek(await kør(`!!document.querySelector('fieldset.udskriv-valg')`), `${bredde} px, turneringen, ${navn}: Udskriv viser valget af spil`);
       // Tre valg (Franks svar 3, 18. nov. 2026): "De 8", "Alle med mærker (N)" og "Alle spil".
       const valgene = await kør(`[...document.querySelectorAll('fieldset.udskriv-valg input[type=radio]')].map((r) => r.labels[0]?.textContent.trim())`);
-      tjek(valgene.length === 3 && /^De \d+$/.test(valgene[0]) && /^Alle med mærker \(\d+\)$/.test(valgene[1]) && valgene[2] === 'Alle spil', `${bredde} px, aftenen, ${navn}: Udskriv har de tre valg`, JSON.stringify(valgene));
-      await mål(`aftenen, ${navn}, valget under Udskriv`);
+      tjek(valgene.length === 3 && /^De \d+$/.test(valgene[0]) && /^Alle med mærker \(\d+\)$/.test(valgene[1]) && valgene[2] === 'Alle spil', `${bredde} px, turneringen, ${navn}: Udskriv har de tre valg`, JSON.stringify(valgene));
+      await mål(`turneringen, ${navn}, valget under Udskriv`);
       await gåTil('#/mail');
       const mail = await mål(`mailen, ${navn}`);
-      tjek(mail.h1 === 'Aftenen til makker', `${bredde} px, mailen, ${navn}: overskriften er "Aftenen til makker"`, mail.h1);
+      tjek(mail.h1 === 'Turneringen til makker', `${bredde} px, mailen, ${navn}: overskriften er "Turneringen til makker"`, mail.h1);
       // SPEC-postmortem-2b-spilnotater.md: aftenens læring, mine aftener og spilnotatets fem punkter (alle åbnet i tur).
       await gåTil('#/laering');
-      await mål(`aftenens læring, ${navn}`);
+      await mål(`turneringens læring, ${navn}`);
       await gåTil('#/aftener');
-      await mål(`mine aftener, ${navn}`);
+      await mål(`mine turneringer, ${navn}`);
       // SPEC-postmortem-2b, del 3: Udvikling med seks syntetiske aftener og et træningsmærke, og med tomt lager.
       await kør(`localStorage.removeItem('postmortem-aftener'); true`);
       await gåTil('#/udvikling');
-      await mål(`udvikling uden aftener, ${navn}`);
+      await mål(`udvikling uden turneringer, ${navn}`);
       await kør(`(() => { const d = ['2026-09-21','2026-10-05','2026-10-19','2026-11-02','2026-11-09','2026-11-16'];
         const aftener = {}; d.forEach((x, i) => { const k = String(i).padStart(16, '0'); aftener[k] = { noegle: k, dato: x, form: 'par', skala: 'matchpoint', antalSpil: 24, procent: 50, imp: null,
           faktorer: { meldinger: -2 + i / 4, spilfoering: -1, modspil: -3 + i / 2, held: i % 2 ? 1 : -1 }, spil: [], noter: { 1: { aarsag: i % 2 ? 'udspil' : 'meldeteknik' }, 2: { aarsag: 'manglendeSystem' } }, gemt: x, makker: i < 3 ? 'Makker 1' : 'Makker 2' }; });
         localStorage.setItem('postmortem-aftener', JSON.stringify({ version: 1, aftener, traening: [{ dato: '2026-11-02', navn: 'Modspil-træneren' }] })); return true; })()`);
       await gåTil('#/aften');
       await gåTil('#/udvikling');
-      await mål(`udvikling med seks aftener, ${navn}`);
+      await mål(`udvikling med seks turneringer, ${navn}`);
       await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Tilføj træningsmærke')?.click(); true`);
       await vent(30);
       await mål(`udvikling med træningsmærket åbent, ${navn}`);

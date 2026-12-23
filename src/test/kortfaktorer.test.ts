@@ -39,7 +39,7 @@ describe('faktorerne kort for kort', () => {
     }
   });
 
-  it('medKortForKort ændrer kun spillene med forløb, aftenens faktorer følger med, og summen og procenten er uændrede', () => {
+  it('medKortForKort ændrer kun spillene med forløb, turneringens faktorer følger med, og summen og procenten er uændrede', () => {
     const a = par();
     const b = medKortForKort(a, kort);
     expect(b.spil.filter((s) => s.kortForKort).map((s) => s.nummer)).toEqual(Object.keys(kort).map(Number));

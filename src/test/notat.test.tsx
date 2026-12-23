@@ -19,8 +19,8 @@ afterEach(() => {
 
 const spil = (a: ReturnType<typeof par3287>, n: number) => a.spil.find((s) => s.nummer === n)!;
 
-describe('Lageret (aftenens nøgle, gem, eksport og import)', () => {
-  it('sha256 giver de kendte værdier, og nøglen er 16 tegn og den samme for samme aften', () => {
+describe('Lageret (turneringens nøgle, gem, eksport og import)', () => {
+  it('sha256 giver de kendte værdier, og nøglen er 16 tegn og den samme for samme turnering', () => {
     expect(sha256('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
     expect(sha256('')).toBe('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
     const a = par3287();
@@ -31,7 +31,7 @@ describe('Lageret (aftenens nøgle, gem, eksport og import)', () => {
     expect(aftenNoegle(andet)).not.toBe(aftenNoegle(a));
   });
 
-  it('notater uden gemt aften står i kladden (sessionStorage), og Gem aftenen flytter dem til lageret', () => {
+  it('notater uden gemt turnering står i kladden (sessionStorage), og Gem turneringen flytter dem til lageret', () => {
     const a = par3287();
     gemNotat(a, 1, { aarsag: 'meldeteknik', naesteGang: 'Undersøg slem først' });
     expect(localStorage.getItem(LAGER_NOEGLE)).toBeNull();
@@ -71,7 +71,7 @@ describe('Lageret (aftenens nøgle, gem, eksport og import)', () => {
     expect(rå).not.toContain(spil(a, 1).haender.N);
   });
 
-  it('eksport og import giver de samme data; ugyldige filer afvises; findes aftenen, overskrives den kun efter bekræftelse', () => {
+  it('eksport og import giver de samme data; ugyldige filer afvises; findes turneringen, overskrives den kun efter bekræftelse', () => {
     const a = par3287();
     gemAftenen(a);
     gemNotat(a, 1, { naesteGang: 'Før' });
@@ -106,7 +106,7 @@ describe('Lageret (aftenens nøgle, gem, eksport og import)', () => {
   });
 });
 
-describe('Forslag og grupper (aftenen 16. november)', () => {
+describe('Forslag og grupper (turneringen 16. november)', () => {
   it('forslag til årsag og beslutning følger mærkerne; ingen forslag er forhåndsvalgt', () => {
     const a = par3287();
     expect(foreslaaAarsager(spil(a, 1))).toEqual(['meldeteknik', 'haandvurdering']);
@@ -150,7 +150,7 @@ describe('Spilnotatet i analysevinduet', () => {
     fireEvent.click(screen.getByRole('radio', { name: /^Meldeteknik/ }));
     expect(noter(par3287())[1]).toMatchObject({ beslutning: 'forkertDaarligt', aarsag: 'meldeteknik' });
     expect(localStorage.getItem(LAGER_NOEGLE)).toBeNull();
-    expect(screen.getByText(/Aftenen er ikke gemt endnu/)).toBeTruthy();
+    expect(screen.getByText(/Turneringen er ikke gemt endnu/)).toBeTruthy();
   });
 
   it('uklar aftale åbner aftalefelterne, og næste gang og ny aftale gemmes', () => {
@@ -176,29 +176,29 @@ describe('Spilnotatet i analysevinduet', () => {
   });
 });
 
-describe('Gem aftenen, læring, Mine aftener, mail og udskrift', () => {
-  it('Gem aftenen på oversigten gemmer aftenen; Mine aftener viser den og Slet alt kræver bekræftelse', async () => {
+describe('Gem turneringen, læring, Mine turneringer, mail og udskrift', () => {
+  it('Gem turneringen på oversigten gemmer turneringen; Mine turneringer viser den og Slet alt kræver bekræftelse', async () => {
     vis('#/aften', par3287(), PAR_3287_URL);
-    fireEvent.click(screen.getByRole('button', { name: 'Gem aftenen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Gem turneringen' }));
     expect(aftener()).toHaveLength(1);
-    expect(screen.getByRole('link', { name: 'Mine aftener' }).getAttribute('href')).toBe('#/aftener');
+    expect(screen.getByRole('link', { name: 'Mine turneringer' }).getAttribute('href')).toBe('#/aftener');
     act(() => {
       window.location.hash = '#/aftener';
     });
-    expect(await screen.findByRole('heading', { level: 1, name: 'Mine aftener' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Slet aftenen/ })).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Mine turneringer' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Slet turneringen/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Slet alt' }));
     expect(aftener()).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Ja, slet alt' }));
     expect(aftener()).toHaveLength(0);
   });
 
-  it('Aftenens læring tæller notaterne og viser nye aftaler', () => {
+  it('Turneringens læring tæller notaterne og viser nye aftaler', () => {
     const a = par3287();
     gemNotat(a, 1, { beslutning: 'forkertDaarligt', aarsag: 'manglendeSystem', aftale: 'uklar', naesteGang: 'Slem først', erAftale: true, nyAftale: 'Minimum er 4♠' });
     gemNotat(a, 24, { beslutning: 'rigtigDaarligt', aarsag: 'udspil', aftale: 'klar', naesteGang: 'O/E ved første afkast' });
     vis('#/laering', a, PAR_3287_URL);
-    expect(screen.getByRole('heading', { level: 1, name: 'Aftenens læring' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Turneringens læring' })).toBeTruthy();
     const fejl = tekst(screen.getByRole('heading', { name: 'Hvor lå fejlene?' }).closest('section'));
     expect(fejl).toMatch(/Systemfejl[^0-9]*1/);
     expect(fejl).toMatch(/Modspilsfejl[^0-9]*1/);

@@ -46,7 +46,7 @@ function læg(aftenerne: GemtAften[], mærker: { dato: string; navn: string }[] 
 }
 
 describe('Regning', () => {
-  it('glidende gennemsnit over 3 aftener; null til der er 3', () => {
+  it('glidende gennemsnit over 3 turneringer; null til der er 3', () => {
     expect(glidende([1, 2, 3, 4, 8])).toEqual([null, null, 2, 3, 5]);
     expect(glidende([1, 2])).toEqual([null, null]);
   });
@@ -60,7 +60,7 @@ describe('Regning', () => {
     expect(makkere(blandet, 'hold')).toEqual([]);
   });
 
-  it('før og efter regnes først ved mindst 3 aftener på hver side', () => {
+  it('før og efter regnes først ved mindst 3 turneringer på hver side', () => {
     const r = foerEfter(SEKS, { dato: '2026-11-02', navn: 'Modspil-træneren' }, 'modspil')!;
     expect(r.antalFoer).toBe(3);
     expect(r.antalEfter).toBe(3);
@@ -73,7 +73,7 @@ describe('Regning', () => {
 });
 
 describe('Lager: makker og træningsmærker', () => {
-  it('makkeren gemmes ved Gem aftenen, bevares ved gem igen, og står ikke i mail eller udskrift', () => {
+  it('makkeren gemmes ved Gem turneringen, bevares ved gem igen, og står ikke i mail eller udskrift', () => {
     const a = par3287();
     expect(gemAftenen(a, '  Makker 1 ')).toBe(true);
     expect(makkerVedAften(a)).toBe('Makker 1');
@@ -111,21 +111,21 @@ describe('Lager: makker og træningsmærker', () => {
 });
 
 describe('Skærmen Udvikling (#/udvikling)', () => {
-  it('uden gemte aftener står en forklaring', () => {
+  it('uden gemte turneringer står en forklaring', () => {
     vis('#/udvikling');
     expect(screen.getByRole('heading', { level: 1, name: 'Udvikling' })).toBeTruthy();
-    expect(screen.getByText(/Ingen gemte aftener endnu/)).toBeTruthy();
+    expect(screen.getByText(/Ingen gemte turneringer endnu/)).toBeTruthy();
   });
 
-  it('med for få aftener står teksten i stedet for kurver, og før og efter venter', () => {
+  it('med for få turneringer står teksten i stedet for kurver, og før og efter venter', () => {
     læg(SEKS.slice(0, 2), [{ dato: '2026-10-05', navn: 'Modspil-træneren' }]);
     vis('#/udvikling');
-    expect(screen.getByText(/Der skal mindst 3 gemte aftener til en kurve\. Der er 2\./)).toBeTruthy();
+    expect(screen.getByText(/Der skal mindst 3 gemte turneringer til en kurve\. Der er 2\./)).toBeTruthy();
     expect(screen.queryAllByRole('img')).toHaveLength(0);
-    expect(tekst(screen.getByRole('group', { name: /Før og efter/ }))).toContain('For få aftener endnu');
+    expect(tekst(screen.getByRole('group', { name: /Før og efter/ }))).toContain('For få turneringer endnu');
   });
 
-  it('med seks aftener vises fire kurver, søjler, træningsmærke og før og efter med forskel i procentpoint', () => {
+  it('med seks turneringer vises fire kurver, søjler, træningsmærke og før og efter med forskel i procentpoint', () => {
     læg(SEKS, [{ dato: '2026-11-02', navn: 'Modspil-træneren' }]);
     vis('#/udvikling');
     expect(screen.getAllByRole('img')).toHaveLength(4);
@@ -133,20 +133,20 @@ describe('Skærmen Udvikling (#/udvikling)', () => {
     expect(screen.getByRole('img', { name: /Held og uheld.*jeres beslutninger afgør ikke held/ })).toBeTruthy();
     expect(screen.getByText(/så kurverne viser en retning, ikke et bevis/)).toBeTruthy();
     const fe = screen.getByRole('group', { name: 'Før og efter 2. november' });
-    expect(tekst(fe)).toContain('Før (3 aftener)');
+    expect(tekst(fe)).toContain('Før (3 turneringer)');
     expect(tekst(within(fe).getByRole('row', { name: /Modspil/ }))).toContain('+2,0 procentpoint');
-    expect(tekst(screen.getByRole('heading', { name: 'Hvor lå fejlene?' }).closest('section'))).toContain('Ingen af de valgte aftener har notater');
+    expect(tekst(screen.getByRole('heading', { name: 'Hvor lå fejlene?' }).closest('section'))).toContain('Ingen af de valgte turneringer har notater');
   });
 
-  it('makkerknapperne laves af de skrevne navne og filtrerer aftenerne', () => {
+  it('makkerknapperne laves af de skrevne navne og filtrerer turneringerne', () => {
     læg(SEKS);
     vis('#/udvikling');
     const gruppe = screen.getByRole('group', { name: 'Makker' });
     expect(within(gruppe).getAllByRole('button').map((b) => tekst(b))).toEqual(['Alle', 'Makker 1', 'Makker 2']);
-    expect(screen.getByText(/6 gemte aftener/)).toBeTruthy();
+    expect(screen.getByText(/6 gemte turneringer/)).toBeTruthy();
     fireEvent.click(within(gruppe).getByRole('button', { name: 'Makker 1' }));
-    expect(screen.getByText(/2 gemte aftener/)).toBeTruthy();
-    expect(screen.getByText(/Der skal mindst 3 gemte aftener til en kurve/)).toBeTruthy();
+    expect(screen.getByText(/2 gemte turneringer/)).toBeTruthy();
+    expect(screen.getByText(/Der skal mindst 3 gemte turneringer til en kurve/)).toBeTruthy();
   });
 
   it('et træningsmærke tilføjes med valg fra trænerlisten og fjernes igen', () => {
@@ -165,10 +165,10 @@ describe('Skærmen Udvikling (#/udvikling)', () => {
     expect(traeningsmaerker()).toEqual([]);
   });
 
-  it('Gem aftenen har et makkerfelt, og Udvikling er nået med et link', () => {
+  it('Gem turneringen har et makkerfelt, og Udvikling er nået med et link', () => {
     vis('#/aften', par3287(), PAR_3287_URL);
     fireEvent.change(screen.getByLabelText('Makker (valgfrit)'), { target: { value: 'Makker 1' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Gem aftenen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Gem turneringen' }));
     expect(aftener()[0].makker).toBe('Makker 1');
     expect(screen.getByRole('link', { name: 'Udvikling' }).getAttribute('href')).toBe('#/udvikling');
     act(() => {

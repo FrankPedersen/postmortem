@@ -32,8 +32,8 @@ function udklipsholder() {
   return writeText;
 }
 
-describe('Send aftenen til makker (#/mail)', () => {
-  it('har en knap Tilbage til oversigten, der fører til aftenen', () => {
+describe('Send turneringen til makker (#/mail)', () => {
+  it('har en knap Tilbage til oversigten, der fører til turneringen', () => {
     vis('#/mail', par3287(), PAR_3287_URL);
     const knap = screen.getByRole('link', { name: 'Tilbage til oversigten' });
     expect(knap.getAttribute('href')).toBe('#/aften');
@@ -41,7 +41,7 @@ describe('Send aftenen til makker (#/mail)', () => {
 
   it('mail-teksten for spil værd at se på den 16. november svarer til den gemte reference', () => {
     vis('#/mail', par3287(), PAR_3287_URL);
-    expect(tekst(screen.getByRole('heading', { level: 1 }))).toBe('Aftenen til makker');
+    expect(tekst(screen.getByRole('heading', { level: 1 }))).toBe('Turneringen til makker');
     expect(radioer(screen.getByRole('group', { name: 'Hvilke spil?' }))).toEqual(VALG);
     const værd = screen.getByRole('radio', { name: 'De 8' }) as HTMLInputElement;
     expect(værd.checked).toBe(true);
@@ -121,15 +121,15 @@ describe('Send aftenen til makker (#/mail)', () => {
 
   it('linket tilbage fører til oversigten', () => {
     vis('#/mail', par3287(), PAR_3287_URL);
-    expect(within(screen.getByRole('navigation', { name: 'Brødkrumme' })).getByRole('link', { name: 'Aftenen' }).getAttribute('href')).toBe('#/aften');
+    expect(within(screen.getByRole('navigation', { name: 'Brødkrumme' })).getByRole('link', { name: 'Turneringen' }).getAttribute('href')).toBe('#/aften');
   });
 });
 
-describe('Knapperne på aftenens oversigt', () => {
+describe('Knapperne på turneringens oversigt', () => {
   it('Mail fører til vinduet, og Kopiér lægger spil værd at se på i udklipsholderen', async () => {
     const writeText = udklipsholder();
     vis('#/aften', par3287(), PAR_3287_URL);
-    const knapper = screen.getByRole('group', { name: 'Del aftenen' });
+    const knapper = screen.getByRole('group', { name: 'Del turneringen' });
     expect(within(knapper).getByRole('link', { name: 'Mail' }).getAttribute('href')).toBe('#/mail');
     await act(async () => fireEvent.click(within(knapper).getByRole('button', { name: 'Kopiér' })));
     expect(writeText).toHaveBeenCalledWith(REFERENCE);
