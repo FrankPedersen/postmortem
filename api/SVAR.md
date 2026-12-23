@@ -491,3 +491,10 @@ Værdierne er spilførersidens stik i alt. Teleskopsummen: `ddFoer + sum.udspil 
 ## Udspilsanalysen: `POST /api/udspil`
 
 `SPEC-postmortem-5-udspilsanalyse.md` og `postmortem/udspil.py`. Kroppen har `haand`, `udspiller`, `trumf`, `krav` (pr. skjult plads `hp` og `S H D C` som `[mindst, højst]`) og `pakke` (0 til 7). Svaret har `giv` (250), `kort` (de 13 udspil) og `stik` (en tekst pr. kort: udspillersidens stik i hvert giv, ét hextegn pr. giv). Fejl er 400 (forespørgslen), 413 (over 4 kB), 422 (kravene passer næsten aldrig), 429 (egen tæller, 40 pakker pr. IP pr. 10 minutter; cachen tæller ikke) og 503 (tiden var ude).
+
+## Dom på hvert kort: `POST /api/kortdom`
+
+SPEC-postmortem-6-kortdom.md. Forespørgslen har `haender`, `trumf`, `spilfoerer` og `forloeb` som `/api/kortforloeb` (hele eller dele af forløbet), `side` (`NS` eller `EW`, de kort, der dømmes) og eventuelt `krav` pr. plads som `/api/udspil`. Fejl er 400, 413, 422 (kravene passer ikke med de spillede kort), 429 (egen tæller, 10 pr. IP pr. 10 minutter; cachen tæller ikke) og 503.
+
+Svaret er `{"kort": [...]}` med ét objekt pr. kort fra `side`, hvor der var mere end ét valg: `nr` (nummer i forløbet, fra 1), `plads`, `kort`, `giv` (antal fordelinger) og `valg`: `[{"kort": [lige gode kort], "stik": "…"}]`, hvor `stik` er spilførersidens stik i alt i hver fordeling, ét hextegn pr. fordeling.
+
