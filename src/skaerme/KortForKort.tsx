@@ -181,6 +181,8 @@ export function KortForKort({ svar, original, nummer, gemt, onGem }: {
   const visning = svar.spil.find((x) => x.nummer === nummer)!;
   const o = opsaetning(s);
   const [forloeb, setForloeb] = useState<string[]>(() => gemt?.forloeb ?? (o ? forudfyldt(s, o) : []));
+  // Antallet af stik, der allerede lå på bordet; kun senere stik samles synligt.
+  const [stikFoer, setStikFoer] = useState(() => Math.floor(forloeb.length / 4));
   const [fase, setFase] = useState<'tast' | 'regner' | 'fejl'>('tast');
   const [fejlTekst, setFejlTekst] = useState('');
   const [resultatVist, setResultatVist] = useState(() => !!gemt);
@@ -291,7 +293,7 @@ export function KortForKort({ svar, original, nummer, gemt, onGem }: {
       )}
       <div className="kfk-linje">
         <span>{T.kort.taget(jerTaget, demTaget)}</span>
-        <button type="button" className="sekundaer" disabled={forloeb.length <= laast} onClick={() => setForloeb(forloeb.slice(0, -1))}>
+        <button type="button" className="sekundaer" disabled={forloeb.length <= laast} onClick={() => { setStikFoer(Math.floor((forloeb.length - 1) / 4)); setForloeb(forloeb.slice(0, -1)); }}>
           {T.kort.fortryd}
         </button>
       </div>
@@ -300,10 +302,29 @@ export function KortForKort({ svar, original, nummer, gemt, onGem }: {
           const k = kortI(p);
           return (
             <div className={`kfk-plads kfk-${p}`} key={p}>
-              {k ? <Farver>{kortTekst(k)}</Farver> : <span aria-hidden="true">·</span>}
+              {k ? (
+                <span key={k} className="kb-kort">
+                  <Farver>{kortTekst(k)}</Farver>
+                </span>
+              ) : (
+                <span aria-hidden="true">·</span>
+              )}
             </div>
           );
         })}
+        {st.stik.length > stikFoer && (
+          <div key={st.stik.length} className={`kb-stik kb-til-${st.stik[st.stik.length - 1].vinder}`} aria-hidden="true">
+            {st.stik[st.stik.length - 1].kort.map((kort, i) => {
+              const fra = (['N', 'E', 'S', 'W'] as Plads[]);
+              const p = fra[(fra.indexOf(st.stik[st.stik.length - 1].udspiller) + i) % 4];
+              return (
+                <span key={p} className={`kb-stik-${p}`}>
+                  <Farver>{kortTekst(kort)}</Farver>
+                </span>
+              );
+            })}
+          </div>
+        )}
         <span className="kfk-stiknr">{T.kort.stikLabel(Math.min(13, st.stik.length + 1))}</span>
       </div>
       <p aria-live="polite">

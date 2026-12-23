@@ -3594,3 +3594,38 @@ h1:focus {
 .kd-stilling {
   margin-bottom: 12px;
 }
+
+/* Bevægelse (docs/DESIGN.md, "Bevægelse"). Keyframes står i tokens.css. */
+.kb-kort { display: inline-block; }
+.kfk-midte { position: relative; }
+.kb-stik { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kfk-N .kb-kort { animation: kb-kort-n 0.3s ease-out backwards; }
+  .kfk-S .kb-kort { animation: kb-kort-s 0.3s ease-out backwards; }
+  .kfk-W .kb-kort { animation: kb-kort-v 0.3s ease-out backwards; }
+  .kfk-E .kb-kort { animation: kb-kort-oe 0.3s ease-out backwards; }
+  .kfk-plads .kb-kort { position: relative; z-index: 2; }
+
+  /* Det færdige stik vises kort og samles mod vinderen; næste stiks kort ligger oven på. */
+  .kb-stik {
+    display: grid;
+    grid-template: '. n .' 1fr 'w . e' 1fr '. s .' 1fr / 1fr 1fr 1fr;
+    place-items: center;
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: kb-saml 0.8s ease-in forwards;
+  }
+  .kb-stik span { background: #fff; color: #1a1a1a; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+  .kb-stik-N { grid-area: n; }
+  .kb-stik-S { grid-area: s; }
+  .kb-stik-W { grid-area: w; }
+  .kb-stik-E { grid-area: e; }
+  .kb-til-N { transform-origin: 50% 0; }
+  .kb-til-S { transform-origin: 50% 100%; }
+  .kb-til-W { transform-origin: 0 50%; }
+  .kb-til-E { transform-origin: 100% 50%; }
+}
