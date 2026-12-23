@@ -45,7 +45,7 @@ export const T = {
     raadMaerke: 'Råd',
     raadPunkter: [
       'Rådene gælder den bedste linje efter udspillet, ikke det, der blev spillet. Har I selv tastet kortene i Tast kortene, er Spilføring og Modspil regnet for det faktiske forløb; kortene står ikke på bridge.dk.',
-      'Alt er regnet med åbne kort: en skvis eller et indspil er med, når det er den eneste vej til stikket. Ved bordet kan en kipning være lige så god.',
+      'Alt er regnet med åbne kort: en skvis eller et indspil er med, når det er den eneste vej til stikket. Ved bordet kan en knibning være lige så god.',
       'Skvis og indspil findes i de sidste seks stik; det, der afgøres tidligere, findes ikke. Et indspil, der kun er nødvendigt, fordi spilfører mangler en indgang, findes ikke.',
       'Linjen er én af flere rigtige. Nøglebeslutningerne er de kort, hvor kun én mulighed holder stikkene.',
       'Står udspillet forkert på bridge.dk, bruger analysen det bedste udspil.',
@@ -411,7 +411,7 @@ export const T = {
   },
 
   // Kortet Meldesamtalen øverst i analysevinduet (afsnit 2). Ja, måske og nej følger reglen i specen (stik med åbne
-  // kort og feltet), ikke mock-up'ens tekster om sidning og kipning (Franks svar 17. nov. 2026).
+  // kort og feltet), ikke mock-up'ens tekster om sidning og knibning (Franks svar 17. nov. 2026).
   meldesamtale: {
     titel: 'Meldesamtalen',
     navn: { fit: 'Fit', udgang: 'Udgang', slem: 'Slem' },
@@ -615,7 +615,7 @@ export const T = {
       punkter: [
         'Lavede jeg en plan ved stik 1?',
         'Talte jeg sikre stik og tabere?',
-        'Fandt jeg kilden til de ekstra stik (kipning, rejsning, krydstrumf, langfarve, slutspil)?',
+        'Fandt jeg kilden til de ekstra stik (knibning, rejsning, krydstrumf, langfarve, slutspil)?',
         'Valgte jeg linjen med den bedste chance?',
       ],
     },

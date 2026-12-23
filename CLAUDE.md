@@ -48,7 +48,7 @@ Det, der gælder alle repoer – arbejdsgangen, husets ord, hemmeligheder og sys
 
 ## Sprog
 
-- Dansk tekst følger husets ord og beskrivende form (`../CLAUDE.md`): bordet, slutspil, skvis, kipning, forbindelser, indkassere, toppe farven. Indspil bruges kun om den særlige form for slutspil, hvor en modspiller sættes ind (mærket Indspil muligt); overbegrebet er slutspil.
+- Dansk tekst følger husets ord og beskrivende form (`../CLAUDE.md`): bordet, slutspil, skvis, knibning, forbindelser, indkassere, toppe farven. Indspil bruges kun om den særlige form for slutspil, hvor en modspiller sættes ind (mærket Indspil muligt); overbegrebet er slutspil.
 - Fagordstesten og bydeformtesten er `src/test/sprog.test.tsx` (i `npm test`) med listerne i `src/sprog/fagord.ts` og `src/sprog/bydeform.ts`; de læser al tekst på alle skærme og hele `src/tekster.ts`. En ny knap i bydeform kommer på `UNDTAGELSER`.
 
 - **CSP og referrer** (docs/specs/SPEC-sikkerhed-csp.md): hver side har en Content-Security-Policy som meta-tag med hash for inline scripts. Efter at siderne er bygget (kortsider, ordbog, Scoring), køres `node tools/csp.mjs dist --skriv` (Vite: køres af pages.yml); CI fejler, hvis politikken mangler eller er forældet. Nye eksterne adresser (connect-src) lægges i `CONNECT` i scriptet.

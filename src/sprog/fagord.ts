@@ -4,11 +4,12 @@
  */
 
 export const IKKE_ORD: readonly { mønster: RegExp; husets: string }[] = [
-  { mønster: /\bdobbeltknib[a-zæøå]*/gi, husets: 'dobbelt kipning' },
-  { mønster: /\bknib[a-zæøå]*/gi, husets: 'kipning' },
-  { mønster: /\bkip(?:pe|per|pes|pet)?\b/gi, husets: 'kipning (som navneord)' },
+  { mønster: /\bdobbelt(?:knib|kipn)[a-zæøå]*/gi, husets: 'dobbelt knibning' },
+  // Knibning, ikke kipning (Franks valg 23. december 2026)
+  { mønster: /(?<![#a-zæøå])(?!dobbeltk)[a-zæøå]*kipning[a-zæøå]*/gi, husets: 'knibning' },
+  { mønster: /\b(?:kip(?:pe|per|pes|pet)?|knib(?:e|er|es)?)\b/gi, husets: 'knibning (som navneord)' },
   { mønster: /\bfald\s+eller\b|\bpå\s+fald\b|\bfald\s*=/gi, husets: 'toppe farven' },
-  { mønster: /\bsnit(?:tet|ter|tene)?\b/gi, husets: 'kipning' },
+  { mønster: /\bsnit(?:tet|ter|tene)?\b/gi, husets: 'knibning' },
   { mønster: /\bblindemand[a-zæøå]*/gi, husets: 'bordet' },
   { mønster: /\bden blinde\b/gi, husets: 'bordet' },
   { mønster: /\bbroer(?:ne)?\b/gi, husets: 'forbindelser, indgang' },

@@ -345,7 +345,7 @@ describe('Guiden og noten', () => {
     expect(alt).toContain('Rådene gælder den bedste linje efter udspillet, ikke det, der blev spillet.');
     expect(alt).toContain('Skvis og indspil findes i de sidste seks stik');
     expect(alt).toContain('Et indspil, der kun er nødvendigt, fordi spilfører mangler en indgang, findes ikke.');
-    expect(alt).toContain('Ved bordet kan en kipning være lige så god.');
+    expect(alt).toContain('Ved bordet kan en knibning være lige så god.');
     expect(alt).toContain('Står udspillet forkert på bridge.dk, bruger analysen det bedste udspil.');
     // Guiden til linket er uændret.
     expect(within(screen.getByRole('region', { name: 'Sådan finder du linket' })).getAllByRole('listitem')).toHaveLength(3);
