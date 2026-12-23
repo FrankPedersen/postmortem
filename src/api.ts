@@ -141,7 +141,7 @@ export type DbfResultat = { type: 'liste'; liste: DbfListe } | { type: 'fejl'; t
 export const erDbfNummer = (s: string) => /^[0-9]{1,7}$/.test(s.trim());
 
 /** Periodevalget vises først, når /api/dbfliste med `fra` og `til` er udrullet (SPEC-dbf-opslag.md). */
-export const DBF_PERIODE_KLAR = false;
+export const DBF_PERIODE_KLAR = true;
 
 export async function dbfListe(nummer: string, periode?: Periode): Promise<DbfResultat> {
   if (!erDbfNummer(nummer)) return { type: 'fejl', tekst: T.dbf.fejl.ugyldigt };

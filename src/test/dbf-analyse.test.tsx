@@ -54,7 +54,7 @@ describe('DBf-opslag: direkte analyse', () => {
     );
     const onSvar = await sog(true);
     fireEvent.click(screen.getByRole('button', { name: /^Analysér Mandagspar/ }));
-    const valg = await screen.findByRole('combobox');
+    const valg = await screen.findByRole('combobox', { name: 'Hvilken klub blev turneringen spillet i?' });
     fireEvent.change(valg, { target: { value: '14' } });
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt' }));
     await waitFor(() => expect(onSvar).toHaveBeenCalled());
