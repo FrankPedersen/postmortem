@@ -113,7 +113,7 @@ describe('Råd til spilføringen, 452 spil 3 (skvis, parret var spilfører)', ()
     expect([s.udspil, s.raad!.udspil.pris, s.ddFoer, s.ddEfter]).toEqual(['C8', 2, 8, 10]);
     const række = within(modspil()).getByText('Udspil').closest('li')!;
     expect(tekst(række)).toContain('♣8 fra Øst koster 2 stik: spilfører har 10 stik efter udspillet og 8 efter det bedste.');
-    expect(tekst(række)).toContain('Bedste udspil: ');
+    expect(tekst(række)).toContain('Bedste udspil med åbne kort: ');
     // Hvert af de bedste udspil står med farvens tegn.
     for (const gruppe of s.raad!.udspil.bedste) expect(tekst(række)).toContain(SYMBOL[gruppe[0][0]]);
   });
@@ -198,16 +198,16 @@ describe('Råd til modspillet, 450 spil 9 (indspil mod holdet, der var i modspil
     const u = spil(hold(), 9).raad!.udspil;
     expect(u.bedste).toHaveLength(9);
     const række = within(modspil()).getByText('Udspil').closest('li')!;
-    expect(tekst(række.querySelector('.raad-alt'))).toBe('Bedste udspil: ♠EK, ♥2, ♥E, ♦3 og 5 andre.');
+    expect(tekst(række.querySelector('.raad-alt'))).toBe('Bedste udspil med åbne kort: ♠EK, ♥2, ♥E, ♦3 og 5 andre.');
     cleanup();
     // Med fire eller færre står de alle (452 spil 3 har tre), og med fem står der "og 1 andet".
     vis('#/spil/3', par());
-    expect(tekst(within(modspil()).getByText('Udspil').closest('li')!.querySelector('.raad-alt'))).toBe('Bedste udspil: ♠4, ♠6, ♠8.');
+    expect(tekst(within(modspil()).getByText('Udspil').closest('li')!.querySelector('.raad-alt'))).toBe('Bedste udspil med åbne kort: ♠4, ♠6, ♠8.');
     cleanup();
     const a = par();
     spil(a, 3).raad!.udspil.bedste = [['S4'], ['S6'], ['S8'], ['H2'], ['D3']];
     vis('#/spil/3', a);
-    expect(tekst(within(modspil()).getByText('Udspil').closest('li')!.querySelector('.raad-alt'))).toBe('Bedste udspil: ♠4, ♠6, ♠8, ♥2 og 1 andet.');
+    expect(tekst(within(modspil()).getByText('Udspil').closest('li')!.querySelector('.raad-alt'))).toBe('Bedste udspil med åbne kort: ♠4, ♠6, ♠8, ♥2 og 1 andet.');
   });
 
   it('modspillets nøglebeslutninger står med "holder spilfører på"', () => {

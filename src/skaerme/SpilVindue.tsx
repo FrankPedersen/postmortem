@@ -9,6 +9,7 @@ import { Farver, FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { MeldesamtaleKort } from './Meldesamtale';
 import { NotatKort } from './Notat';
 import { Raad } from './Raad';
+import { UdspilKort } from './Udspil';
 
 const KOLONNER: [Benaevnelse, string][] = [['C', '♣'], ['D', '♦'], ['H', '♥'], ['S', '♠'], ['NT', 'NT']];
 const RÆKKER: Plads[] = ['N', 'S', 'E', 'W'];
@@ -157,6 +158,7 @@ export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) 
           </div>
 
           <div className="spil-hoejre">
+            <UdspilKort key={`udspil-${s.nummer}`} a={a} s={s} />
             <section className="kort ved-bordet" aria-labelledby="h-bordet">
               <h2 id="h-bordet">{T.spil.vedBordet}</h2>
               {!s.spillet ? (
