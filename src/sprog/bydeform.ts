@@ -21,7 +21,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Find turneringer',
   'Fortsæt',
   /^Analysér .+, \d{2}-\d{2}-\d{4}$/,
-  'Find aftenen med DBf-nummer',
+  'Find turnering med DBf-nummer',
   'Se turnering på bridge.dk',
   /^Se turnering på bridge\.dk: /,
   // Funktionens svar ved 429 og appens besked ved en netfejl, som "Prøv igen senere" i de andre repoer.

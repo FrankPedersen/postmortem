@@ -1,9 +1,18 @@
-import { useId, useState, type FormEvent } from 'react';
-import { analysér, DBF_ANALYSE_KLAR, dbfListe, dbfRegnskab, erDbfNummer, type Fremdrift as Tal, type Raekke, type Resultat, type Underklub } from '../api';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { analysér, DBF_ANALYSE_KLAR, DBF_PERIODE_KLAR, dbfListe, dbfRegnskab, erDbfNummer, type Fremdrift as Tal, type Raekke, type Resultat, type Underklub } from '../api';
 import { gemDbfNummer, hentDbfNummer } from '../lager-dbf';
 import { T } from '../tekster';
 import { Fremdrift } from '../ui/Fremdrift';
 import type { DbfListe } from '../typer';
+
+const MAANEDER = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+const maanedsnavn = (v: string) => `${MAANEDER[Number(v.slice(5)) - 1]} ${v.slice(0, 4)}`;
+/** De seneste 36 måneder som "ÅÅÅÅ-MM", nyeste først. */
+const maaneder = (nu = new Date()) =>
+  Array.from({ length: 36 }, (_, i) => {
+    const d = new Date(nu.getFullYear(), nu.getMonth() - i, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
 
 const turneringsside = (id: string) => `https://medlemmer.bridge.dk/LookUpTURN.php?TurnID=${id}`;
 
@@ -31,8 +40,23 @@ interface Række {
   raekker?: Raekke[];
 }
 
-/** "Find aftenen med DBf-nummer" på startskærmen (SPEC-dbf-opslag.md): nummer ind, de ti seneste turneringer ud. */
-export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: string, r: Resultat) => void; klar?: boolean }) {
+/**
+ * "Find turnering med DBf-nummer" på startskærmen (SPEC-dbf-opslag.md): nummer ind, de ti seneste turneringer (eller en
+ * periodes) ud. `children` (linket til resultatsiden) ligger nederst, mellem søgningen og listen.
+ */
+export function DbfOpslag({
+  onSvar,
+  klar = DBF_ANALYSE_KLAR,
+  periodeKlar = DBF_PERIODE_KLAR,
+  children,
+}: {
+  onSvar?: (url: string, r: Resultat) => void;
+  klar?: boolean;
+  periodeKlar?: boolean;
+  children?: ReactNode;
+}) {
+  const [fra, setFra] = useState('');
+  const [til, setTil] = useState('');
   const huskedeNr = hentDbfNummer();
   const [nr, setNr] = useState(huskedeNr);
   const [husk, setHusk] = useState(huskedeNr !== '');
@@ -58,10 +82,11 @@ export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: 
       return;
     }
     setHenter(true);
-    const r = await dbfListe(nr);
+    const r = await dbfListe(nr, fra ? { fra, til: til || fra } : undefined);
     setHenter(false);
     if (r.type === 'fejl') {
       setFejl(r.tekst);
+      setListe(null); // en gammel liste må ikke stå under en ny periode eller et nyt nummer
       return;
     }
     gemDbfNummer(husk ? nr.trim() : null);
@@ -127,9 +152,8 @@ export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: 
       <form className="kort formular dbf" onSubmit={send} noValidate aria-labelledby="h-dbf">
         <div className="kort-hoved">
           <h2 id="h-dbf">{T.dbf.titel}</h2>
-          <span className="pille">{T.dbf.maerke}</span>
         </div>
-        <p className="hjaelp">{T.dbf.intro}</p>
+        <p className="hjaelp">{periodeKlar ? T.dbf.introPeriode : T.dbf.intro}</p>
         <label className="eyebrow" htmlFor={felt}>
           {T.dbf.label}
         </label>
@@ -147,6 +171,42 @@ export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: 
           aria-describedby={hjaelp}
           aria-invalid={fejl ? true : undefined}
         />
+        {periodeKlar && (
+          <div className="periode">
+            <label>
+              <span className="eyebrow">{T.dbf.fraMaaned}</span>
+              <select
+                value={fra}
+                onChange={(e) => {
+                  setFra(e.target.value);
+                  if (!e.target.value || (til && til < e.target.value)) setTil('');
+                }}
+              >
+                <option value="">{T.dbf.deSeneste}</option>
+                {maaneder().map((m) => (
+                  <option key={m} value={m}>
+                    {maanedsnavn(m)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {fra && (
+              <label>
+                <span className="eyebrow">{T.dbf.tilMaaned}</span>
+                <select value={til} onChange={(e) => setTil(e.target.value)}>
+                  <option value="">{T.dbf.samme}</option>
+                  {maaneder()
+                    .filter((m) => m > fra)
+                    .map((m) => (
+                      <option key={m} value={m}>
+                        {maanedsnavn(m)}
+                      </option>
+                    ))}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
         <label className="afkryds">
           <input type="checkbox" checked={husk} onChange={(e) => skiftHusk(e.target.checked)} />
           <span>{T.dbf.husk}</span>
@@ -169,13 +229,25 @@ export function DbfOpslag({ onSvar, klar = DBF_ANALYSE_KLAR }: { onSvar?: (url: 
         )}
       </form>
 
+      {children}
+
       {liste && (
         <section className="kort dbf-liste" aria-labelledby="h-dbf-liste">
           <div className="kort-hoved">
-            <h2 id="h-dbf-liste">{T.dbf.listeTitel}</h2>
+            <h2 id="h-dbf-liste">
+              {liste.periode
+                ? T.dbf.listeTitelPeriode(
+                    liste.periode.fra === liste.periode.til
+                      ? maanedsnavn(liste.periode.fra)
+                      : `${maanedsnavn(liste.periode.fra)} til ${maanedsnavn(liste.periode.til)}`,
+                  )
+                : T.dbf.listeTitel}
+            </h2>
             <span className="pille">{T.dbf.handicap(liste.handicap)}</span>
           </div>
-          <div className="tabelrul">
+          {liste.turneringer.length === 0 && <p role="status">{T.dbf.ingenIPerioden}</p>}
+          {(liste.antal ?? 0) > liste.turneringer.length && <p className="hjaelp">{T.dbf.flere(liste.turneringer.length, liste.antal!)}</p>}
+          <div className="tabelrul" hidden={liste.turneringer.length === 0}>
             <table className="dbf-tabel">
               <thead>
                 <tr>

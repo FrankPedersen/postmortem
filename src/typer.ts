@@ -239,4 +239,13 @@ export interface DbfTurnering {
 export interface DbfListe {
   handicap: string;
   turneringer: DbfTurnering[];
+  /** Kun ved opslag med periode: månederne og antallet af turneringer i dem (listen har højst 100). */
+  periode?: Periode;
+  antal?: number;
+}
+
+/** Måneder som "ÅÅÅÅ-MM", begge med. */
+export interface Periode {
+  fra: string;
+  til: string;
 }

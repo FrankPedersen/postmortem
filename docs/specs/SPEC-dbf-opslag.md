@@ -30,3 +30,11 @@ Brugeren taster sit DBf-nummer og får de ti seneste turneringer (dato, turnerin
 ## Accepttest
 
 `api/tests/test_dbfliste.py` (10 rækker i rækkefølge, RealBridge-markering, ingen navne, ugyldige numre afvises uden hentning, 404/422/502, kun medlemsværten) og `src/test/dbf.test.tsx` (kald uden nummer i adressen, listen, huskes kun med flueben, fejltekster); `tools/tjek_bredde.mjs` tjekker listen ved 320, 390 og 1280 px.
+
+## Periode og ét samlet felt (23. dec)
+
+Franks ønske: den øverste linkboks skal ikke stå for sig selv, turneringer længere tilbage skal kunne findes, og teksten skal ikke sige "aftenen", for turneringen kan være spillet om dagen.
+
+- Kortet hedder "Find turnering med DBf-nummer" og står øverst. Mærket "Nyt" er væk. Linket til resultatsiden er foldet sammen nederst under søgningen (åbent, når der allerede står et link).
+- `POST /api/dbfliste` tager valgfrit `fra` og `til` som "ÅÅÅÅ-MM" (begge med, `fra` ≤ `til`, ellers 400). Stadig én hentning, for spillersiden har hele historikken. Svaret får `periode` og `antal`, højst 100 rækker; en tom periode er 200 med tom liste. Uden `fra`/`til` er svaret uændret.
+- Appen: "Fra måned" og "Til måned" (de seneste 36 måneder). Skjult bag `DBF_PERIODE_KLAR = false` i `src/api.ts`, til funktionen er udrullet (kræver Franks ja). Udrulning som i `api/DEPLOY-dbfliste.md`; derefter prøves `{"dbfnr": "9999999", "fra": "2026-09", "til": "2026-09"}` (404) og `{"dbfnr": "1", "fra": "2026-09"}` (400).

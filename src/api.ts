@@ -5,7 +5,7 @@
 import { T } from './tekster';
 import type { KortSvar } from './kort';
 import type { Forespoergsel, Pakke } from './udspil';
-import type { Analyse, DbfListe, VaelgSvar } from './typer';
+import type { Analyse, DbfListe, Periode, VaelgSvar } from './typer';
 
 export const ADRESSE = 'https://kontraktbridge-postmortem.azurewebsites.net/api/analyse';
 const MÅL = import.meta.env.DEV ? '/api/analyse' : ADRESSE;
@@ -140,11 +140,14 @@ export type DbfResultat = { type: 'liste'; liste: DbfListe } | { type: 'fejl'; t
 
 export const erDbfNummer = (s: string) => /^[0-9]{1,7}$/.test(s.trim());
 
-export async function dbfListe(nummer: string): Promise<DbfResultat> {
+/** Periodevalget vises først, når /api/dbfliste med `fra` og `til` er udrullet (SPEC-dbf-opslag.md). */
+export const DBF_PERIODE_KLAR = false;
+
+export async function dbfListe(nummer: string, periode?: Periode): Promise<DbfResultat> {
   if (!erDbfNummer(nummer)) return { type: 'fejl', tekst: T.dbf.fejl.ugyldigt };
   let svar: Response;
   try {
-    svar = await fetch(DBF_MÅL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dbfnr: nummer.trim() }) });
+    svar = await fetch(DBF_MÅL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dbfnr: nummer.trim(), ...periode }) });
   } catch {
     return { type: 'fejl', tekst: T.dbf.fejl.net };
   }
@@ -161,6 +164,8 @@ export async function dbfListe(nummer: string): Promise<DbfResultat> {
     return { type: 'fejl', tekst: svar.status === 404 ? T.dbf.fejl.ikkeKlar : T.dbf.fejl.net };
   }
   if (!krop || typeof krop.handicap !== 'string' || !Array.isArray(krop.turneringer)) return { type: 'fejl', tekst: T.dbf.fejl.net };
+  // En funktion uden periodevalg svarer med de seneste ti; de må ikke vises som perioden.
+  if (periode && !krop.periode) return { type: 'fejl', tekst: T.dbf.fejl.periodeIkkeKlar };
   return { type: 'liste', liste: krop as DbfListe };
 }
 
