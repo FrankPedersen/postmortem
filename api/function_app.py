@@ -18,6 +18,7 @@ from postmortem import dbfregnskab as dbfreg_modul
 from postmortem import fremdrift as fremdrift_modul
 from postmortem import graense as graense_modul
 from postmortem import kortforloeb as kort_modul
+from postmortem import udspil as udspil_modul
 from postmortem.slutloeser import TidenUde
 from postmortem.analyse import analyser
 from postmortem.hent import hent_side
@@ -242,6 +243,54 @@ def dbfregnskab(req: func.HttpRequest) -> func.HttpResponse:
     status, ud = dbfreg_modul.find(krop, cache=cache())
     logging.info('postmortem: %d dbfregnskab, %.1f s', status, time.perf_counter() - start)
     return svar(status, ud)
+
+
+UDSPIL_MAKS = 40  # pakker á 250 giv pr. IP pr. 10 minutter; egen tæller
+
+
+@app.route(route='udspil', methods=['POST'])
+def udspil(req: func.HttpRequest) -> func.HttpResponse:
+    """Udspilsanalysen (SPEC-postmortem-5-udspilsanalyse.md): én pakke giv pr. kald. Loggen har kun status, pakke og tid,
+    aldrig hånden."""
+    start = time.perf_counter()
+    raa = req.get_body() or b''
+    if len(raa) > MAKS_KROP:
+        return svar(413, {'fejl': 'Forespørgslen er for stor'})
+    try:
+        krop = json.loads(raa.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        krop = None
+    try:
+        noegle = udspil_modul.noegle(krop)
+    except udspil_modul.Ugyldigt as e:
+        return svar(400, {'fejl': str(e)})
+    c = cache()
+    fundet = c.get(noegle)
+    if fundet is not None:
+        logging.info('postmortem: 200 udspil, pakke %d, cache, %.1f s', krop['pakke'], time.perf_counter() - start)
+        return svar(200, fundet)
+    ip = klient_ip(req)
+    if ip:
+        g = graensen()
+        if g is None:
+            logging.warning('postmortem: graensen er slået fra (IP_HASH_KEY eller lageret mangler)')
+        else:
+            vent = graense_modul.IpGraense(g.tabel, g.noegle + b'|udspil', UDSPIL_MAKS, g.ur).tillad(ip)
+            if vent is not None:
+                logging.info('postmortem: 429 graense udspil')
+                ud = svar(429, {'fejl': FOR_MANGE})
+                ud.headers['Retry-After'] = str(vent)
+                return ud
+    try:
+        ud = udspil_modul.regn(krop)
+    except udspil_modul.Umulige as e:
+        return svar(422, {'fejl': str(e)})
+    except udspil_modul.TidenUde:
+        logging.warning('postmortem: 503 udspil, tiden var ude')
+        return svar(503, {'fejl': 'Beregningen tog for lang tid. Prøv igen om lidt.'})
+    c.set(noegle, ud)
+    logging.info('postmortem: 200 udspil, pakke %d, %.1f s', krop['pakke'], time.perf_counter() - start)
+    return svar(200, ud)
 
 
 @app.timer_trigger(schedule='0 */5 * * * *', arg_name='timer', run_on_startup=False, use_monitor=False)
