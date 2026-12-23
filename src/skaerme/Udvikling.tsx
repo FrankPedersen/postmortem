@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { dato } from '../format';
+import { dato, tal } from '../format';
+import { domTal } from '../kortdom';
 import { aftener as hentAftener, fjernTraening, tilfoejTraening, traeningsmaerker, type GemtAften } from '../lager-aftener';
 import { fejlGrupper, GRUPPER, type Gruppe } from '../notat';
 import { T } from '../tekster';
@@ -118,6 +119,39 @@ function Soejler({ rækker }: { rækker: GemtAften[] }) {
   );
 }
 
+/** Point tabt på fejl og på uheld pr. aften (SPEC-postmortem-6-kortdom.md), for spil med vurderede kort. */
+function DommeOverAftener({ rækker }: { rækker: GemtAften[] }) {
+  const K = T.kortdom;
+  const linjer = rækker.flatMap((x) => {
+    const spil = Object.values(x.noter).filter((n) => Array.isArray(n.domme));
+    if (!spil.length) return [];
+    const tael = domTal(spil.flatMap((n) => n.domme!));
+    return [{ x, fejl: tael.fejl.point, uheld: tael.uheld.point, spil: spil.length }];
+  });
+  if (!rækker.length) return null;
+  return (
+    <section className="kort" aria-labelledby="h-domme">
+      <h2 id="h-domme">{K.udvikling}</h2>
+      {linjer.length === 0 ? (
+        <p>{K.udviklingIngen}</p>
+      ) : (
+        <>
+          <p className="hint">{K.udviklingTekst}</p>
+          <ul className="kfk-kostede">
+            {linjer.map(({ x, fejl, uheld, spil }) => (
+              <li key={x.noegle}>
+                <span>
+                  <strong>{kortDato(x.dato)}</strong>: {K.udviklingLinje(tal(fejl, 1), tal(uheld, 1), spil)} {T.udvikling.enhed[x.form]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
+
 /**
  * Udvikling (`#/udvikling`, SPEC-postmortem-2b-spilnotater.md, del 3; mock-up 7): kurve pr. faktor, årsagsgrupper pr. aften
  * og træningsmærker med gennemsnittet før og efter. Regnet af de gemte aftener; intet sendes til serveren.
@@ -206,6 +240,8 @@ export function Udvikling({ tilbage }: { tilbage: string }) {
             </section>
           </>
         )}
+
+        <DommeOverAftener rækker={rækker} />
 
         <section className="kort" aria-labelledby="h-traening">
           <h2 id="h-traening">{U.traeningTitel}</h2>

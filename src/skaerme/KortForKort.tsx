@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { kortForKort } from '../api';
 import { decimaler, kontrakt as kontraktTekst, kort as kortTekst, kortene, medFortegn, opremsning } from '../format';
 import { afspil, FARVER, forudfyldt, lovlige, naeste, opsaetning, restTilSpilfoerer, spilfoerersSide, type Stand } from '../kort';
+import type { Domme } from '../kortdom';
 import type { KortGemt } from '../kortfaktorer';
 import { T } from '../tekster';
 import type { Analyse, Faktor, Plads, Spil } from '../typer';
 import { Farver, Side, Sidefod, TopBar } from '../ui/Ramme';
+import { KortDomKort } from './KortDom';
 
 const SYMBOL = { S: '♠', H: '♥', D: '♦', C: '♣' } as const;
 const roed = (f: string) => (f === 'H' || f === 'D' ? 'roed' : 'sort');
@@ -13,7 +15,7 @@ const roed = (f: string) => (f === 'H' || f === 'D' ? 'roed' : 'sort');
 /** Ét kort som tekst til skærmlæseren: "spar knægt". */
 const oplast = (k: string) => `${T.farveNavn[k[0] as keyof typeof T.farveNavn]} ${kortene(k.slice(1))}`;
 
-function Haand({ plads, kort: kortene_, spilfoerer, iTur, lovligeKort, onTryk }: {
+export function Haand({ plads, kort: kortene_, spilfoerer, iTur, lovligeKort, onTryk }: {
   plads: Plads;
   kort: string[];
   spilfoerer: boolean;
@@ -58,7 +60,7 @@ function Haand({ plads, kort: kortene_, spilfoerer, iTur, lovligeKort, onTryk }:
 
 
 /** Resultatet (mock-up 10). */
-function Resultat({ a, s, g }: { a: Analyse; s: Spil; g: KortGemt }) {
+function Resultat({ a, s, g, onDomme }: { a: Analyse; s: Spil; g: KortGemt; onDomme: (d: Domme | undefined) => void }) {
   const d = decimaler(a.turnering.form);
   const o = opsaetning(s)!;
   const svar = g.svar;
@@ -140,6 +142,7 @@ function Resultat({ a, s, g }: { a: Analyse; s: Spil; g: KortGemt }) {
           </>
         )}
       </section>
+      <KortDomKort a={a} s={s} g={g} onDomme={onDomme} />
       <section className="kort" aria-labelledby="h-kfk-faktorer">
         <h2 id="h-kfk-faktorer">{T.kort.faktorTitel}</h2>
         <p className="hint">{T.kort.faktorTekst}</p>
@@ -231,7 +234,7 @@ export function KortForKort({ svar, original, nummer, gemt, onGem }: {
           {under}
           <h1 tabIndex={-1}>{T.kort.resultatTitel}</h1>
         </div>
-        <Resultat a={svar} s={visning} g={gemt} />
+        <Resultat a={svar} s={visning} g={gemt} onDomme={(domme) => onGem(nummer, { ...gemt, domme })} />
         <div className="kfk-knapper">
           <a className="sekundaer knap-link" href={tilbage}>
             {T.kort.tilbage}

@@ -12,7 +12,7 @@ import { Farver } from '../ui/Ramme';
 const SYMBOL = { S: '♠', H: '♥', D: '♦', C: '♣' } as const;
 const FELTER = ['hp', ...KULOERER] as const;
 const maks = (f: keyof HaandKrav) => (f === 'hp' ? 37 : 13);
-const gyldig = (krav: Krav) =>
+export const gyldig = (krav: Krav) =>
   Object.values(krav).every((k) => FELTER.every((f) => Number.isInteger(k![f][0]) && Number.isInteger(k![f][1]) && 0 <= k![f][0] && k![f][0] <= k![f][1] && k![f][1] <= maks(f)));
 
 /** "14–18 hp, ♥ 5+" til den lukkede hånd. */
@@ -33,7 +33,7 @@ const raekkeTekst = (r: Raekke) =>
 
 const pct = (v: number) => `${tal(v * 100, 0)} %`;
 
-function Haand({ plads, rolle, krav, saet }: { plads: Plads; rolle: string; krav: HaandKrav; saet: (k: HaandKrav) => void }) {
+export function Haand({ plads, rolle, krav, saet }: { plads: Plads; rolle: string; krav: HaandKrav; saet: (k: HaandKrav) => void }) {
   return (
     <details className="udspil-haand">
       <summary>

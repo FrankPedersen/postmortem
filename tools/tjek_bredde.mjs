@@ -47,6 +47,17 @@ const dbfFalsk = {
   },
 };
 
+// SPEC-postmortem-6-kortdom.md: funktionens svar på dommen for spil 1, så tjekket ikke kalder funktionen.
+const domFalsk = {
+  name: 'dom-falsk',
+  configureServer(s) {
+    s.middlewares.use('/api/kortdom', (_req, res) => {
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify(JSON.parse(readFileSync(join(ROD, 'src', 'test', 'data', 'dom-452.json'), 'utf8'))['1']));
+    });
+  },
+};
+
 if (SERVER) {
   const data = (navn) => JSON.parse(readFileSync(join(ROD, 'src', 'test', 'data', `${navn}.json`), 'utf8'));
   const url = 'https://resultater.bridge.dk/';
@@ -65,7 +76,7 @@ if (SERVER) {
         + ` if (t) sessionStorage.setItem('postmortem', JSON.stringify(t)); }`,
     }],
   };
-  const s = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), plugins: [testsvar, dbfFalsk], server: { port: Number(SERVER.split('=')[1] ?? 5174), strictPort: true, host: '127.0.0.1' } });
+  const s = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), plugins: [testsvar, dbfFalsk, domFalsk], server: { port: Number(SERVER.split('=')[1] ?? 5174), strictPort: true, host: '127.0.0.1' } });
   await s.listen();
   console.log(`Serveren kører på ${s.resolvedUrls.local[0]} (stop med Ctrl+C)`);
   await new Promise(() => {});
@@ -111,7 +122,7 @@ const tjek = (ok, navn, detalje = '') => {
   console.log(`${ok ? 'ok  ' : 'FEJL'} ${navn}${!ok && detalje ? ` – ${detalje}` : ''}`);
 };
 
-const server = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), logLevel: 'error', plugins: [dbfFalsk], server: { port: 0, host: '127.0.0.1' } });
+const server = await createServer({ root: ROD, configFile: join(ROD, 'vite.config.ts'), logLevel: 'error', plugins: [dbfFalsk, domFalsk], server: { port: 0, host: '127.0.0.1' } });
 await server.listen();
 const BASE = server.resolvedUrls.local[0];
 
@@ -402,6 +413,16 @@ try {
         await indlæs('#/kort/1');
         await mål('Kort for kort, resultatet');
         await tjekRamme(`${bredde} px, kort for kort, resultatet`);
+        await kør(`[...document.querySelectorAll('.chips button')].find((b) => b.textContent.trim() === 'Egne krav').click(); true`);
+        await kør(`document.querySelectorAll('.udspil-haand summary')[0].click(); true`);
+        await mål('Fejl eller uheld, egne krav');
+        await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Vurdér kortene').click(); true`);
+        for (let i = 0; i < 50 && !(await kør(`!!document.querySelector('table[aria-label="Jeres kort"]')`)); i++) await vent(100);
+        tjek(await kør(`!!document.querySelector('.kd-linje')`), `${bredde} px, Fejl eller uheld: mindst ét kort står på listen`);
+        await kør(`document.querySelector('.kd-linje')?.click(); true`);
+        await vent(30);
+        await mål('Fejl eller uheld med stillingen');
+        await billede(`${bredde}-dom.png`);
         await gåTil('#/spil/1');
         await mål('analysevinduet med kort for kort');
         await gemSvar(svar, url, vaelg);
