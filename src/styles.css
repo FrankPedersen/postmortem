@@ -3252,6 +3252,57 @@ h1:focus {
 
 
 /* DBf-opslaget (SPEC-dbf-opslag.md): afkrydsningsfelt og liste. På mobil bliver hver række et kort. */
+.formular .periode {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.periode label {
+  display: grid;
+  gap: 6px;
+}
+
+.periode select {
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+/* Linket til resultatsiden: foldet sammen under søgningen. */
+.linkvalg {
+  display: block;
+}
+
+.linkform {
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.linkvalg summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch-min);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.linkvalg summary::before {
+  content: '+';
+}
+
+.linkvalg[open] summary::before {
+  content: '−';
+}
+
 .formular .afkryds {
   display: flex;
   align-items: center;

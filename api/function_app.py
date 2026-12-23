@@ -179,7 +179,7 @@ DBF_MAKS = 20  # opslag pr. IP pr. 10 minutter; egen tæller, så den ikke tager
 
 @app.route(route='dbfliste', methods=['POST'])
 def dbfliste(req: func.HttpRequest) -> func.HttpResponse:
-    """DBf-opslaget: nummer ind, de 10 seneste turneringer ud (postmortem/dbfliste.py). Én hentning hos bridge.dk, ingen
+    """DBf-opslaget: nummer ind, de 10 seneste turneringer (eller en periodes) ud (postmortem/dbfliste.py). Én hentning hos bridge.dk, ingen
     navne i svaret, ingen cache af spillersiden. Loggen har kun status og antal rækker, aldrig nummeret."""
     start = time.perf_counter()
     raa = req.get_body() or b''
@@ -191,6 +191,7 @@ def dbfliste(req: func.HttpRequest) -> func.HttpResponse:
         krop = None
     try:
         dbf_modul.nummer(krop)
+        dbf_modul.periode(krop)
     except dbf_modul.Ugyldigt as e:
         return svar(400, {'fejl': str(e)})
     ip = klient_ip(req)

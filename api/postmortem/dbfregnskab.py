@@ -21,9 +21,9 @@ RESULTATER = 'https://resultater.bridge.dk/template/'
 LOOKUPTURN = 'https://medlemmer.bridge.dk/LookUpTURN.php?TurnID={}'
 
 UGYLDIGT = 'Forespørgslen er ugyldig.'
-HOLD = 'Holdkampen kunne ikke åbnes direkte. Åbn aftenen på resultater.bridge.dk, og sæt linket ind ovenfor.'
-IKKE_PAA_RESULTATER = 'Aftenen findes ikke på resultater.bridge.dk (fx RealBridge). Brug linket til turneringen på bridge.dk.'
-IKKE_FUNDET = 'Linket til aftenens regnskab kunne ikke findes. Åbn aftenen på resultater.bridge.dk, og sæt linket ind ovenfor.'
+HOLD = 'Holdkampen kunne ikke åbnes direkte. Åbn turneringen på resultater.bridge.dk, og sæt linket ind ovenfor.'
+IKKE_PAA_RESULTATER = 'Turneringen findes ikke på resultater.bridge.dk (fx RealBridge). Brug linket til turneringen på bridge.dk.'
+IKKE_FUNDET = 'Linket til turneringens regnskab kunne ikke findes. Åbn turneringen på resultater.bridge.dk, og sæt linket ind ovenfor.'
 SVARER_IKKE = 'bridge.dk svarer ikke lige nu'
 
 MAANEDER = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'maj': 5, 'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'okt': 10, 'nov': 11, 'dec': 12}

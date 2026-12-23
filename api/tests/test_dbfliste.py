@@ -82,3 +82,33 @@ def test_appens_testsvar_er_funktionens_svar():
     """src/test/data/dbf-liste.json er funktionens svar på den gemte side (som de andre testsvar i README)."""
     fil = DATA.parents[2] / 'src' / 'test' / 'data' / 'dbf-liste.json'
     assert json.loads(fil.read_text(encoding='utf-8')) == dbfliste.liste({'dbfnr': '1'}, hent=hent_siden())[1]
+
+
+def test_periode_giver_kun_månederne_og_det_aktuelle_handicap():
+    adresser = []
+    status, svar = dbfliste.liste({'dbfnr': '1', 'fra': '2026-11', 'til': '2026-11'}, hent=hent_siden(adresser))
+    assert status == 200
+    assert len(adresser) == 1  # stadig én hentning
+    assert svar['periode'] == {'fra': '2026-11', 'til': '2026-11'}
+    assert svar['handicap'] == '28,31'
+    assert svar['antal'] == len(svar['turneringer']) > 0
+    assert all(x['dato'][3:] == '11-2026' for x in svar['turneringer'])
+
+
+def test_periode_henter_også_rækker_efter_de_ti_første():
+    _, alle = dbfliste.liste({'dbfnr': '1', 'fra': '2000-01', 'til': '2099-12'}, hent=hent_siden())
+    assert alle['antal'] == len(alle['turneringer']) == len(dbfliste.laes_spillerside(SIDE, antal=None)) > 10
+
+
+def test_periode_uden_turneringer_giver_tom_liste():
+    status, svar = dbfliste.liste({'dbfnr': '1', 'fra': '2001-01', 'til': '2001-02'}, hent=hent_siden())
+    assert (status, svar['turneringer'], svar['antal']) == (200, [], 0)
+
+
+@pytest.mark.parametrize('periode', [{'fra': '2026-09'}, {'til': '2026-09'}, {'fra': '2026-10', 'til': '2026-09'},
+                                     {'fra': '2026-13', 'til': '2026-13'}, {'fra': 202609, 'til': 202609}])
+def test_ugyldig_periode_giver_400_uden_hentning(periode):
+    adresser = []
+    status, svar = dbfliste.liste({'dbfnr': '1', **periode}, hent=hent_siden(adresser))
+    assert (status, svar) == (400, {'fejl': dbfliste.UGYLDIG_PERIODE})
+    assert adresser == []

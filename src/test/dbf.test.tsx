@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { DbfOpslag } from '../skaerme/DbfOpslag';
 import { DBF_NOEGLE } from '../lager-dbf';
 import { falskFetch, krop, svar } from './hjaelp';
 
@@ -84,7 +85,7 @@ describe('DBf-opslag', () => {
     [404, { fejl: 'Nummeret findes ikke hos bridge.dk.' }, 'Nummeret findes ikke hos bridge.dk.'],
     [429, { fejl: 'For mange opslag lige nu. Prøv igen om lidt.' }, 'For mange opslag lige nu. Prøv igen om lidt.'],
     [502, { fejl: 'bridge.dk svarer ikke lige nu' }, 'bridge.dk svarer ikke lige nu'],
-    [404, null, 'Opslaget er ikke klar endnu. Linket til aftenen kan stadig sættes ind ovenfor.'],
+    [404, null, 'Opslaget er ikke klar endnu. Linket til resultatsiden kan stadig sættes ind.'],
     [500, null, 'Opslaget kunne ikke hentes lige nu. Prøv igen om lidt.'],
   ])('fejl %i vises som tekst', async (status, krop_, tekst) => {
     falskFetch(krop_ ? svar(status, krop_) : new Response('', { status }));
@@ -100,5 +101,53 @@ describe('DBf-opslag', () => {
     fireEvent.change(screen.getByLabelText('DBf-nummer'), { target: { value: '12345' } });
     fireEvent.click(screen.getByRole('button', { name: 'Find turneringer' }));
     expect((await screen.findByRole('alert')).textContent).toBe('Opslaget kunne ikke hentes lige nu. Prøv igen om lidt.');
+  });
+});
+
+describe('DBf-opslag: periode', () => {
+  beforeEach(() => vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 23) }));
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  async function søg(svarFraFunktionen: unknown, fra: string, til?: string) {
+    const f = falskFetch(svar(200, svarFraFunktionen));
+    render(<DbfOpslag periodeKlar />);
+    fireEvent.change(screen.getByLabelText('DBf-nummer'), { target: { value: '12345' } });
+    fireEvent.change(screen.getByLabelText('Fra måned'), { target: { value: fra } });
+    if (til) fireEvent.change(screen.getByLabelText('Til måned'), { target: { value: til } });
+    fireEvent.click(screen.getByRole('button', { name: 'Find turneringer' }));
+    return f;
+  }
+
+  it('periodevalget er skjult, så længe funktionen ikke er udrullet', () => {
+    render(<DbfOpslag periodeKlar={false} />);
+    expect(screen.queryByLabelText('Fra måned')).toBeNull();
+  });
+
+  it('en måned sendes som fra og til og står i overskriften', async () => {
+    const f = await søg({ ...LISTE, periode: { fra: '2026-09', til: '2026-09' }, antal: 2 }, '2026-09');
+    await screen.findByRole('heading', { name: 'Turneringer september 2026' });
+    expect(krop(f, 0)).toEqual({ dbfnr: '12345', fra: '2026-09', til: '2026-09' });
+  });
+
+  it('flere måneder og flere turneringer end vist', async () => {
+    const f = await søg({ ...LISTE, periode: { fra: '2026-09', til: '2026-11' }, antal: 130 }, '2026-09', '2026-11');
+    await screen.findByRole('heading', { name: 'Turneringer september 2026 til november 2026' });
+    expect(krop(f, 0)).toEqual({ dbfnr: '12345', fra: '2026-09', til: '2026-11' });
+    expect(screen.getByText('Viser de 2 seneste af 130 turneringer i perioden.')).toBeTruthy();
+  });
+
+  it('en tom periode siges med tekst', async () => {
+    await søg({ handicap: '28,31', turneringer: [], periode: { fra: '2026-01', til: '2026-01' }, antal: 0 }, '2026-01');
+    expect(await screen.findByText('Ingen turneringer i perioden.')).toBeTruthy();
+  });
+
+  it('en funktion uden periodevalg må ikke vise de seneste ti som perioden', async () => {
+    await søg(LISTE, '2026-09');
+    expect((await screen.findByRole('alert')).textContent).toBe('Periodevalget er ikke klar endnu. Uden periode vises de ti seneste.');
+    expect(screen.queryByText('Mandagspar')).toBeNull();
   });
 });

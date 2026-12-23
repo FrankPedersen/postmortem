@@ -66,7 +66,7 @@ describe('Start', () => {
     vis('#/');
     analysér(PAR_URL);
     expect(knap().disabled).toBe(true);
-    expect(tekst(await screen.findByRole('status'))).toBe('Regner aftenens spil …');
+    expect(tekst(await screen.findByRole('status'))).toBe('Regner turneringens spil …');
     expect(krop(f, 0)).toEqual({ url: PAR_URL, job: expect.stringMatching(/^[0-9a-f]{32}$/) });
     svarNu(svar(200, par()));
     expect(await screen.findByRole('heading', { level: 1, name: 'Klubsølv, 04.11.2026, aften, A-rækken' })).toBeTruthy();

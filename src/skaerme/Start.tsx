@@ -35,37 +35,40 @@ export function Start({ url: forrige, onSvar }: { url: string; onSvar: (url: str
           <p className="intro">{T.start.intro}</p>
         </div>
 
-        <form className="kort formular" onSubmit={send} noValidate>
-          <label className="eyebrow" htmlFor={felt}>
-            {T.start.label}
-          </label>
-          <input
-            id={felt}
-            type="url"
-            inputMode="url"
-            autoComplete="off"
-            spellCheck={false}
-            placeholder={T.start.pladsholder}
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            aria-describedby={hjaelp}
-            aria-invalid={fejl ? true : undefined}
-          />
-          <p className="hjaelp" id={hjaelp}>
-            {T.start.hjaelp}
-          </p>
-          {fejl && (
-            <p className="fejl" role="alert">
-              {fejl}
-            </p>
-          )}
-          <button className="primaer" type="submit" disabled={regner}>
-            {T.start.knap}
-          </button>
-          <Fremdrift aktiv={regner} tal={tal} />
-        </form>
-
-        <DbfOpslag onSvar={onSvar} />
+        <DbfOpslag onSvar={onSvar}>
+          <details className="kort linkvalg" open={forrige !== ''}>
+            <summary>{T.start.linkTitel}</summary>
+            <form className="formular linkform" onSubmit={send} noValidate>
+              <label className="eyebrow" htmlFor={felt}>
+                {T.start.label}
+              </label>
+              <input
+                id={felt}
+                type="url"
+                inputMode="url"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder={T.start.pladsholder}
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                aria-describedby={hjaelp}
+                aria-invalid={fejl ? true : undefined}
+              />
+              <p className="hjaelp" id={hjaelp}>
+                {T.start.hjaelp}
+              </p>
+              {fejl && (
+                <p className="fejl" role="alert">
+                  {fejl}
+                </p>
+              )}
+              <button className="primaer" type="submit" disabled={regner}>
+                {T.start.knap}
+              </button>
+              <Fremdrift aktiv={regner} tal={tal} />
+            </form>
+          </details>
+        </DbfOpslag>
 
         <section className="kort guide" aria-labelledby="h-guide">
           <div className="kort-hoved">

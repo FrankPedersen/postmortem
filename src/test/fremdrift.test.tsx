@@ -31,7 +31,7 @@ describe('Fremdrift', () => {
   it('følger funktionens tal, uden procent før det første, og stopper med at spørge bagefter', async () => {
     const { f, færdig } = start(svar(200, { trin: 'hent' }), svar(200, { trin: 'spil', spil: 16, af: 30 }));
     expect(værdi()).toBeNull();
-    expect(tekst(screen.getByRole('status'))).toBe('Regner aftenens spil …');
+    expect(tekst(screen.getByRole('status'))).toBe('Regner turneringens spil …');
     await sekund();
     expect(tekst(screen.getByRole('status'))).toBe('Henter spillene fra bridge.dk …');
     expect(værdi()).toBe('5');
