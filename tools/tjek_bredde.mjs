@@ -2,7 +2,7 @@
 // aftenens oversigt og analysevinduet for hvert spil i begge testsvar, og alle knapper og links har en trykflade på mindst
 // 44 × 44 px. Samme teknik som Forsidens tools/tjek_bredde.mjs: Chrome eller Edge uden vindue, styret over DevTools.
 //
-//   node tools/tjek_bredde.mjs                   tjekker ved 320, 390 og 1280 px (og at intet ligger oven i kompasset)
+//   node tools/tjek_bredde.mjs                   tjekker ved 320, 390, 768 og 1280 px (og at intet ligger oven i kompasset)
 //   node tools/tjek_bredde.mjs --billeder=mappe  gemmer også skærmbilleder af skærmene ved 390 og 1280 px, af
 //                                                oversigten for 16. november med ⓘ lukket og åben ved 320, 390 og 1280 px
 //                                                og af ⓘ åben ved holdturnering og i analysevinduet ved 390 og 1280 px
@@ -290,7 +290,7 @@ try {
     await kør('window.scrollTo(0, 0); true');
   };
 
-  for (const bredde of [320, 390, 1280]) {
+  for (const bredde of [320, 390, 768, 1280]) {
     await størrelse(bredde);
     await indlæs('#/');
     await kør(`sessionStorage.clear(); true`);
@@ -492,7 +492,7 @@ try {
       await billede(`${bredde}-452-spil-18.png`);
     }
     // SPEC-postmortem-1d-point.md: oversigten for 16. november med ⓘ lukket og åben.
-    for (const bredde of [320, 390, 1280]) {
+    for (const bredde of [320, 390, 768, 1280]) {
       await størrelse(bredde, 900);
       await gemSvar(PAR_3287, PAR_3287_URL);
       await indlæs('#/aften');

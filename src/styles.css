@@ -219,7 +219,7 @@ p {
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--sg-radius-sm);
   background: var(--footer-accent);
   color: var(--footer-bg);
   font-family: var(--font-display);
@@ -242,7 +242,7 @@ p {
 .site-footer {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--sg-space-md);
   margin-top: auto;
   padding: 18px 18px 14px;
   background: var(--footer-bg);
@@ -255,14 +255,14 @@ p {
 .site-footer-top {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .site-footer-about {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .site-footer-about p {
@@ -274,7 +274,7 @@ p {
 .site-footer .site-footer-name {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 16px;
@@ -287,7 +287,7 @@ p {
 .site-footer .site-footer-cta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: 44px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
@@ -309,17 +309,17 @@ p {
 .site-footer-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .site-footer-col {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
 }
 
 .site-footer-col h2 {
-  margin: 0 0 2px;
+  margin: 0 0 var(--sg-space-xxs);
   color: #9aa0a6;
   font-family: var(--font-sans);
   font-size: 11px;
@@ -332,7 +332,7 @@ p {
 .site-footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -348,14 +348,14 @@ p {
 }
 
 .site-footer-col a:hover {
-  color: #ffc48f;
+  color: var(--sg-primary-active);
   text-decoration-color: currentColor;
 }
 
 .site-footer .site-footer-legal {
   margin: 0;
   padding-top: 10px;
-  border-top: 1px solid #4a4a4a;
+  border-top: 1px solid var(--sg-body);
   color: #9aa0a6;
   font-size: 12px;
   line-height: 16px;
@@ -363,8 +363,8 @@ p {
 
 @media (min-width: 1000px) {
   .site-footer {
-    gap: 16px;
-    padding: 24px 28px 18px;
+    gap: var(--sg-space-lg);
+    padding: var(--sg-space-xl) 28px 18px;
   }
 
   .site-footer-top {
@@ -372,7 +372,7 @@ p {
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 20px 48px;
+    gap: 20px var(--sg-space-3xl);
   }
 
   .site-footer-about {
@@ -409,12 +409,12 @@ p {
 
   .site-footer-cols {
     display: flex;
-    gap: 48px;
+    gap: var(--sg-space-3xl);
   }
 
   .site-footer-col,
   .site-footer-col ul {
-    gap: 4px;
+    gap: var(--sg-space-xs);
   }
 
   .site-footer-col a {
@@ -423,7 +423,7 @@ p {
   }
 
   .site-footer .site-footer-legal {
-    padding-top: 12px;
+    padding-top: var(--sg-space-md);
   }
 
   .site-footer-legal-extra {
@@ -482,7 +482,7 @@ code {
   .site-footer {
     width: calc(100% - 32px);
     max-width: 1168px;
-    margin: 32px auto 24px;
+    margin: var(--sg-space-2xl) auto var(--sg-space-xl);
   }
 
   .site-footer-col,
@@ -508,8 +508,8 @@ code {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px 16px 0;
+  gap: var(--sg-space-lg);
+  padding: var(--sg-space-lg) var(--sg-space-lg) 0;
 }
 
 .side.bred {
@@ -557,9 +557,9 @@ h1:focus {
 .kort {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--sg-space-md);
   min-width: 0;
-  padding: 16px;
+  padding: var(--sg-space-lg);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: 0 1px 2px rgb(26 26 26 / 0.06);
@@ -570,11 +570,11 @@ h1:focus {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: var(--sg-space-xs) var(--sg-space-md);
 }
 
 .pille {
-  padding: 4px 12px;
+  padding: var(--sg-space-xs) var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
@@ -635,14 +635,14 @@ h1:focus {
 
 .sekundaer {
   min-height: 48px;
-  padding: 0 16px;
+  padding: 0 var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
 }
 
 .fejl {
-  padding: 10px 12px;
+  padding: 10px var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--fb-miss);
   color: var(--fb-miss-text);
@@ -713,7 +713,7 @@ h1:focus {
 .trin {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--sg-space-md);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -722,7 +722,7 @@ h1:focus {
 .trin li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--sg-space-md);
   font-size: 0.92rem;
 }
 
@@ -747,8 +747,8 @@ h1:focus {
 .eksempel {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
+  gap: var(--sg-space-xs);
+  padding: 10px var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
@@ -757,7 +757,7 @@ h1:focus {
   overflow: hidden;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--sg-radius-sm);
   background: var(--surface);
   color: var(--muted);
   font-size: 0.8rem;
@@ -773,14 +773,14 @@ h1:focus {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 0 4px;
+  padding: 0 var(--sg-space-xs);
   color: var(--muted);
   font-size: 0.88rem;
 }
 
 .lagring svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: var(--sg-space-xxs);
 }
 
 /* Valg af hold */
@@ -793,7 +793,7 @@ h1:focus {
 .valg-gitter {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .valg {
@@ -801,9 +801,9 @@ h1:focus {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   min-height: 56px;
-  padding: 8px 14px;
+  padding: var(--sg-space-sm) 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -855,14 +855,14 @@ h1:focus {
 .faktorer .del {
   grid-template-columns: minmax(0, 1fr) 52px;
   margin-top: -6px;
-  padding-left: 12px;
+  padding-left: var(--sg-space-md);
   color: var(--muted);
   font-size: 0.85rem;
 }
 
 .faktorer .i-alt {
   grid-template-columns: minmax(0, 1fr) 52px;
-  padding-top: 8px;
+  padding-top: var(--sg-space-sm);
   border-top: 1px solid var(--line);
   font-weight: 600;
 }
@@ -936,8 +936,8 @@ h1:focus {
 .forbedring {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
+  gap: var(--sg-space-xs);
+  padding: 10px var(--sg-space-md);
   border: 2px solid var(--accent-line);
   border-radius: var(--radius-12);
   background: var(--accent-soft);
@@ -957,12 +957,12 @@ h1:focus {
 .filtre {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .filter {
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -1009,7 +1009,7 @@ h1:focus {
 .spil-midte {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   min-width: 0;
 }
 
@@ -1025,7 +1025,7 @@ h1:focus {
 }
 
 .maerke {
-  padding: 2px 8px;
+  padding: var(--sg-space-xxs) var(--sg-space-sm);
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1074,7 +1074,7 @@ h1:focus {
 .titel-med-info {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   min-width: 0;
 }
 
@@ -1111,9 +1111,9 @@ h1:focus {
 }
 
 .info-tekst {
-  padding: 10px 12px;
+  padding: 10px var(--sg-space-md);
   border-left: 3px solid var(--ink);
-  border-radius: 12px;
+  border-radius: var(--sg-radius-md);
   background: var(--surface-2);
   color: var(--text);
   font-size: 0.92rem;
@@ -1126,12 +1126,12 @@ h1:focus {
 }
 
 .info-tekst ul {
-  margin: 8px 0;
+  margin: var(--sg-space-sm) 0;
   padding-left: 20px;
 }
 
 .info-tekst li + li {
-  margin-top: 4px;
+  margin-top: var(--sg-space-xs);
 }
 
 /* Analysevinduet */
@@ -1147,7 +1147,7 @@ h1:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   min-width: 0;
   text-align: center;
 }
@@ -1172,18 +1172,18 @@ h1:focus {
 .spil-gitter {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--sg-space-lg);
 }
 
 .spil-hoejre {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--sg-space-lg);
   min-width: 0;
 }
 
 .bord-kort {
-  padding: 16px 12px;
+  padding: var(--sg-space-lg) var(--sg-space-md);
 }
 
 /*
@@ -1198,14 +1198,14 @@ h1:focus {
     'vest midte oest'
     'syd syd syd';
   align-items: center;
-  gap: 8px 6px;
+  gap: var(--sg-space-sm) 6px;
   margin: 0;
 }
 
 .haand {
   display: grid;
   justify-items: center;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   min-width: 0;
 }
 
@@ -1213,7 +1213,7 @@ h1:focus {
 .haand-kort {
   display: grid;
   justify-items: start;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   min-width: 0;
   max-width: 100%;
 }
@@ -1271,7 +1271,7 @@ h1:focus {
 }
 
 .kompas {
-  gap: 4px;
+  gap: var(--sg-space-xs);
 }
 
 .kompas-note {
@@ -1285,7 +1285,7 @@ h1:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   font-size: 0.75rem;
   text-align: center;
 }
@@ -1334,7 +1334,7 @@ h1:focus {
   }
 
   .bridgebord {
-    gap: 8px;
+    gap: var(--sg-space-sm);
   }
 }
 
@@ -1352,7 +1352,7 @@ h1:focus {
 .fliser {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--sg-space-sm);
   text-align: center;
 }
 
@@ -1360,7 +1360,7 @@ h1:focus {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 8px 4px;
+  padding: var(--sg-space-sm) var(--sg-space-xs);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
@@ -1386,8 +1386,8 @@ h1:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 10px;
-  padding: 0 4px;
+  gap: var(--sg-space-xs) 10px;
+  padding: 0 var(--sg-space-xs);
   font-size: 0.92rem;
 }
 
@@ -1399,14 +1399,14 @@ h1:focus {
 .felt {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   font-size: 0.88rem;
 }
 
 .felt ul {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1415,8 +1415,8 @@ h1:focus {
 .felt li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 48px;
-  gap: 8px;
-  padding: 3px 8px;
+  gap: var(--sg-space-sm);
+  padding: 3px var(--sg-space-sm);
   border-radius: 6px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1450,7 +1450,7 @@ h1:focus {
 }
 
 .dd td {
-  padding: 4px 0;
+  padding: var(--sg-space-xs) 0;
   border-radius: 4px;
   background: var(--surface-2);
 }
@@ -1468,7 +1468,7 @@ h1:focus {
 .dd-tal {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: var(--sg-space-sm);
   font-size: 0.88rem;
 }
 
@@ -1508,7 +1508,7 @@ h1:focus {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr) 44px;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .spil-faktorer .navn {
@@ -1526,13 +1526,13 @@ h1:focus {
 }
 
 .fod-note {
-  padding: 0 4px;
+  padding: 0 var(--sg-space-xs);
 }
 
 /* Fra 1000 px: bordet til venstre og resten til højre, som Farvebehandling – Analyse. */
 @media (min-width: 1000px) {
   .side {
-    padding-top: 24px;
+    padding-top: var(--sg-space-xl);
   }
 
   .spil-hoved {
@@ -1549,7 +1549,7 @@ h1:focus {
   .bord-kort {
     position: sticky;
     top: 16px;
-    padding: 24px;
+    padding: var(--sg-space-xl);
   }
 
   .kompas {
@@ -1561,7 +1561,7 @@ h1:focus {
 /* Vindue 1b, del B: teknikkerne, raadene og stillingen ved skvis- og indspilsstikket (SPEC-postmortem-1b-maerker.md). */
 
 .teknik-maerke {
-  padding: 2px 8px;
+  padding: var(--sg-space-xxs) var(--sg-space-sm);
   border-radius: var(--radius-pill);
   background: var(--fb-hit);
   color: var(--fb-hit-text);
@@ -1570,13 +1570,13 @@ h1:focus {
 }
 
 .kort-hoved .teknik-maerke {
-  padding: 4px 10px;
+  padding: var(--sg-space-xs) 10px;
 }
 
 .teknik-tal-liste {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1586,16 +1586,16 @@ h1:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: 48px;
-  padding: 0 12px;
+  padding: 0 var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   font-size: 0.92rem;
 }
 
 .teknik-tal-liste .antal {
-  padding: 2px 10px;
+  padding: var(--sg-space-xxs) 10px;
   border-radius: var(--radius-pill);
   background: var(--fb-hit);
   color: var(--fb-hit-text);
@@ -1632,7 +1632,7 @@ h1:focus {
 .punkter {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0 0 0 20px;
   font-size: 0.92rem;
@@ -1658,7 +1658,7 @@ h1:focus {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  padding: 12px;
+  padding: var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-16);
 }
@@ -1670,8 +1670,8 @@ h1:focus {
 .spot {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
+  gap: var(--sg-space-xxs);
+  padding: 10px var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
@@ -1705,9 +1705,9 @@ h1:focus {
 .raad-linje {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   min-width: 0;
-  padding-top: 4px;
+  padding-top: var(--sg-space-xs);
 }
 
 .raad-tekst {
@@ -1731,7 +1731,7 @@ h1:focus {
 }
 
 .raad-tag {
-  padding: 1px 8px;
+  padding: 1px var(--sg-space-sm);
   border-radius: var(--radius-pill);
   background: var(--fb-hit);
   color: var(--fb-hit-text);
@@ -1743,7 +1743,7 @@ h1:focus {
 .ordbog-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .ordbog-links a {
@@ -1752,7 +1752,7 @@ h1:focus {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -1768,16 +1768,16 @@ h1:focus {
 }
 
 .raad-mangler {
-  padding: 0 4px;
+  padding: 0 var(--sg-space-xs);
 }
 
 /* Stillingen ved stikket: et lille bord med de kort, der er tilbage. */
 .stilling {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
-  padding: 10px 8px;
+  padding: 10px var(--sg-space-sm);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
@@ -1870,7 +1870,7 @@ h1:focus {
 /* Den, der spiller ud til stikket. */
 .stilling-plads.inde {
   background: var(--accent);
-  color: #1a1a1a;
+  color: var(--sg-ink);
 }
 
 .stilling-plads-N {
@@ -1915,7 +1915,7 @@ h1:focus {
 .del-knapper {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .del-knap {
@@ -1924,7 +1924,7 @@ h1:focus {
   justify-content: center;
   gap: 6px;
   min-height: 48px;
-  padding: 0 8px;
+  padding: 0 var(--sg-space-sm);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -1948,7 +1948,7 @@ h1:focus {
 .udskriv-valg {
   margin: 0;
   border: 0;
-  gap: 4px;
+  gap: var(--sg-space-xs);
 }
 
 .udskriv-valg legend {
@@ -1984,7 +1984,7 @@ h1:focus {
 .vaerd-liste {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2015,7 +2015,7 @@ h1:focus {
 .vaerd-midte {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   min-width: 0;
 }
 
@@ -2027,11 +2027,11 @@ h1:focus {
 .vaerd-maerker {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--sg-space-xs);
 }
 
 .vaerd-maerke {
-  padding: 2px 8px;
+  padding: var(--sg-space-xxs) var(--sg-space-sm);
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 600;
@@ -2111,7 +2111,7 @@ h1:focus {
 
 .vaerd-forklaring,
 .melde-fold {
-  padding: 0 12px;
+  padding: 0 var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
@@ -2129,7 +2129,7 @@ h1:focus {
 .vaerd-forklaring ul {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   margin: 0 0 10px;
   padding-left: 18px;
   font-size: 0.85rem;
@@ -2144,7 +2144,7 @@ h1:focus {
 .status-felter {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2154,7 +2154,7 @@ h1:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   min-width: 0;
   padding: 10px 6px;
   border-radius: var(--radius-12);
@@ -2205,7 +2205,7 @@ h1:focus {
 .melde-folder {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .melde-fold.med-spoerg {
@@ -2218,14 +2218,14 @@ h1:focus {
 }
 
 .melde-fold .spoerg-titel {
-  margin-top: 4px;
+  margin-top: var(--sg-space-xs);
   font-weight: 600;
 }
 
 .spoerg {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   margin: 0 0 10px;
   padding-left: 18px;
   font-size: 0.9rem;
@@ -2234,7 +2234,7 @@ h1:focus {
 .melde-linjer {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   margin: 0;
   padding-top: 10px;
   border-top: 1px solid var(--line);
@@ -2244,7 +2244,7 @@ h1:focus {
 .melde-linjer > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 10px;
+  gap: var(--sg-space-xs) 10px;
 }
 
 .melde-linjer > div.bred {
@@ -2266,7 +2266,7 @@ h1:focus {
 .mail-knapper {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .mail-knapper .primaer,
@@ -2274,7 +2274,7 @@ h1:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: 52px;
   color: var(--text);
   font-weight: 600;
@@ -2297,7 +2297,7 @@ h1:focus {
 
 .mail-tekst {
   margin: 0;
-  padding: 12px;
+  padding: var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--bg);
   font-family: ui-monospace, Consolas, monospace;
@@ -2345,7 +2345,7 @@ h1:focus {
   }
 
   .udskrift .roed {
-    color: #c62828;
+    color: var(--suit-red);
   }
 
   .udskrift-side {
@@ -2432,7 +2432,7 @@ h1:focus {
   .udskrift-maerke {
     padding: 0.3mm 2.5mm;
     border: 0.3mm solid #000000;
-    border-radius: 9999px;
+    border-radius: var(--sg-radius-pill);
     font-size: 9pt;
     font-weight: 600;
   }
@@ -2649,7 +2649,7 @@ h1:focus {
 .notat-liste {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2664,10 +2664,10 @@ h1:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 10px;
+  gap: var(--sg-space-xs) 10px;
   width: 100%;
   min-height: 48px;
-  padding: 10px 12px;
+  padding: 10px var(--sg-space-md);
   border: 0;
   background: none;
   color: var(--text);
@@ -2694,20 +2694,20 @@ h1:focus {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 0 12px 12px;
+  padding: 0 var(--sg-space-md) var(--sg-space-md);
 }
 
 .notat-radioer {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .notat-radioer legend {
-  margin-bottom: 4px;
+  margin-bottom: var(--sg-space-xs);
   font-weight: 600;
 }
 
@@ -2729,7 +2729,7 @@ h1:focus {
 .notat-aarsager {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 4px 12px;
+  gap: var(--sg-space-xs) var(--sg-space-md);
 }
 
 .notat-aarsager legend {
@@ -2744,13 +2744,13 @@ h1:focus {
 .notat-felt {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sg-space-xs);
 }
 
 .notat-felt textarea {
   width: 100%;
   min-height: 64px;
-  padding: 8px 10px;
+  padding: var(--sg-space-sm) 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   font: inherit;
@@ -2783,7 +2783,7 @@ h1:focus {
 }
 
 .notat-tjek ul {
-  margin: 4px 0 8px;
+  margin: var(--sg-space-xs) 0 var(--sg-space-sm);
   padding-left: 1.2rem;
 }
 
@@ -2799,7 +2799,7 @@ h1:focus {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 16px;
+  padding: 0 var(--sg-space-lg);
   text-decoration: none;
 }
 
@@ -2834,7 +2834,7 @@ h1:focus {
 .aftener-liste {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding-left: 1.2rem;
 }
@@ -2855,7 +2855,7 @@ h1:focus {
 
 .laering-2x2 th,
 .laering-2x2 td {
-  padding: 8px 14px;
+  padding: var(--sg-space-sm) 14px;
   border: 1px solid var(--line);
   text-align: center;
 }
@@ -2864,7 +2864,7 @@ h1:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: 6px var(--sg-space-md);
 }
 
 @media print {
@@ -2896,13 +2896,13 @@ h1:focus {
 .udv-filtre {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .chips button {
@@ -2926,7 +2926,7 @@ h1:focus {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
 }
 
 .kurve-hoved {
@@ -2934,7 +2934,7 @@ h1:focus {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 8px;
+  gap: var(--sg-space-xs) var(--sg-space-sm);
 }
 
 .kurve svg {
@@ -2945,7 +2945,7 @@ h1:focus {
 .traening-liste {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2954,20 +2954,20 @@ h1:focus {
 .soejler li {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
-  gap: 8px;
+  gap: var(--sg-space-sm);
   align-items: center;
   font-size: 0.85rem;
 }
 
 .soejle {
   display: flex;
-  border: 1px solid #1a1a1a;
+  border: 1px solid var(--sg-ink);
   border-right: 0;
 }
 
 .soejle span {
   padding: 6px 0;
-  border-right: 1px solid #1a1a1a;
+  border-right: 1px solid var(--sg-ink);
   text-align: center;
   font-size: 0.8rem;
   font-weight: 600;
@@ -2976,7 +2976,7 @@ h1:focus {
 .soejle-forklaring {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 6px var(--sg-space-md);
   font-size: 0.78rem;
 }
 
@@ -2984,8 +2984,8 @@ h1:focus {
   display: inline-block;
   width: 14px;
   height: 14px;
-  margin-right: 4px;
-  border: 1px solid #1a1a1a;
+  margin-right: var(--sg-space-xs);
+  border: 1px solid var(--sg-ink);
   vertical-align: -2px;
 }
 
@@ -2994,7 +2994,7 @@ h1:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .traening-form {
@@ -3016,7 +3016,7 @@ h1:focus {
 .traening-knapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .traening-knapper button {
@@ -3027,9 +3027,9 @@ h1:focus {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 12px;
-  border-radius: 16px;
-  background: var(--bg, #f2f3f4);
+  padding: var(--sg-space-md);
+  border-radius: var(--sg-radius-lg);
+  background: var(--bg, var(--sg-canvas-soft));
 }
 
 .foer-efter table {
@@ -3039,7 +3039,7 @@ h1:focus {
 
 .foer-efter th,
 .foer-efter td {
-  padding: 4px 8px;
+  padding: var(--sg-space-xs) var(--sg-space-sm);
   text-align: left;
 }
 
@@ -3054,7 +3054,7 @@ h1:focus {
 
 .foer-efter th,
 .foer-efter td {
-  padding: 4px 4px;
+  padding: var(--sg-space-xs) var(--sg-space-xs);
   font-size: 0.8rem;
   overflow-wrap: anywhere;
   hyphens: auto;
@@ -3071,7 +3071,7 @@ h1:focus {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--sg-space-lg);
   text-decoration: none;
   box-sizing: border-box;
 }
@@ -3080,7 +3080,7 @@ h1:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 .kfk-midte {
   display: grid;
@@ -3090,8 +3090,8 @@ h1:focus {
   justify-items: center;
   align-items: center;
   background: #fff;
-  border-radius: 24px;
-  padding: 12px;
+  border-radius: var(--sg-radius-xl);
+  padding: var(--sg-space-md);
 }
 .kfk-plads {
   min-width: 56px;
@@ -3112,13 +3112,13 @@ h1:focus {
 .kfk-stiknr {
   grid-area: t;
   font-size: 0.78rem;
-  color: #4a4a4a;
+  color: var(--sg-body);
   text-align: center;
 }
 .kfk-bord {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 @media (min-width: 600px) {
   .kfk-bord {
@@ -3132,12 +3132,12 @@ h1:focus {
 .kfk-haand {
   background: #fff;
   border: 1px solid #c8ccd2;
-  border-radius: 16px;
-  padding: 10px 12px;
+  border-radius: var(--sg-radius-lg);
+  padding: 10px var(--sg-space-md);
   min-width: 0;
 }
 .kfk-haand.i-tur {
-  border: 2px solid #1a1a1a;
+  border: 2px solid var(--sg-ink);
 }
 .kfk-farve {
   display: flex;
@@ -3152,7 +3152,7 @@ h1:focus {
 .kfk-lille {
   min-width: 18px;
   font-weight: 600;
-  color: #4a4a4a;
+  color: var(--sg-body);
   font-variant-numeric: tabular-nums;
 }
 .kfk-kort {
@@ -3160,11 +3160,11 @@ h1:focus {
   min-height: 44px;
   box-sizing: border-box;
   border-radius: 10px;
-  border: 2px solid #1a1a1a;
+  border: 2px solid var(--sg-ink);
   background: #fff;
   font: inherit;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--sg-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3172,7 +3172,7 @@ h1:focus {
 }
 .kfk-kort.daempet {
   border: 1px dashed #c8ccd2;
-  background: #f2f3f4;
+  background: var(--sg-canvas-soft);
   color: #8a8f98;
   font-weight: 600;
   cursor: default;
@@ -3186,27 +3186,27 @@ h1:focus {
 .kfk-knapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 .kfk-sum,
 .kfk-faktorer {
   width: 100%;
   border-collapse: collapse;
-  background: #f2f3f4;
-  border-radius: 16px;
+  background: var(--sg-canvas-soft);
+  border-radius: var(--sg-radius-lg);
   font-variant-numeric: tabular-nums;
 }
 .kfk-sum caption {
   text-align: left;
   font-weight: 600;
   font-size: 0.85rem;
-  padding: 10px 12px 0;
+  padding: 10px var(--sg-space-md) 0;
 }
 .kfk-sum th,
 .kfk-sum td,
 .kfk-faktorer th,
 .kfk-faktorer td {
-  padding: 4px 12px;
+  padding: var(--sg-space-xs) var(--sg-space-md);
   font-weight: 400;
   text-align: left;
 }
@@ -3233,12 +3233,12 @@ h1:focus {
   border-top: 1px solid #e6e8eb;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
 }
 .udskrift-kfk table {
   border-collapse: collapse;
   font-size: 0.85em;
-  margin-top: 2px;
+  margin-top: var(--sg-space-xxs);
 }
 .udskrift-kfk th,
 .udskrift-kfk td {
@@ -3283,13 +3283,13 @@ h1:focus {
 .linkform {
   display: flex;
   flex-direction: column;
-  padding-top: 8px;
+  padding-top: var(--sg-space-sm);
 }
 
 .linkvalg summary {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: var(--touch-min);
   font-weight: 600;
   cursor: pointer;
@@ -3330,7 +3330,7 @@ h1:focus {
 }
 
 .dbf-tabel th {
-  padding: 8px;
+  padding: var(--sg-space-sm);
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.8rem;
@@ -3338,7 +3338,7 @@ h1:focus {
 }
 
 .dbf-tabel td {
-  padding: 10px 8px;
+  padding: 10px var(--sg-space-sm);
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
 }
@@ -3370,8 +3370,8 @@ h1:focus {
 .dbf-tabel tr {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px 12px;
-  padding: 12px 0;
+  gap: var(--sg-space-xxs) var(--sg-space-md);
+  padding: var(--sg-space-md) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -3418,7 +3418,7 @@ h1:focus {
 .dbf-tabel td.hand {
   grid-column: 1 / -1;
   grid-row: 4;
-  padding-top: 8px;
+  padding-top: var(--sg-space-sm);
 }
 
 .dbf-tabel td.hand .lille {
@@ -3429,7 +3429,7 @@ h1:focus {
 .dbf-tabel td.hand {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .klubvalg {
@@ -3441,7 +3441,7 @@ h1:focus {
 .klubvalg select {
   width: 100%;
   height: 48px;
-  padding: 0 12px;
+  padding: 0 var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -3466,7 +3466,7 @@ h1:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .udspil-haand {
@@ -3479,9 +3479,9 @@ h1:focus {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 4px 12px;
+  gap: var(--sg-space-xs) var(--sg-space-md);
   min-height: 44px;
-  padding: 8px 12px;
+  padding: var(--sg-space-sm) var(--sg-space-md);
   cursor: pointer;
 }
 
@@ -3494,11 +3494,11 @@ h1:focus {
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .udspil-felter {
-  padding: 0 12px 12px;
+  padding: 0 var(--sg-space-md) var(--sg-space-md);
 }
 
 .udspil-felter .raekke {
@@ -3519,7 +3519,7 @@ h1:focus {
 
 .udspil-dom {
   align-self: flex-start;
-  padding: 4px 14px;
+  padding: var(--sg-space-xs) 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   font-weight: 700;
@@ -3538,7 +3538,7 @@ h1:focus {
 
 .udspil-tabel th,
 .udspil-tabel td {
-  padding: 8px 6px;
+  padding: var(--sg-space-sm) 6px;
   border-bottom: 1px solid var(--line);
   text-align: right;
   font-weight: 400;
@@ -3579,10 +3579,10 @@ h1:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   width: 100%;
   min-height: 44px;
-  padding: 8px 0;
+  padding: var(--sg-space-sm) 0;
   border: 0;
   background: none;
   font: inherit;
@@ -3592,7 +3592,7 @@ h1:focus {
 }
 
 .kd-stilling {
-  margin-bottom: 12px;
+  margin-bottom: var(--sg-space-md);
 }
 
 /* Bevægelse (docs/DESIGN.md, "Bevægelse"). Keyframes står i tokens.css. */
@@ -3619,7 +3619,7 @@ h1:focus {
     opacity: 0;
     animation: kb-saml 0.8s ease-in forwards;
   }
-  .kb-stik span { background: #fff; color: #1a1a1a; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+  .kb-stik span { background: #fff; color: var(--sg-ink); border-radius: 6px; padding: var(--sg-space-xxs) 6px; white-space: nowrap; }
   .kb-stik-N { grid-area: n; }
   .kb-stik-S { grid-area: s; }
   .kb-stik-W { grid-area: w; }
