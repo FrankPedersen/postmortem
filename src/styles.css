@@ -235,19 +235,19 @@ p {
 }
 
 /*
- * Sidefoden (SPEC-sidefod.md): ens med forsidens kompakte sidefod, med målene fra SPEC-ny-forside.md, Afklaret. Under
- * 1000 px står logo og knappen på én række; fra 1000 px står logo, linje og knap til venstre og kolonnerne til højre.
+ * Sidefoden er ens på alle sider (kilden er assets/footer.js i Forside) med afstande fra skalaen i docs/DESIGN.md. Under
+ * 1000 px er de fire grupper foldet sammen (ui/fold.ts); fra 1000 px står de åbne som kolonner til højre.
  * Farverne er forsidens og ens i lys og mørk tilstand.
  */
 .site-footer {
   display: flex;
   flex-direction: column;
-  gap: var(--sg-space-md);
+  gap: var(--sg-space-lg);
   margin-top: auto;
-  padding: 18px 18px 14px;
+  padding: var(--sg-space-lg);
   background: var(--footer-bg);
   color: var(--footer-text);
-  border-radius: 20px;
+  border-radius: var(--sg-radius-xl);
   font-size: 14px;
   line-height: 20px;
 }
@@ -255,26 +255,22 @@ p {
 .site-footer-top {
   display: flex;
   flex-direction: column;
-  gap: var(--sg-space-md);
+  gap: var(--sg-space-lg);
 }
 
 .site-footer-about {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sg-space-md);
-}
-
-.site-footer-about p {
-  display: none;
-  margin: 0;
-  color: #c9cdd2;
+  gap: var(--sg-space-sm) var(--sg-space-md);
 }
 
 .site-footer .site-footer-name {
   display: inline-flex;
   align-items: center;
   gap: var(--sg-space-sm);
+  min-height: 44px;
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 16px;
@@ -284,63 +280,92 @@ p {
   text-decoration: none;
 }
 
+.site-footer .kb-logo {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
 .site-footer .site-footer-cta {
   display: inline-flex;
   align-items: center;
-  gap: var(--sg-space-sm);
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 var(--sg-space-md);
   border-radius: var(--radius-pill);
   background: var(--footer-accent);
   color: var(--footer-bg);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-footer .site-footer-cta:hover {
   background: #ffb46e;
 }
 
-.site-footer-arrow {
-  display: none;
-}
-
 .site-footer-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sg-space-md);
+  display: flex;
+  flex-direction: column;
 }
 
 .site-footer-col {
+  border-top: 1px solid var(--sg-body);
+}
+
+.site-footer-col summary {
   display: flex;
-  flex-direction: column;
-  gap: var(--sg-space-xxs);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-footer-col summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-footer-col summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: var(--sg-space-xs);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.site-footer-col details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.site-footer-col summary:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 2px;
 }
 
 .site-footer-col h2 {
-  margin: 0 0 var(--sg-space-xxs);
-  color: #9aa0a6;
+  margin: 0;
+  color: var(--footer-text);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 16px;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  line-height: 24px;
+  text-transform: none;
 }
 
 .site-footer-col ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sg-space-xxs);
   margin: 0;
-  padding: 0;
+  padding: 0 0 var(--sg-space-sm);
   list-style: none;
 }
 
 .site-footer-col a {
-  display: block;
-  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: #ffffff;
   text-decoration: underline;
   text-decoration-color: rgb(255 255 255 / 0.35);
@@ -354,17 +379,17 @@ p {
 
 .site-footer .site-footer-legal {
   margin: 0;
-  padding-top: 10px;
+  padding-top: var(--sg-space-lg);
   border-top: 1px solid var(--sg-body);
-  color: #9aa0a6;
+  color: #c9cdd2;
   font-size: 12px;
   line-height: 16px;
 }
 
 @media (min-width: 1000px) {
   .site-footer {
-    gap: var(--sg-space-lg);
-    padding: var(--sg-space-xl) 28px 18px;
+    gap: var(--sg-space-xl);
+    padding: var(--sg-space-xl);
   }
 
   .site-footer-top {
@@ -372,62 +397,56 @@ p {
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 20px var(--sg-space-3xl);
+    gap: var(--sg-space-xl);
   }
 
   .site-footer-about {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 10px;
-    max-width: 320px;
-  }
-
-  .site-footer-about p {
-    display: block;
+    gap: var(--sg-space-md);
   }
 
   .site-footer .site-footer-name {
-    gap: 10px;
     font-size: 18px;
   }
 
-  .site-footer .kb-logo {
-    width: 32px;
-    height: 32px;
-    font-size: 12px;
-  }
-
   .site-footer .site-footer-cta {
-    min-height: 36px;
-    font-size: 14px;
-  }
-
-  .site-footer-arrow {
-    display: inline;
+    padding: 0 var(--sg-space-lg);
   }
 
   .site-footer-cols {
-    display: flex;
-    gap: var(--sg-space-3xl);
+    flex-flow: row wrap;
+    gap: var(--sg-space-xl) var(--sg-space-2xl);
   }
 
-  .site-footer-col,
+  .site-footer-col {
+    border-top: 0;
+  }
+
+  .site-footer-col summary {
+    display: block;
+    min-height: 0;
+    margin-bottom: var(--sg-space-xs);
+    pointer-events: none;
+  }
+
+  .site-footer-col summary::after {
+    content: none;
+  }
+
+  .site-footer-col h2 {
+    color: #c9cdd2;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
   .site-footer-col ul {
-    gap: var(--sg-space-xs);
-  }
-
-  .site-footer-col a {
-    display: inline;
     padding: 0;
   }
 
-  .site-footer .site-footer-legal {
-    padding-top: var(--sg-space-md);
-  }
-
-  .site-footer-legal-extra {
-    display: none;
+  .site-footer-col a {
+    min-height: 28px;
   }
 }
 
@@ -458,24 +477,9 @@ code {
   color: var(--suit-red);
 }
 
-/* Sidefoden: links med 44 px trykflade (SPEC-postmortem-1c-app.md: alle knapper og links). */
+/* Sidefodens plads på siden. */
 .site-footer {
   margin: 24px 16px calc(16px + env(safe-area-inset-bottom));
-}
-
-.site-footer-col ul {
-  gap: 0;
-}
-
-.site-footer-col a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-}
-
-.site-footer .site-footer-name {
-  min-height: 44px;
 }
 
 @media (min-width: 1000px) {
@@ -483,20 +487,6 @@ code {
     width: calc(100% - 32px);
     max-width: 1168px;
     margin: var(--sg-space-2xl) auto var(--sg-space-xl);
-  }
-
-  .site-footer-col,
-  .site-footer-col ul {
-    gap: 0;
-  }
-
-  .site-footer-col a {
-    display: flex;
-    min-height: 44px;
-  }
-
-  .site-footer .site-footer-cta {
-    min-height: 44px;
   }
 }
 

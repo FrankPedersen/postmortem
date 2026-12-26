@@ -962,14 +962,15 @@ export const T = {
   maaneder: ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'],
 
   sidefod: {
-    om: 'Gratis bridgetræning i browseren. Lavet af Frank Pedersen.',
     kontakt: 'Om mig og kontakt',
-    traenere: 'Trænere',
     opslag: 'Analyse og opslag',
     // Den fælles liste, som topbjælken og de andre sider har (src/topbjaelke.json).
-    traenerLinks: topbjaelke.traenere.map((p) => ({ href: p.href, titel: p.navn.da })),
+    omraader: topbjaelke.omraader.map((o) => ({
+      id: o.id,
+      titel: o.navn.da,
+      links: topbjaelke.traenere.filter((p) => p.omraade === o.id).map((p) => ({ href: p.href, titel: p.navn.da })),
+    })),
     opslagLinks: topbjaelke.opslag.map((p) => ({ href: p.href, titel: p.navn.da })),
-    legal: '© 2026 Frank Pedersen',
-    legalEkstra: ' · Gratis bridgetræning i browseren',
+    legal: '© 2026 Frank Pedersen. Alle rettigheder forbeholdes',
   },
 };
