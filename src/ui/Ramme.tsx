@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState, type FocusEvent, type ReactNode 
 import { createPortal } from 'react-dom';
 import { T } from '../tekster';
 import DATA from '../topbjaelke.json';
+import { useFold } from './fold';
 import '../topbjaelke.css';
 
 type Gruppe = 'traenere' | 'opslag';
@@ -294,43 +295,44 @@ export function TopBar({ foraelder, side }: { foraelder?: Foraelder; side?: stri
  * links er absolutte stier på www.kontraktbridge.dk.
  */
 export function Sidefod() {
+  const fod = useFold<HTMLElement>();
   const kolonne = (id: string, overskrift: string, links: { href: string; titel: string }[]) => (
-    <nav className="site-footer-col" aria-labelledby={id}>
-      <h2 id={id}>{overskrift}</h2>
-      <ul>
-        {links.map((l) => (
-          <li key={l.href}>
-            <a href={l.href}>{l.titel}</a>
-          </li>
-        ))}
-      </ul>
+    <nav className="site-footer-col" aria-labelledby={id} key={id}>
+      <details open>
+        <summary>
+          <h2 id={id}>{overskrift}</h2>
+        </summary>
+        <ul>
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href}>{l.titel}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </nav>
   );
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" ref={fod}>
       <div className="site-footer-top">
         {/* "Om mig og kontakt" brydes ikke: på en smal telefon står knappen på sin egen linje. */}
-        <div className="site-footer-about" style={{ flexWrap: 'wrap' }}>
+        <div className="site-footer-about">
           <a className="site-footer-name" href="https://www.kontraktbridge.dk/">
             <span className="kb-logo" aria-hidden="true">
               7NT
             </span>
             {T.brand}
           </a>
-          <p>{T.sidefod.om}</p>
-          <a className="site-footer-cta" href="/om-mig/" style={{ whiteSpace: 'nowrap' }}>
-            {T.sidefod.kontakt} <span className="site-footer-arrow" aria-hidden="true">→</span>
+          <a className="site-footer-cta" href="/om-mig/">
+            {T.sidefod.kontakt}
           </a>
         </div>
         <div className="site-footer-cols">
-          {kolonne('sidefod-traenere', T.sidefod.traenere, T.sidefod.traenerLinks)}
+          {T.sidefod.omraader.map((o) => kolonne(`sidefod-${o.id}`, o.titel, o.links))}
           {kolonne('sidefod-opslag', T.sidefod.opslag, T.sidefod.opslagLinks)}
         </div>
       </div>
-      <p className="site-footer-legal">
-        {T.sidefod.legal}
-        <span className="site-footer-legal-extra">{T.sidefod.legalEkstra}</span>
-      </p>
+      <p className="site-footer-legal">{T.sidefod.legal}</p>
     </footer>
   );
 }
