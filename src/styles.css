@@ -604,9 +604,10 @@ h1:focus {
 }
 
 .primaer {
-  min-height: 56px;
+  min-height: 48px;
+  padding: var(--sg-space-sm) var(--sg-space-xl);
   border: 0;
-  border-radius: var(--radius-12);
+  border-radius: var(--radius);
   background: var(--accent);
   color: var(--accent-text);
   font-size: var(--type-button);
@@ -627,7 +628,7 @@ h1:focus {
   min-height: 48px;
   padding: 0 var(--sg-space-lg);
   border: 1px solid var(--line);
-  border-radius: var(--radius-12);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -1744,7 +1745,7 @@ h1:focus {
   min-height: 44px;
   padding: 0 var(--sg-space-md);
   border: 1px solid var(--line);
-  border-radius: var(--radius-12);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 0.88rem;
@@ -1916,7 +1917,7 @@ h1:focus {
   min-height: 48px;
   padding: 0 var(--sg-space-sm);
   border: 1px solid var(--line);
-  border-radius: var(--radius-12);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 0.88rem;
