@@ -1,1 +1,13 @@
-{"mappe":"dist","moerk":true,"testsvar":"src/test/data"}
+{
+  "mappe": "dist",
+  "moerk": true,
+  "testsvar": "src/test/data",
+  "api": {"/api/kortdom": {"fil": "src/test/data/dom-452.json", "noegle": "1"}, "/api/udspil": {"fil": "tools/maal-udspil.json"}},
+  "tilstande": [
+    {"navn": "Kort for kort", "sti": "?testsvar=par-452#/kort/1", "klik": [{"vent": ".kfk-kort"}]},
+    {"navn": "Kort for kort, resultatet", "sti": "?testsvar=par-452#/kort/1", "klik": [{"vent": "h2", "tekst": "Fejl eller uheld?"}], "gemt": {"kort": "src/test/data/kort-452.json"}},
+    {"navn": "Fejl eller uheld?", "sti": "?testsvar=par-452#/kort/1", "klik": [{"klik": "button", "tekst": "Vurdér kortene"}], "vent": "table[aria-label=\"Jeres kort\"]", "gemt": {"kort": "src/test/data/kort-452.json"}},
+    {"navn": "Var udspillet godt?", "sti": "?testsvar=par-3287#/spil/32", "klik": [{"klik": "button", "tekst": "Undersøg udspillet"}, {"vent": ".udspil-tabel"}]},
+    {"navn": "en fold åben i Meldesamtalen", "sti": "?testsvar=par-452#/spil/7", "klik": [".meldesamtale summary"], "vent": ".meldesamtale details[open]"}
+  ]
+}
