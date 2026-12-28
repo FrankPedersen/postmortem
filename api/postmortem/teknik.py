@@ -11,6 +11,9 @@ Vindue 3 lægger tre mærker oven på: dyk og hold-up (`_dyk_og_holdup`: kun det
 et kort, der slår stikket sikkert) og eliminering mulig (et nødvendigt indspil, hvor modspilleren er tom i en
 sidefarve, spilførersiden har spillet i). Trumfkup er ikke med: se Afklaret i SPEC-postmortem-3-flere-teknikker.md.
 
+Krydstrumfning (SPEC-postmortem-8-krydstrumfning.md) er et mønster på linjen (Franks regler): hver hånd hos
+spilførersiden trumfer mindst to stik, og en modspiller har stadig trumf før stik 6.
+
 `analyser` giver felterne `maerker`, `teknik`, `raad` og `linje`, som de står i svaret (SVAR.md). Ingen navne.
 """
 import copy
@@ -42,7 +45,7 @@ def ikke_beregnet(grund):
         'maerker': [],
         'teknik': {'beregnet': False, 'grund': grund, 'udspilAntaget': None, 'stikFoerP': None, 'skvis': None,
                    'indspil': None, 'eliminering': None, 'dyk': None, 'holdup': None,
-                   'kastIndSkvis': False},
+                   'krydstrumfning': None, 'kastIndSkvis': False},
         'raad': None,
         'linje': None,
     }
@@ -183,14 +186,17 @@ def _analyser(haender, trumf, spilfoerer, udspil, udspiller, frist):
                           and skvis['stik'] < indspil['stik'])
     eliminering = _eliminering(linje, indspil, fund.get('indspil'))
     dyk, holdup = _dyk_og_holdup(linje, trumf)
+    kryds = _krydstrumfning(linje, trumf)
     raad = _noeglebeslutninger(linje, trumf, stik_foer_p, skvis, indspil)
     raad['udspil'] = udspilsraad
     return {
         'maerker': [m for m, x in (('skvis', skvis), ('indspil', indspil),
-                                   ('eliminering', eliminering), ('dyk', dyk), ('holdup', holdup)) if x],
+                                   ('eliminering', eliminering), ('dyk', dyk), ('holdup', holdup),
+                                   ('krydstrumfning', kryds)) if x],
         'teknik': {'beregnet': True, 'grund': None, 'udspilAntaget': antaget, 'stikFoerP': stik_foer_p,
                    'skvis': skvis, 'indspil': indspil, 'eliminering': eliminering,
-                   'dyk': dyk, 'holdup': holdup, 'kastIndSkvis': kast_ind_skvis},
+                   'dyk': dyk, 'holdup': holdup, 'krydstrumfning': kryds,
+                   'kastIndSkvis': kast_ind_skvis},
         'raad': raad,
         'linje': linje.stik,
     }
@@ -226,6 +232,27 @@ def _eliminering(linje, indspil, fund):
         farver |= e
     return {'mod': indspil['mod'], 'stik': indspil['stik'], 'farver': [f for f in 'SHDC' if f in farver],
             'medTeknik': indspil['medTeknik'], 'udenTeknik': indspil['udenTeknik']}
+
+
+def _krydstrumfning(linje, trumf):
+    """Krydstrumfning efter Franks regler (SPEC-postmortem-8): farvekontrakt, spilførersiden trækker ikke trumfen
+    tidligt (en modspiller har trumf før stik 6), og hver af de to hænder vinder mindst to stik med trumf i en
+    sidefarve. Mærket kræver ikke, at teknikken var nødvendig."""
+    if trumf == 'NT' or len(linje.stillinger) < 6:
+        return None
+    side = linje.side
+    ruf = {p: [] for p in side}
+    for nr, stik in enumerate(linje.stik, 1):
+        kort = dict(_spillere(stik))
+        v = stik['vinder']
+        if v in ruf and kort[v][0] == trumf and stik['kort'][0][0] != trumf:
+            ruf[v].append(nr)
+    modspillere = [p for p in PLADSER if p not in side]
+    ude = linje.stillinger[5]['haender']
+    if min(len(r) for r in ruf.values()) < 2 or not any(k[0] == trumf for p in modspillere for k in ude[p]):
+        return None
+    alle = sorted(nr for r in ruf.values() for nr in r)
+    return {'stik': alle[0], 'antal': len(alle), 'medTeknik': sum(1 for s in linje.stik if s['vinder'] in side)}
 
 
 def _sikker(tr, kort, trumf, side):

@@ -142,7 +142,7 @@ Summen over de spillede spil af faktorerne i `svar.spil[].faktorer`. Har et spil
 | `faktorer` | objekt eller null | de fire faktorer; null, når spillet ikke er spillet |
 | `modpartensFejl` | tal eller null | den del af `held`, hvor modparten spillede eller spillede modspil dårligere end med åbne kort: `max(0, P(S_faktisk) − P(S_ddEfter))`; 0 ved pas; null, når spillet ikke er spillet |
 | `udspilseffekt` | objekt eller null | udspillets pris |
-| `maerker` | liste | mærkerne for kontrakten ved bordet i rækkefølgen `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`; tom, når ingen teknik er nødvendig, eller teknikken ikke er beregnet |
+| `maerker` | liste | mærkerne for kontrakten ved bordet i rækkefølgen `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`, `krydstrumfning`; tom, når ingen teknik er nødvendig, eller teknikken ikke er beregnet |
 | `teknik` | objekt | mærkerne i detaljer |
 | `raad` | objekt eller null | nøglebeslutningerne og udspillet; null, når teknikken ikke er beregnet |
 | `linje` | liste eller null | den bedste linje som 13 stik; null, når teknikken ikke er beregnet |
@@ -193,6 +193,16 @@ Mærkerne, rådene og linjen gælder kontrakten ved bordet, uanset om parret var
 
 Kort skrives som udspil (`CA`, `HT`), pladser `N`, `E`, `S`, `W`. Alle stiktal er spilførersidens stik i hele spillet, og stiknumre er 1 til 13.
 
+### svar.spil[].teknik.krydstrumfning
+
+Krydstrumfning: i en farvekontrakt vinder hver af spilførersidens to hænder på linjen mindst to stik med trumf i en sidefarve, og en modspiller har stadig trumf før stik 6. Det er ikke bevist, at teknikken var nødvendig.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `stik` | tal | det første trumfningsstik (1 til 13) |
+| `antal` | tal | stik vundet ved trumfning på spilførersiden |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
+
 ### svar.teknikker
 
 | Felt | Type | Indhold |
@@ -202,11 +212,12 @@ Kort skrives som udspil (`CA`, `HT`), pladser `N`, `E`, `S`, `W`. Alle stiktal e
 | `eliminering` | objekt | spil med mærket `eliminering` (eliminering mulig) |
 | `dyk` | objekt | spil med mærket `dyk` |
 | `holdup` | objekt | spil med mærket `holdup` |
+| `krydstrumfning` | objekt | spil med mærket `krydstrumfning` |
 | `spilfoerer` | objekt | de spil, hvor parret var spilfører |
 
 ### svar.teknikker.maerke
 
-Samme felter for `skvis`, `indspil`, `eliminering`, `dyk` og `holdup`.
+Samme felter for `skvis`, `indspil`, `eliminering`, `dyk`, `holdup` og `krydstrumfning`.
 
 | Felt | Type | Indhold |
 | --- | --- | --- |
@@ -234,6 +245,7 @@ Samme felter for `skvis`, `indspil`, `eliminering`, `dyk` og `holdup`.
 | `eliminering` | objekt eller null | mærket `eliminering` (vindue 3); null, når indspillet ikke er nødvendigt, eller ingen sidefarve er spillet ud hos den indspillede |
 | `dyk` | objekt eller null | mærket `dyk` (vindue 3): det første nødvendige dyk på linjen; null, når der ikke er et |
 | `holdup` | objekt eller null | mærket `holdup` (vindue 3): det første nødvendige hold-up på linjen; null, når der ikke er et |
+| `krydstrumfning` | objekt eller null | mærket `krydstrumfning` (vindue 8); null, når en hånd trumfer færre end to stik, eller trumfen er ude før stik 6 |
 | `kastIndSkvis` | sand/falsk | sand, når begge mærker er mod samme modspiller, og skvisstikket ligger før indspilsstikket |
 
 ### svar.spil[].teknik.skvis

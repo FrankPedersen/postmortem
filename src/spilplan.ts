@@ -1,7 +1,8 @@
 /**
  * "Sådan spilles den" og "Sådan forsvares den" (SPEC-postmortem-7-overskuelighed.md): den bedste linje med åbne kort
  * (`linje` i api/SVAR.md) skrevet som få linjer med et teknikmærke og et stikregnskab. Hvert stik klassificeres for den
- * side, der læser. Dyk, hold-up, skvis, indspil og eliminering kommer kun fra funktionens mærker, som DDS har bevist.
+ * side, der læser. Dyk, hold-up, skvis, indspil og eliminering kommer kun fra funktionens mærker, som DDS har bevist;
+ * krydstrumfning kommer også fra funktionen, men er et mønster på linjen.
  * Her regnes ingen dobbeltdummy.
  */
 import { kort, kortGruppe, opremsning, SYMBOL } from './format';
@@ -236,6 +237,11 @@ function linjerne(s: Spil, stik: Stik[], vores: readonly Plads[], vi: boolean, t
         else tekst += '.';
       }
       tilfoej(z.navn, m.stik, tekst);
+      continue;
+    }
+    if (z.navn === 'krydstrumfning') {
+      // Står i spilførersidens plan; i "Sådan forsvares den" er trumfningerne allerede nævnt.
+      if (vi) tilfoej('krydstrumfning', z.m.stik, P.krydstrumfning(z.m.antal));
       continue;
     }
     const { m } = z;

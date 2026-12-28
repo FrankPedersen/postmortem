@@ -1,7 +1,7 @@
 /** Det, appen udleder af svaret: middel, summer, mærker, feltets grupper og hp. Ingen beregning af bridge her. */
 import { decimaler, kontrakt, kort, medFortegn, parKontrakt } from './format';
 import { T } from './tekster';
-import type { Analyse, DykMaerke, Faktorer, Maerke, Plads, Spil, TeknikMaerke } from './typer';
+import type { Analyse, DykMaerke, KrydsMaerke, Faktorer, Maerke, Plads, Spil, TeknikMaerke } from './typer';
 import { FAKTORER } from './typer';
 
 export const PLADSER: readonly Plads[] = ['N', 'E', 'S', 'W'];
@@ -142,10 +142,10 @@ export function hp(haand: string): number {
 export const viVarIModspil = (s: Spil) => s.spilfoerer !== null && !viSpillede(s);
 
 /** Mærkerne i svarets rækkefølge. */
-export const ALLE_MAERKER: Maerke[] = ['skvis', 'indspil', 'eliminering', 'dyk', 'holdup'];
+export const ALLE_MAERKER: Maerke[] = ['skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning'];
 /** Skvis, indspil og eliminering mulig: slutspil i de sidste seks stik, med en modspiller, mærket er mod. */
 export type SlutspilNavn = 'skvis' | 'indspil' | 'eliminering';
-export type Fundet = { navn: SlutspilNavn; m: TeknikMaerke } | { navn: 'dyk' | 'holdup'; m: DykMaerke };
+export type Fundet = { navn: SlutspilNavn; m: TeknikMaerke } | { navn: 'dyk' | 'holdup'; m: DykMaerke } | { navn: 'krydstrumfning'; m: KrydsMaerke };
 export const erDyk = (x: Fundet): x is { navn: 'dyk' | 'holdup'; m: DykMaerke } => x.navn === 'dyk' || x.navn === 'holdup';
 
 /** Spillets mærker med detaljerne fra teknik, i svarets rækkefølge (skvis, indspil, eliminering, dyk, hold-up). */
@@ -160,7 +160,7 @@ export function teknikMaerker(s: Spil): Fundet[] {
 
 /** Mærket som tekst: "Skvis mulig", "Indspil muligt mod jer", med stikket, når det ønskes: "Skvis mulig · stik 9". */
 export function teknikTekst(s: Spil, navn: Maerke, medStik = false): string {
-  const tekst = T.teknik.maerke[navn] + (viVarIModspil(s) && navn !== 'dyk' && navn !== 'holdup' ? T.teknik.modJer : '');
+  const tekst = T.teknik.maerke[navn] + (viVarIModspil(s) && navn !== 'dyk' && navn !== 'holdup' && navn !== 'krydstrumfning' ? T.teknik.modJer : '');
   const stik = s.teknik?.[navn]?.stik ?? null;
   return medStik && stik !== null ? T.teknik.medStik(tekst, stik) : tekst;
 }
