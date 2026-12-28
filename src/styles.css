@@ -466,7 +466,7 @@ a {
 }
 
 code {
-  padding: 1px 6px;
+  padding: 1px var(--sg-space-xs);
   border-radius: 6px;
   background: var(--surface-2);
   font-size: 0.85em;
@@ -479,7 +479,7 @@ code {
 
 /* Sidefodens plads på siden. */
 .site-footer {
-  margin: 24px 16px calc(16px + env(safe-area-inset-bottom));
+  margin: var(--sg-space-xl) var(--sg-space-lg) calc(var(--sg-space-lg) + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 1000px) {
@@ -509,7 +509,7 @@ code {
 .hoved {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 h1:focus {
@@ -574,13 +574,13 @@ h1:focus {
 /* Start */
 
 .formular {
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .formular input {
   width: 100%;
   height: 56px;
-  padding: 0 14px;
+  padding: 0 var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -633,7 +633,7 @@ h1:focus {
 }
 
 .fejl {
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--fb-miss);
   color: var(--fb-miss-text);
@@ -653,7 +653,7 @@ h1:focus {
 /* Fremdriften under analysen (SPEC-postmortem-4-fremdrift.md). Uden tal vandrer et stykke frem og tilbage. */
 .fremdrift {
   display: grid;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .fremdrift-bane {
@@ -739,14 +739,14 @@ h1:focus {
   display: flex;
   flex-direction: column;
   gap: var(--sg-space-xs);
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
 
 .adresselinje {
   overflow: hidden;
-  padding: 6px 10px;
+  padding: var(--sg-space-sm) var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--sg-radius-sm);
   background: var(--surface);
@@ -763,7 +763,7 @@ h1:focus {
 .lagring {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   padding: 0 var(--sg-space-xs);
   color: var(--muted);
   font-size: 0.88rem;
@@ -794,7 +794,7 @@ h1:focus {
   justify-content: center;
   gap: var(--sg-space-xxs);
   min-height: 56px;
-  padding: var(--sg-space-sm) 14px;
+  padding: var(--sg-space-sm) var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -822,7 +822,7 @@ h1:focus {
 .faktorer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -832,7 +832,7 @@ h1:focus {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr) 52px;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   font-size: 0.92rem;
 }
 
@@ -845,7 +845,7 @@ h1:focus {
 /* "Heraf modpartens fejl" under Held og uheld: en del af held, ikke en femte faktor. */
 .faktorer .del {
   grid-template-columns: minmax(0, 1fr) 52px;
-  margin-top: -6px;
+  margin-top: calc(-1 * var(--sg-space-xs));
   padding-left: var(--sg-space-md);
   color: var(--muted);
   font-size: 0.85rem;
@@ -928,7 +928,7 @@ h1:focus {
   display: flex;
   flex-direction: column;
   gap: var(--sg-space-xs);
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   border: 2px solid var(--accent-line);
   border-radius: var(--radius-12);
   background: var(--accent-soft);
@@ -942,7 +942,7 @@ h1:focus {
 .spillene {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .filtre {
@@ -969,7 +969,7 @@ h1:focus {
 .spil-liste {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -979,9 +979,9 @@ h1:focus {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   min-height: 56px;
-  padding: 10px 14px;
+  padding: var(--sg-space-md) var(--sg-space-lg);
   border-radius: var(--radius-12);
   background: var(--surface);
   color: var(--text);
@@ -1012,7 +1012,7 @@ h1:focus {
 .maerker {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .maerke {
@@ -1075,7 +1075,7 @@ h1:focus {
   flex: none;
   width: 44px;
   height: 44px;
-  margin: -10px 0;
+  margin: calc(-1 * var(--sg-space-md)) 0;
   padding: 0;
   border: 0;
   background: none;
@@ -1102,7 +1102,7 @@ h1:focus {
 }
 
 .info-tekst {
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   border-left: 3px solid var(--ink);
   border-radius: var(--sg-radius-md);
   background: var(--surface-2);
@@ -1118,7 +1118,7 @@ h1:focus {
 
 .info-tekst ul {
   margin: var(--sg-space-sm) 0;
-  padding-left: 20px;
+  padding-left: var(--sg-space-xl);
 }
 
 .info-tekst li + li {
@@ -1131,7 +1131,7 @@ h1:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .spil-titel {
@@ -1189,7 +1189,7 @@ h1:focus {
     'vest midte oest'
     'syd syd syd';
   align-items: center;
-  gap: var(--sg-space-sm) 6px;
+  gap: var(--sg-space-sm) var(--sg-space-xs);
   margin: 0;
 }
 
@@ -1249,7 +1249,7 @@ h1:focus {
   align-items: center;
   width: 84px;
   min-height: 84px;
-  padding: 6px;
+  padding: var(--sg-space-xs);
   border-radius: var(--radius-12);
   background: var(--table);
   color: var(--table-text);
@@ -1303,7 +1303,7 @@ h1:focus {
 }
 
 .kompas-midte {
-  padding: 0 14px;
+  padding: 0 var(--sg-space-md);
 }
 
 @media (min-width: 380px) {
@@ -1377,7 +1377,7 @@ h1:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sg-space-xs) 10px;
+  gap: var(--sg-space-xs) var(--sg-space-sm);
   padding: 0 var(--sg-space-xs);
   font-size: 0.92rem;
 }
@@ -1407,7 +1407,7 @@ h1:focus {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 48px;
   gap: var(--sg-space-sm);
-  padding: 3px var(--sg-space-sm);
+  padding: var(--sg-space-xs) var(--sg-space-sm);
   border-radius: 6px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1488,7 +1488,7 @@ h1:focus {
 .spil-faktorer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1561,7 +1561,7 @@ h1:focus {
 }
 
 .kort-hoved .teknik-maerke {
-  padding: var(--sg-space-xs) 10px;
+  padding: var(--sg-space-xs) var(--sg-space-sm);
 }
 
 .teknik-tal-liste {
@@ -1586,7 +1586,7 @@ h1:focus {
 }
 
 .teknik-tal-liste .antal {
-  padding: var(--sg-space-xxs) 10px;
+  padding: var(--sg-space-xxs) var(--sg-space-sm);
   border-radius: var(--radius-pill);
   background: var(--fb-hit);
   color: var(--fb-hit-text);
@@ -1625,7 +1625,7 @@ h1:focus {
   flex-direction: column;
   gap: var(--sg-space-sm);
   margin: 0;
-  padding: 0 0 0 20px;
+  padding: 0 0 0 var(--sg-space-xl);
   font-size: 0.92rem;
 }
 
@@ -1647,7 +1647,7 @@ h1:focus {
 .teknik {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   min-width: 0;
   padding: var(--sg-space-md);
   border: 1px solid var(--line);
@@ -1662,7 +1662,7 @@ h1:focus {
   display: flex;
   flex-direction: column;
   gap: var(--sg-space-xxs);
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
@@ -1670,7 +1670,7 @@ h1:focus {
 .raad-liste {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1680,11 +1680,11 @@ h1:focus {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   align-items: start;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .stik-nr {
-  padding: 6px 0;
+  padding: var(--sg-space-sm) 0;
   border-radius: var(--radius-12);
   background: var(--ink);
   color: var(--ink-text);
@@ -1768,7 +1768,7 @@ h1:focus {
   flex-direction: column;
   gap: var(--sg-space-sm);
   margin: 0;
-  padding: 10px var(--sg-space-sm);
+  padding: var(--sg-space-md) var(--sg-space-sm);
   border-radius: var(--radius-12);
   background: var(--surface-2);
 }
@@ -1791,7 +1791,7 @@ h1:focus {
     'vest midte oest'
     'syd syd syd';
   align-items: center;
-  gap: 6px;
+  gap: var(--sg-space-xs);
   /* Paa brede skaerme holdes haenderne taet paa kompasset. */
   width: 100%;
   max-width: 340px;
@@ -1900,7 +1900,7 @@ h1:focus {
 .del-aftenen {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .del-knapper {
@@ -1913,7 +1913,7 @@ h1:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--sg-space-sm);
   min-height: 48px;
   padding: 0 var(--sg-space-sm);
   border: 1px solid var(--line);
@@ -1933,7 +1933,7 @@ h1:focus {
 .del-panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .udskriv-valg {
@@ -1953,7 +1953,7 @@ h1:focus {
   clear: both;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   min-height: 44px;
 }
 
@@ -1985,9 +1985,9 @@ h1:focus {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto;
   align-items: start;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   min-height: 56px;
-  padding: 10px;
+  padding: var(--sg-space-md);
   border-radius: var(--radius-12);
   background: var(--bg);
   color: var(--text);
@@ -2093,7 +2093,7 @@ h1:focus {
   display: inline-block;
   min-width: 44px;
   min-height: 44px;
-  margin: 0 -12px;
+  margin: 0 calc(-1 * var(--sg-space-md));
   line-height: 44px;
   text-align: center;
   color: var(--text);
@@ -2121,8 +2121,8 @@ h1:focus {
   display: flex;
   flex-direction: column;
   gap: var(--sg-space-xs);
-  margin: 0 0 10px;
-  padding-left: 18px;
+  margin: 0 0 var(--sg-space-md);
+  padding-left: var(--sg-space-xl);
   font-size: 0.85rem;
 }
 
@@ -2147,7 +2147,7 @@ h1:focus {
   align-items: center;
   gap: var(--sg-space-xxs);
   min-width: 0;
-  padding: 10px 6px;
+  padding: var(--sg-space-md) var(--sg-space-xs);
   border-radius: var(--radius-12);
   text-align: center;
 }
@@ -2204,7 +2204,7 @@ h1:focus {
 }
 
 .melde-fold p {
-  margin: 0 0 6px;
+  margin: 0 0 var(--sg-space-sm);
   font-size: 0.9rem;
 }
 
@@ -2217,8 +2217,8 @@ h1:focus {
   display: flex;
   flex-direction: column;
   gap: var(--sg-space-xxs);
-  margin: 0 0 10px;
-  padding-left: 18px;
+  margin: 0 0 var(--sg-space-md);
+  padding-left: var(--sg-space-xl);
   font-size: 0.9rem;
 }
 
@@ -2227,7 +2227,7 @@ h1:focus {
   flex-direction: column;
   gap: var(--sg-space-xs);
   margin: 0;
-  padding-top: 10px;
+  padding-top: var(--sg-space-md);
   border-top: 1px solid var(--line);
   font-size: 0.9rem;
 }
@@ -2235,7 +2235,7 @@ h1:focus {
 .melde-linjer > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--sg-space-xs) 10px;
+  gap: var(--sg-space-xs) var(--sg-space-sm);
 }
 
 .melde-linjer > div.bred {
@@ -2616,12 +2616,12 @@ h1:focus {
 /* SPEC-postmortem-2b-spilnotater.md: spilnotatet, Gem aftenen, Aftenens læring og Mine aftener. */
 .notat-valg {
   display: flex;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .notat-valg button {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -2655,10 +2655,10 @@ h1:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--sg-space-xs) 10px;
+  gap: var(--sg-space-xs) var(--sg-space-sm);
   width: 100%;
   min-height: 48px;
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   border: 0;
   background: none;
   color: var(--text);
@@ -2684,7 +2684,7 @@ h1:focus {
 .notat-indhold {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   padding: 0 var(--sg-space-md) var(--sg-space-md);
 }
 
@@ -2706,7 +2706,7 @@ h1:focus {
 .notat-afkryds {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   min-height: 44px;
 }
 
@@ -2741,7 +2741,7 @@ h1:focus {
 .notat-felt textarea {
   width: 100%;
   min-height: 64px;
-  padding: var(--sg-space-sm) 10px;
+  padding: var(--sg-space-sm) var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   font: inherit;
@@ -2751,14 +2751,14 @@ h1:focus {
 .notat-aftalefelter {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .notat-aftalefelter legend {
-  margin-bottom: 6px;
+  margin-bottom: var(--sg-space-sm);
   font-weight: 600;
 }
 
@@ -2837,7 +2837,7 @@ h1:focus {
 }
 
 .laering-tal {
-  margin-left: 6px;
+  margin-left: var(--sg-space-sm);
 }
 
 .laering-2x2 {
@@ -2846,7 +2846,7 @@ h1:focus {
 
 .laering-2x2 th,
 .laering-2x2 td {
-  padding: var(--sg-space-sm) 14px;
+  padding: var(--sg-space-sm) var(--sg-space-md);
   border: 1px solid var(--line);
   text-align: center;
 }
@@ -2855,7 +2855,7 @@ h1:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px var(--sg-space-md);
+  gap: var(--sg-space-sm) var(--sg-space-md);
 }
 
 @media print {
@@ -2898,7 +2898,7 @@ h1:focus {
 
 .chips button {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 var(--sg-space-lg);
   border: 1px solid var(--text);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -2957,7 +2957,7 @@ h1:focus {
 }
 
 .soejle span {
-  padding: 6px 0;
+  padding: var(--sg-space-xs) 0;
   border-right: 1px solid var(--sg-ink);
   text-align: center;
   font-size: 0.8rem;
@@ -2967,7 +2967,7 @@ h1:focus {
 .soejle-forklaring {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px var(--sg-space-md);
+  gap: var(--sg-space-sm) var(--sg-space-md);
   font-size: 0.78rem;
 }
 
@@ -2991,14 +2991,14 @@ h1:focus {
 .traening-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .traening-form input,
 .traening-form select,
 .gem-aftenen .notat-felt input {
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   font: inherit;
@@ -3017,7 +3017,7 @@ h1:focus {
 .foer-efter {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sg-space-sm);
   padding: var(--sg-space-md);
   border-radius: var(--sg-radius-lg);
   background: var(--bg, var(--sg-canvas-soft));
@@ -3077,7 +3077,7 @@ h1:focus {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   grid-template-areas: '. n .' 'w t e' '. s .';
-  gap: 6px;
+  gap: var(--sg-space-xs);
   justify-items: center;
   align-items: center;
   background: #fff;
@@ -3124,7 +3124,7 @@ h1:focus {
   background: #fff;
   border: 1px solid #c8ccd2;
   border-radius: var(--sg-radius-lg);
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   min-width: 0;
 }
 .kfk-haand.i-tur {
@@ -3133,7 +3133,7 @@ h1:focus {
 .kfk-farve {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sg-space-xs);
   align-items: center;
   min-height: 28px;
 }
@@ -3191,7 +3191,7 @@ h1:focus {
   text-align: left;
   font-weight: 600;
   font-size: 0.85rem;
-  padding: 10px var(--sg-space-md) 0;
+  padding: var(--sg-space-md) var(--sg-space-md) 0;
 }
 .kfk-sum th,
 .kfk-sum td,
@@ -3220,7 +3220,7 @@ h1:focus {
   flex-direction: column;
 }
 .kfk-kostede li {
-  padding: 10px 0;
+  padding: var(--sg-space-md) 0;
   border-top: 1px solid #e6e8eb;
   display: flex;
   flex-direction: column;
@@ -3233,7 +3233,7 @@ h1:focus {
 }
 .udskrift-kfk th,
 .udskrift-kfk td {
-  padding: 1px 10px 1px 0;
+  padding: 1px var(--sg-space-sm) 1px 0;
   text-align: left;
   font-weight: 400;
 }
@@ -3246,18 +3246,18 @@ h1:focus {
 .formular .periode {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .periode label {
   display: grid;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .periode select {
   width: 100%;
   height: 56px;
-  padding: 0 14px;
+  padding: 0 var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -3297,7 +3297,7 @@ h1:focus {
 .formular .afkryds {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   min-height: var(--touch-min);
 }
 
@@ -3329,7 +3329,7 @@ h1:focus {
 }
 
 .dbf-tabel td {
-  padding: 10px var(--sg-space-sm);
+  padding: var(--sg-space-md) var(--sg-space-sm);
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
 }
@@ -3343,7 +3343,7 @@ h1:focus {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-min);
-  padding: 0 14px;
+  padding: 0 var(--sg-space-lg);
   color: var(--text);
   text-decoration: none;
 }
@@ -3426,7 +3426,7 @@ h1:focus {
 .klubvalg {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .klubvalg select {
@@ -3442,7 +3442,7 @@ h1:focus {
 
 .dbf-tabel .primaer.lille {
   min-height: var(--touch-min);
-  padding: 0 14px;
+  padding: 0 var(--sg-space-lg);
 }
 
 /* Sidehovedets titel har samme størrelse på hele sitet (docs/DESIGN.md). */
@@ -3499,7 +3499,7 @@ h1:focus {
 .udspil-felter input {
   width: 100%;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
   background: var(--surface);
@@ -3510,7 +3510,7 @@ h1:focus {
 
 .udspil-dom {
   align-self: flex-start;
-  padding: var(--sg-space-xs) 14px;
+  padding: var(--sg-space-xs) var(--sg-space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   font-weight: 700;
@@ -3529,7 +3529,7 @@ h1:focus {
 
 .udspil-tabel th,
 .udspil-tabel td {
-  padding: var(--sg-space-sm) 6px;
+  padding: var(--sg-space-sm) var(--sg-space-xs);
   border-bottom: 1px solid var(--line);
   text-align: right;
   font-weight: 400;
@@ -3610,7 +3610,7 @@ h1:focus {
     opacity: 0;
     animation: kb-saml 0.8s ease-in forwards;
   }
-  .kb-stik span { background: #fff; color: var(--sg-ink); border-radius: 6px; padding: var(--sg-space-xxs) 6px; white-space: nowrap; }
+  .kb-stik span { background: #fff; color: var(--sg-ink); border-radius: 6px; padding: var(--sg-space-xxs) var(--sg-space-xs); white-space: nowrap; }
   .kb-stik-N { grid-area: n; }
   .kb-stik-S { grid-area: s; }
   .kb-stik-W { grid-area: w; }
