@@ -103,7 +103,7 @@ describe('Spil værd at se på, 16. november', () => {
 
   it('filteret "Værd at se på · 8" viser de 8 i spillenes rækkefølge', () => {
     vísAften();
-    const filter = screen.getByRole('button', { name: 'Værd at se på · 8' });
+    const filter = screen.getByRole('button', { name: '8 Værd at se på' });
     fireEvent.click(filter);
     expect(filter.getAttribute('aria-pressed')).toBe('true');
     const spillene = within(screen.getByRole('list', { name: 'Spillene' })).getAllByRole('link');

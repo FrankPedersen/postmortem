@@ -1,0 +1,464 @@
+{
+ "spilfoering": {
+  "haender": {
+   "N": "KQT7.AKJ3.85.A52",
+   "E": "J65.Q.QJ62.KQT63",
+   "S": "A982.975.K97.J84",
+   "W": "43.T8642.AT43.97"
+  },
+  "kontrakt": "4S",
+  "spilfoerer": "N",
+  "udspil": "CK",
+  "retning": "NS",
+  "spillet": true,
+  "ddEfter": 10,
+  "maerker": [],
+  "teknik": {
+   "beregnet": true,
+   "grund": null,
+   "udspilAntaget": false,
+   "stikFoerP": 7,
+   "skvis": null,
+   "indspil": null,
+   "eliminering": null,
+   "dyk": null,
+   "holdup": null,
+   "kastIndSkvis": false
+  },
+  "raad": {
+   "spilfoering": [],
+   "modspil": [],
+   "udspil": {
+    "faktisk": "CK",
+    "pris": 1,
+    "bedste": [
+     [
+      "S5",
+      "S6"
+     ],
+     [
+      "SJ"
+     ],
+     [
+      "HQ"
+     ],
+     [
+      "D2"
+     ],
+     [
+      "D6"
+     ],
+     [
+      "DJ",
+      "DQ"
+     ]
+    ]
+   }
+  },
+  "linje": [
+   {
+    "udspiller": "E",
+    "kort": [
+     "CK",
+     "C4",
+     "C7",
+     "CA"
+    ],
+    "vinder": "N"
+   },
+   {
+    "udspiller": "N",
+    "kort": [
+     "HK",
+     "HQ",
+     "H5",
+     "H2"
+    ],
+    "vinder": "N"
+   },
+   {
+    "udspiller": "N",
+    "kort": [
+     "SQ",
+     "S5",
+     "S2",
+     "S3"
+    ],
+    "vinder": "N"
+   },
+   {
+    "udspiller": "N",
+    "kort": [
+     "SK",
+     "S6",
+     "S8",
+     "S4"
+    ],
+    "vinder": "N"
+   },
+   {
+    "udspiller": "N",
+    "kort": [
+     "ST",
+     "SJ",
+     "SA",
+     "D3"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "DK",
+     "DA",
+     "D5",
+     "D2"
+    ],
+    "vinder": "W"
+   },
+   {
+    "udspiller": "W",
+    "kort": [
+     "C9",
+     "C2",
+     "C3",
+     "CJ"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "D9",
+     "D4",
+     "D8",
+     "DJ"
+    ],
+    "vinder": "E"
+   },
+   {
+    "udspiller": "E",
+    "kort": [
+     "CT",
+     "C8",
+     "H4",
+     "C5"
+    ],
+    "vinder": "E"
+   },
+   {
+    "udspiller": "E",
+    "kort": [
+     "C6",
+     "S9",
+     "H6",
+     "H3"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "D7",
+     "DT",
+     "S7",
+     "D6"
+    ],
+    "vinder": "N"
+   },
+   {
+    "udspiller": "N",
+    "kort": [
+     "HJ",
+     "CQ",
+     "H7",
+     "H8"
+    ],
+    "vinder": "N"
+   },
+   {
+    "udspiller": "N",
+    "kort": [
+     "HA",
+     "DQ",
+     "H9",
+     "HT"
+    ],
+    "vinder": "N"
+   }
+  ]
+ },
+ "modspil": {
+  "haender": {
+   "N": "74.953.86.KQJ976",
+   "E": "852.J764.JT3.AT4",
+   "S": "AK63.AK2.AKQ5.52",
+   "W": "QJT9.QT8.9742.83"
+  },
+  "kontrakt": "3NT",
+  "spilfoerer": "S",
+  "udspil": "SQ",
+  "retning": "OV",
+  "spillet": true,
+  "ddEfter": 8,
+  "maerker": [
+   "holdup"
+  ],
+  "teknik": {
+   "beregnet": true,
+   "grund": null,
+   "udspilAntaget": false,
+   "stikFoerP": 7,
+   "skvis": null,
+   "indspil": null,
+   "eliminering": null,
+   "dyk": null,
+   "holdup": {
+    "side": "modspil",
+    "antal": 1,
+    "stik": 2,
+    "haand": "E",
+    "kort": "C4",
+    "farve": "C",
+    "medTeknik": 8,
+    "udenTeknik": 12
+   },
+   "kastIndSkvis": false
+  },
+  "raad": {
+   "spilfoering": [
+    {
+     "stik": 2,
+     "haand": "N",
+     "kort": "CJ",
+     "dd": 8,
+     "maerke": null,
+     "alternativer": [
+      {
+       "kort": [
+        "C6",
+        "C7"
+       ],
+       "dd": 7
+      },
+      {
+       "kort": [
+        "C9"
+       ],
+       "dd": 7
+      }
+     ]
+    }
+   ],
+   "modspil": [
+    {
+     "stik": 2,
+     "haand": "E",
+     "kort": "C4",
+     "dd": 8,
+     "maerke": null,
+     "alternativer": [
+      {
+       "kort": [
+        "CA"
+       ],
+       "dd": 12
+      }
+     ]
+    },
+    {
+     "stik": 4,
+     "haand": "W",
+     "kort": "D9",
+     "dd": 8,
+     "maerke": null,
+     "alternativer": [
+      {
+       "kort": [
+        "D2"
+       ],
+       "dd": 12
+      },
+      {
+       "kort": [
+        "D4"
+       ],
+       "dd": 12
+      }
+     ]
+    }
+   ],
+   "udspil": {
+    "faktisk": "SQ",
+    "pris": 0,
+    "bedste": [
+     [
+      "S9",
+      "ST",
+      "SJ",
+      "SQ"
+     ],
+     [
+      "H8"
+     ],
+     [
+      "HT"
+     ],
+     [
+      "HQ"
+     ],
+     [
+      "D2"
+     ],
+     [
+      "D4"
+     ],
+     [
+      "D7"
+     ],
+     [
+      "D9"
+     ],
+     [
+      "C3"
+     ],
+     [
+      "C8"
+     ]
+    ]
+   }
+  },
+  "linje": [
+   {
+    "udspiller": "W",
+    "kort": [
+     "SQ",
+     "S4",
+     "S2",
+     "SK"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "C5",
+     "C3",
+     "CJ",
+     "C4"
+    ],
+    "vinder": "N"
+   },
+   {
+    "udspiller": "N",
+    "kort": [
+     "CQ",
+     "CA",
+     "C2",
+     "C8"
+    ],
+    "vinder": "E"
+   },
+   {
+    "udspiller": "E",
+    "kort": [
+     "D3",
+     "D5",
+     "D9",
+     "D6"
+    ],
+    "vinder": "W"
+   },
+   {
+    "udspiller": "W",
+    "kort": [
+     "D2",
+     "D8",
+     "DT",
+     "DQ"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "DK",
+     "D4",
+     "H3",
+     "DJ"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "HK",
+     "H8",
+     "H5",
+     "H4"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "HA",
+     "HT",
+     "H9",
+     "H6"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "H2",
+     "HQ",
+     "C6",
+     "H7"
+    ],
+    "vinder": "W"
+   },
+   {
+    "udspiller": "W",
+    "kort": [
+     "D7",
+     "C7",
+     "S5",
+     "DA"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "SA",
+     "S9",
+     "S7",
+     "S8"
+    ],
+    "vinder": "S"
+   },
+   {
+    "udspiller": "S",
+    "kort": [
+     "S3",
+     "ST",
+     "C9",
+     "CT"
+    ],
+    "vinder": "W"
+   },
+   {
+    "udspiller": "W",
+    "kort": [
+     "SJ",
+     "CK",
+     "HJ",
+     "S6"
+    ],
+    "vinder": "W"
+   }
+  ]
+ }
+}

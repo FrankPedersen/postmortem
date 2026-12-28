@@ -7,7 +7,7 @@ import { dato, decimaler, kontrakt, kort as kortTekst, medFortegn, opremsning, S
 import { T } from './tekster';
 import type { Analyse, Benaevnelse, MeldeNiveau, MeldeSvar, Meldesamtale, Spil, VaerdMaerke } from './typer';
 import { FAKTORER } from './typer';
-import { naesteGangListe, naesteGang, type Noter, type Notat } from './notat';
+import { naesteGangListe, naesteGang, tomt, type Noter, type Notat } from './notat';
 import { viSpillede } from './udledt';
 
 type Form = Analyse['turnering']['form'];
@@ -279,8 +279,7 @@ export function gennemgang(a: Analyse, valg: Valg, noter: Noter = {}): string {
   const faktor = (f: (typeof FAKTORER)[number]) => `${G.faktorNavn[f]} ${medFortegn(a.faktorer[f], d)}`;
   linjer.push('', G.faktorer[form], `${faktor('meldinger')} · ${faktor('spilfoering')}`, `${faktor('modspil')} · ${faktor('held')}`, '');
   const spil = valgteSpil(a, valg);
-  linjer.push(G.overskrift[valg](spil.length), '');
-  for (const s of spil) {
+  const skriv = (s: Spil) => {
     linjer.push([`${T.spil.titel(s.nummer)}`, kortLinje(s), resultatTekst(a, s)].filter(Boolean).join(' · '));
     const m = vaerdMaerker(a, s).map((x, i) => (i === 0 ? x.tekst : småt(x.tekst)));
     if (m.length) linjer.push(m.join(' · '));
@@ -288,11 +287,19 @@ export function gennemgang(a: Analyse, valg: Valg, noter: Noter = {}): string {
     linjer.push(...notatLinjer(noter[s.nummer]));
     if (s.kortForKort) linjer.push(T.kort.mailLinje(kortForKortTekst(s)));
     linjer.push(G.kommentar, '', '');
+  };
+  linjer.push(G.overskrift[valg](spil.length), '');
+  spil.forEach(skriv);
+  // Spil med notat er altid med, også når de ikke er i valget (SPEC-postmortem-7-overskuelighed.md).
+  const medNotat = a.spil.filter((s) => !tomt(noter[s.nummer]) && !spil.includes(s));
+  if (medNotat.length) {
+    linjer.push(G.medNotat(medNotat.length), '');
+    medNotat.forEach(skriv);
   }
   const uheldige = a.vaerdAtSePaa?.uheldige ?? [];
   if (valg === 'vaerd' && uheldige.length) linjer.push(G.uheldige(opremsning(uheldige.map(String))), '');
   const læring = naesteGangListe(noter);
-  if (læring.length) linjer.push(G.naesteGangTitel, ...læring.map((p) => `- ${p.tekst} (spil ${p.spil})`), '');
+  if (læring.length) linjer.push(G.naesteGangTitel, ...læring.map((p) => G.naesteGangPunkt(p.tekst, p.spil, p.stjerne)), '');
   linjer.push(G.adresse);
   return linjer.join('\n');
 }

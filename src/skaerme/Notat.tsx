@@ -12,6 +12,7 @@ import {
 } from '../notat';
 import { T } from '../tekster';
 import type { Analyse, Spil } from '../typer';
+import { viSpillede, viVarIModspil } from '../udledt';
 import { kortLinje, resultatTekst } from '../vaerd';
 import { Farver } from '../ui/Ramme';
 
@@ -53,6 +54,9 @@ export function NotatKort({ a, s, dyb, setDyb }: { a: Analyse; s: Spil; dyb: boo
   const forslagAarsager = foreslaaAarsager(s);
   const aarsager = AARSAGER.filter((x) => !(hold && x === 'matchpoint'));
   const aftaleÅben = notat.aftale === 'uklar' || notat.aftale === 'ingen';
+
+  // Kun den tjekliste, der passer til spillet; et spil, der er meldt pas, har ingen.
+  const tjek = viSpillede(s) ? N.tjekSpilleplan : viVarIModspil(s) ? N.tjekModspil : null;
 
   const resume: (string | null)[] = [
     `${kortLinje(s)} · ${resultatTekst(a, s)}`,
@@ -175,18 +179,16 @@ export function NotatKort({ a, s, dyb, setDyb }: { a: Analyse; s: Spil; dyb: boo
         {punkt(
           4,
           <>
-            {dyb && (
+            {dyb && tjek && (
               <div className="notat-tjek">
-                {[N.tjekSpilleplan, N.tjekModspil].map((t) => (
-                  <div key={t.titel}>
-                    <h3>{t.titel}</h3>
-                    <ul>
-                      {t.punkter.map((p) => (
-                        <li key={p}>{p}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                <h3>{tjek.titel}</h3>
+                <ul>
+                  {tjek.punkter.map(([navn, spm]) => (
+                    <li key={navn}>
+                      <strong>{navn}:</strong> {spm}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
             <label className="notat-felt">

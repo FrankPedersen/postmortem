@@ -8,8 +8,9 @@ import { kopier, ValgAfSpil } from './Del';
 
 /**
  * Vinduet "Aftenen til makker" (`#/mail`, SPEC-postmortem-2a-vaerd-at-se-paa.md, afsnit 4, skærm 3): brugeren vælger
- * "De 8", "Alle med mærker (N)" eller "Alle spil" (Franks svar 3), kopierer gennemgangen og åbner mailen med emnet og en kort tekst om at sætte
- * den ind. På en telefon med navigator.share deles hele teksten i stedet.
+ * "De 8", "Alle med mærker (N)" eller "Alle spil" (Franks svar 3). "Åbn mail" lægger gennemgangen i udklipsholderen og
+ * åbner mailen med emnet i samme tryk (SPEC-postmortem-7-overskuelighed.md); hele teksten er for lang til et mailto-link.
+ * På en telefon med navigator.share deles hele teksten i stedet.
  */
 export function Mail({ svar }: { svar: Analyse }) {
   const a = svar;
@@ -25,7 +26,10 @@ export function Mail({ svar }: { svar: Analyse }) {
     if (mobil && typeof navigator.share === 'function') {
       e.preventDefault();
       navigator.share({ title: titel, text: tekst }).catch(() => {});
+      return;
     }
+    // Kopieringen begynder i selve trykket, før mailprogrammet får fokus.
+    void kopier(tekst).then(setStatus);
   }
 
   return (
@@ -37,15 +41,16 @@ export function Mail({ svar }: { svar: Analyse }) {
         </div>
         <ValgAfSpil a={a} valg={valg} setValg={setValg} navn="mail-valg" />
         <div className="mail-knapper">
-          <button type="button" className="primaer" onClick={async () => setStatus(await kopier(tekst))}>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
-            {T.mail.kopier}
-          </button>
-          <a className="sekundaer" href={mailto} onClick={del}>
+          <a className="primaer" href={mailto} onClick={del}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
             {T.mail.aabn}
           </a>
+          <button type="button" className="sekundaer" onClick={async () => setStatus(await kopier(tekst))}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+            {T.mail.kopier}
+          </button>
           <p className="hint">{T.mail.hjaelp(titel)}</p>
+          <p className="hint">{T.mail.medNotat}</p>
           <p className="status" role="status">
             {status}
           </p>

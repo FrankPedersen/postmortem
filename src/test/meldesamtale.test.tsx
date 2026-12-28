@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Accepttest 2 og 3 i SPEC-postmortem-2a-vaerd-at-se-paa.md, skrevet før bygningen: kortet Meldesamtalen øverst i
-// analysevinduet med FIT, UDGANG og SLEM (symbol, ord og en kort grund), "Spørg hinanden" kun ved måske, fit "Nej",
+// Accepttest 2 og 3 i SPEC-postmortem-2a-vaerd-at-se-paa.md, skrevet før bygningen: kortet Meldesamtalen i
+// analysevinduet med FIT, UDGANG og SLEM (fra SPEC-postmortem-7-overskuelighed.md én række mærker under bordet), "Spørg hinanden" kun ved måske, fit "Nej",
 // meldt uden dækning og fit "Ja" med en kontrakt uden for fittets farve og sans (Franks svar 3, 18. nov. 2026), og de to
 // linjer om overstikket og hvem der ejede spillet. Spørgsmålene står kun i src/tekster.ts.
 import { cleanup, screen, within } from '@testing-library/react';
@@ -33,8 +33,9 @@ function andenTrumf(s: { kontrakt: string | null; spilfoerer: string | null; ret
 }
 
 const kortet = () => screen.getByRole('region', { name: 'Meldesamtalen' });
-const felter = () => within(kortet()).getAllByRole('listitem').filter((li) => li.classList.contains('status-felt')).map(tekst);
-const fold = (navn: string) => within(kortet()).getByText(navn, { selector: 'summary' }).closest('details')!;
+const felter = () => [...kortet().querySelectorAll('.melde-status li')].map(tekst);
+const fold = (navn: string) => within(kortet()).getByText(navn, { selector: 'h3' }).closest<HTMLElement>('.melde-punkt')!;
+const summary = () => tekst(kortet().querySelector('summary'));
 const spørgsmål = (d: Element) => [...d.querySelectorAll('.spoerg li')].map(tekst);
 const linje = (navn: string) => tekst(within(kortet()).getByText(navn).nextElementSibling);
 
@@ -62,42 +63,40 @@ function med(m: Partial<Meldesamtale>, data: Analyse = par3287(), nummer = 1): A
 const niveau = (svar: Svar, borde: number, meldt = false, stik = [{ farve: 'S', stik: 10 }], af = 7): Niveau => ({ svar, stik, borde, af, meldt });
 
 describe('Meldesamtalen, 16. november', () => {
-  it('står øverst i analysevinduet, før bordet', () => {
+  it('står under bordet og "Sådan spilles den" med én lukket fold', () => {
     vis('#/spil/1', par3287(), PAR_3287_URL);
     const k = kortet();
-    expect(k.compareDocumentPosition(screen.getByRole('figure', { name: /^Bordet/ })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(k.compareDocumentPosition(screen.getByRole('figure', { name: /^Bordet/ })) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    expect(k.compareDocumentPosition(screen.getByRole('region', { name: 'Sådan spilles den' })) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    expect([...k.querySelectorAll('details')].map((d) => d.open)).toEqual([false]);
     expect(tekst(within(k).getByRole('heading', { level: 2 }))).toBe('Meldesamtalen');
   });
 
   it('spil 1: fit ja, udgang ja, slem måske med 0 af 7 borde og spørgsmålene til slem og trumffarven', () => {
     vis('#/spil/1', par3287(), PAR_3287_URL);
-    expect(felter()).toEqual(['Fit ✓ Ja 9 hjerter', 'Udgang ✓ Ja 7 af 7 borde', 'Slem ~ Måske 0 af 7 borde']);
+    expect(felter()).toEqual(['✓ Fit: 9 hjerter', '✓ Udgang: 7 af 7 borde', '~ Slem: 0 af 7 borde']);
     const slem = fold('Slem: måske');
-    expect(slem.open).toBe(true);
     expect(tekst(slem)).toContain('Facit: 12 stik i sans og hjerter med åbne kort; 0 af 7 borde meldte slem.');
-    expect(tekst(slem.querySelector('.spoerg-titel'))).toBe('Spørg hinanden');
     expect(spørgsmål(slem)).toEqual(SPØRG.slemMåske);
     // N 4♠ med 9 hjerter: kontrakten er hverken i fittets farve eller i sans (Franks svar 3).
-    expect(fold('Fit: ja').open).toBe(true);
     expect(spørgsmål(fold('Fit: ja'))).toEqual(SPØRG.trumf);
-    expect(fold('Udgang: ja').open).toBe(false);
     expect(spørgsmål(fold('Udgang: ja'))).toEqual([]);
     expect(tekst(fold('Fit: ja'))).toContain('9 hjerter (6–3).');
     expect(tekst(fold('Udgang: ja'))).toContain('Facit: 12 stik i sans og hjerter med åbne kort; 7 af 7 borde meldte udgang.');
     // De folder med spørgsmål står først (som på skærm 2), i rækkefølgen fit, udgang, slem.
-    expect([...kortet().querySelectorAll('summary')].map(tekst)).toEqual(['Fit: ja', 'Slem: måske', 'Udgang: ja']);
+    expect([...kortet().querySelectorAll('h3')].map(tekst)).toEqual(['Fit: ja', 'Slem: måske', 'Udgang: ja']);
+    expect(summary()).toBe('Spørg hinanden (4)');
     expect(linje('Var overstikket afgørende?')).toBe('Ja');
     expect(linje('Hvem ejede spillet?')).toBe('I (ingen konkurrence)');
   });
 
   it('spil 17: udgang meldt uden dækning, slem "–" og konkurrence med trumftallet', () => {
     vis('#/spil/17', par3287(), PAR_3287_URL);
-    expect(felter()).toEqual(['Fit ✓ Ja 9 klør', 'Udgang ✗ Nej 2 af 7 borde', 'Slem – kun ved udgang']);
+    expect(felter()).toEqual(['✓ Fit: 9 klør', '✗ Udgang: 2 af 7 borde', 'Slem: –']);
     const udgang = fold('Udgang: nej');
-    expect(udgang.open).toBe(true);
     expect(tekst(udgang)).toContain('Facit: 8 stik i hjerter og klør med åbne kort; 2 af 7 borde meldte udgang.');
     expect(spørgsmål(udgang)).toEqual(SPØRG.udgangUden);
-    expect(within(kortet()).queryByText(/^Slem:/, { selector: 'summary' })).toBeNull();
+    expect(within(kortet()).queryByText(/^Slem:/, { selector: 'h3' })).toBeNull();
     expect(linje('Hvem ejede spillet?')).toBe(
       'Modparten (konkurrence) Trumf: jer 9 klør, modparten 8 spar, i alt 17 (loven om totale stik). Bedst for jer: at forsvare mod 3♠.',
     );
@@ -108,13 +107,10 @@ describe('Meldesamtalen, 16. november', () => {
     const s7 = data.spil.find((s) => s.nummer === 7)!;
     expect([s7.kontrakt, s7.spilfoerer, s7.retning]).toEqual(['2D', 'S', 'NS']);
     vis('#/spil/7', data, PAR_3287_URL);
-    expect(felter()[0]).toBe('Fit ✓ Ja 8 hjerter');
+    expect(felter()[0]).toBe('✓ Fit: 8 hjerter');
     const fit = fold('Fit: ja');
-    expect(fit.open).toBe(true);
-    expect(tekst(fit.querySelector('.spoerg-titel'))).toBe('Spørg hinanden');
     expect(spørgsmål(fit)).toEqual(['Var trumffarven den rigtige?']);
-    expect(`${tekst(fit.querySelector('.spoerg-titel'))}: ${spørgsmål(fit).join(' ')}`).toBe('Spørg hinanden: Var trumffarven den rigtige?');
-    expect(tekst(kortet().querySelector('summary'))).toBe('Fit: ja');
+    expect(summary()).toBe('Spørg hinanden (1)');
   });
 
   it('konstrueret: trumfspørgsmålet kommer ikke ved sans, i fittets farve, når modparten spillede, eller ved fit nej', () => {
@@ -136,32 +132,27 @@ describe('Meldesamtalen, 16. november', () => {
 
   it('konstrueret: udgang måske uden at have meldt den har spørgsmålene til udgang', () => {
     vis('#/spil/1', med({ udgang: niveau('maaske', 2), slem: niveau('nej', 0) }), PAR_3287_URL);
-    expect(felter()).toEqual(['Fit ✓ Ja 9 hjerter', 'Udgang ~ Måske 2 af 7 borde', 'Slem ✗ Nej 0 af 7 borde']);
-    expect(fold('Udgang: måske').open).toBe(true);
+    expect(felter()).toEqual(['✓ Fit: 9 hjerter', '~ Udgang: 2 af 7 borde', '✗ Slem: 0 af 7 borde']);
     expect(spørgsmål(fold('Udgang: måske'))).toEqual(SPØRG.udgangMåske);
-    // Slem: nej, når I ikke meldte slem, har ingen spørgsmål og er foldet sammen (forslag 9).
-    expect(fold('Slem: nej').open).toBe(false);
+    // Slem: nej, når I ikke meldte slem, har ingen spørgsmål (forslag 9).
     expect(spørgsmål(fold('Slem: nej'))).toEqual([]);
   });
 
   it('konstrueret: fit nej har spørgsmålene til fit', () => {
     vis('#/spil/1', med({ fit: { svar: 'nej', farve: 'S', kort: 7, fordeling: [4, 3] } }), PAR_3287_URL);
-    expect(felter()[0]).toBe('Fit ✗ Nej 7 spar');
-    expect(fold('Fit: nej').open).toBe(true);
+    expect(felter()[0]).toBe('✗ Fit: 7 spar');
     expect(tekst(fold('Fit: nej'))).toContain('7 spar (4–3): ingen farve med 8 kort.');
     expect(spørgsmål(fold('Fit: nej'))).toEqual(SPØRG.fit);
   });
 
-  it('konstrueret: udgang nej uden at have meldt den er foldet sammen uden spørgsmål', () => {
+  it('konstrueret: udgang nej uden at have meldt den har ingen spørgsmål', () => {
     vis('#/spil/1', med({ udgang: niveau('nej', 0, false, [{ farve: 'S', stik: 9 }]), slem: null }), PAR_3287_URL);
-    expect(felter().slice(1)).toEqual(['Udgang ✗ Nej 0 af 7 borde', 'Slem – kun ved udgang']);
-    expect(fold('Udgang: nej').open).toBe(false);
+    expect(felter().slice(1)).toEqual(['✗ Udgang: 0 af 7 borde', 'Slem: –']);
     expect(spørgsmål(fold('Udgang: nej'))).toEqual([]);
   });
 
   it('konstrueret: slem meldt uden dækning har spørgsmålene til slem uden dækning', () => {
     vis('#/spil/1', med({ slem: niveau('nej', 0, true, [{ farve: 'S', stik: 11 }]) }), PAR_3287_URL);
-    expect(fold('Slem: nej').open).toBe(true);
     expect(spørgsmål(fold('Slem: nej'))).toEqual(SPØRG.slemUden);
   });
 
@@ -195,7 +186,7 @@ describe('Meldesamtalen ved holdturnering', () => {
     const data = hold();
     const nr = data.spil.find((s) => s.spillet)!.nummer;
     vis(`#/spil/${nr}`, med({ udgang: niveau('ja', 1, true, [{ farve: 'NT', stik: 9 }], 1), slem: niveau('nej', 0, false, [{ farve: 'NT', stik: 9 }], 1) }, data, nr), HOLD_URL, vaelg());
-    expect(felter().slice(1)).toEqual(['Udgang ✓ Ja det andet bord', 'Slem ✗ Nej ikke det andet bord']);
+    expect(felter().slice(1)).toEqual(['✓ Udgang: det andet bord', '✗ Slem: ikke det andet bord']);
     expect(tekst(fold('Udgang: ja'))).toContain('Facit: 9 stik i sans med åbne kort; det andet bord meldte udgang.');
     expect(tekst(fold('Slem: nej'))).toContain('Facit: 9 stik i sans med åbne kort; det andet bord meldte ikke slem.');
   });
@@ -227,10 +218,9 @@ describe('Spørg hinanden', () => {
         m.udgang.svar === 'maaske' ? SPØRG.udgangMåske : m.udgang.svar === 'nej' && m.udgang.meldt && !m.slem?.meldt ? SPØRG.udgangUden : [],
         m.slem?.svar === 'maaske' ? SPØRG.slemMåske : m.slem?.svar === 'nej' && m.slem.meldt ? SPØRG.slemUden : [],
       ].flat();
-      const vist = [...kortet().querySelectorAll('details')].flatMap((d) => (d.open ? spørgsmål(d) : []));
+      const vist = [...kortet().querySelectorAll('details')].flatMap(spørgsmål);
       expect(vist.sort(), `spil ${s.nummer}`).toEqual([...ventet].sort());
-      // Lukkede folder har ingen spørgsmål.
-      expect([...kortet().querySelectorAll('details:not([open])')].flatMap(spørgsmål), `spil ${s.nummer}`).toEqual([]);
+      expect(summary(), `spil ${s.nummer}`).toBe(ventet.length ? `Spørg hinanden (${ventet.length})` : 'Facit');
       cleanup();
     }
     // N 4♠ med 9 hjerter, S 2♦ med 8 hjerter og S 2♦ med 8 hjerter.

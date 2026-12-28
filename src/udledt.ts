@@ -1,5 +1,5 @@
 /** Det, appen udleder af svaret: middel, summer, mærker, feltets grupper og hp. Ingen beregning af bridge her. */
-import { kontrakt, kort, medFortegn, parKontrakt } from './format';
+import { decimaler, kontrakt, kort, medFortegn, parKontrakt } from './format';
 import { T } from './tekster';
 import type { Analyse, DykMaerke, Faktorer, Maerke, Plads, Spil, TeknikMaerke } from './typer';
 import { FAKTORER } from './typer';
@@ -38,17 +38,50 @@ export function udspilTekst(s: Spil): string | null {
   return forkertUdspil(s) ? T.spil.forkertUdspil(kort(s.udspil)) : kort(s.udspil);
 }
 
-/** Stik, modparten gav væk: flere stik til parret som spilfører, færre til modpartens spilfører. */
-export function modpartensStik(s: Spil): number | null {
-  const efter = efterUdspil(s);
-  if (s.stik === null || efter === null || !s.spilfoerer) return null;
-  return viSpillede(s) ? s.stik - efter : efter - s.stik;
+/** Held og uheld i tre dele (SPEC-postmortem-7-overskuelighed.md). */
+export interface HeldDele {
+  spil: number;
+  udspil: number;
+  borde: number;
+}
+
+/**
+ * Spillets held i tre dele: modpartens spil (fejlene, og med et tastet forløb også det, modpartens kort og claimet
+ * flyttede i forhold til v1), modpartens udspil mod parrets kontrakt og resten, som kommer fra de andre borde.
+ */
+export function spilHeld(s: Spil): HeldDele {
+  if (!s.faktorer) return { spil: 0, udspil: 0, borde: 0 };
+  const spil = (s.modpartensFejl ?? 0) + (s.kortForKort ? s.faktorer.held - s.kortForKort.v1.held : 0);
+  const udspil = s.udspilseffekt?.udspilAf === 'modparten' ? s.udspilseffekt.point : 0;
+  return { spil, udspil, borde: s.faktorer.held - spil - udspil };
+}
+
+/**
+ * Turneringens held i tre dele, afrundet, så de viste tal lægger op til det viste Held og uheld. Resten har også de
+ * justerede scorer, som står i summen uden at være på et spil med faktorer.
+ */
+export function heldDele(a: Analyse): HeldDele {
+  const d = decimaler(a.turnering.form);
+  const rund = (n: number) => Number(n.toFixed(d));
+  const l = a.spil.map(spilHeld);
+  const spil = rund(l.reduce((n, x) => n + x.spil, 0));
+  const udspil = rund(l.reduce((n, x) => n + x.udspil, 0));
+  return { spil, udspil, borde: rund(rund(a.faktorer.held) - spil - udspil) };
+}
+
+/** Mindst så mange point eller imp skal modparten have givet, før spillet får mærket. */
+const MODPARTEN_MINDST = 2;
+
+/** Det, modpartens spil og udspil gav på spillet, når det er nok til et mærke ("Modparten +4"); ellers null. */
+export function modpartenGav(s: Spil): number | null {
+  const { spil, udspil } = spilHeld(s);
+  return spil + udspil >= MODPARTEN_MINDST ? spil + udspil : null;
 }
 
 /**
  * Mærket i spillisten (SPEC-postmortem-1c-app.md, skærm 3 og Afklaret): den mest negative af spilføring, udspil, resten
- * af modspillet og meldinger; er ingen negativ, modpartens fejl ("Modpartens fejl +1 stik"); ellers Bedste kontrakt
- * eller Bedste modspil. Spilføring og modspil er aldrig positive: modpartens fejl står under held og uheld.
+ * af modspillet og meldinger; er ingen negativ, Bedste kontrakt eller Bedste modspil. Spilføring og modspil er aldrig
+ * positive: det, modparten gav væk, står under held og uheld og i mærket fra `modpartenGav`.
  */
 export function maerke(s: Spil): { tekst: string; art: Art } {
   if (!s.spillet || !s.faktorer) return { tekst: T.maerke.ikkeSpillet, art: 'neutral' };
@@ -66,8 +99,6 @@ export function maerke(s: Spil): { tekst: string; art: Art } {
     if (mindst[0] === 'udspil' && s.ddFoer !== null && efter !== null) return { tekst: T.maerke.udspil(medFortegn(s.ddFoer - efter)), art: 'miss' };
     if (mindst[0] === 'modspil' && kendt) return { tekst: T.maerke.modspil(medFortegn(efter! - s.stik!)), art: 'miss' };
   }
-  const gavVæk = modpartensStik(s);
-  if ((s.modpartensFejl ?? 0) > 0 && gavVæk !== null && gavVæk > 0) return { tekst: T.maerke.modpartensFejl(medFortegn(gavVæk)), art: 'neutral' };
   return { tekst: viSpillede(s) || s.kontrakt === 'Pas' ? T.maerke.bedsteKontrakt : T.maerke.bedsteModspil, art: 'ok' };
 }
 

@@ -8,7 +8,7 @@ import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
 import { Farver, FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import { MeldesamtaleKort } from './Meldesamtale';
 import { NotatKort } from './Notat';
-import { Raad } from './Raad';
+import { SpilPlan } from './SpilPlan';
 import { UdspilKort } from './Udspil';
 
 const KOLONNER: [Benaevnelse, string][] = [['C', '♣'], ['D', '♦'], ['H', '♥'], ['S', '♠'], ['NT', 'NT']];
@@ -149,16 +149,12 @@ export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) 
           )}
         </div>
 
-        {/* SPEC-postmortem-2a: Meldesamtalen øverst i analysevinduet (skærm 2). */}
-        <MeldesamtaleKort key={s.nummer} a={a} s={s} />
-
         <div className="spil-gitter">
           <div className="kort bord-kort">
             <Bridgebord spil={s} />
           </div>
 
           <div className="spil-hoejre">
-            <UdspilKort key={`udspil-${s.nummer}`} a={a} s={s} />
             <section className="kort ved-bordet" aria-labelledby="h-bordet">
               <h2 id="h-bordet">{T.spil.vedBordet}</h2>
               {!s.spillet ? (
@@ -223,6 +219,11 @@ export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) 
               )}
             </section>
 
+            {/* SPEC-postmortem-7-overskuelighed.md: først spillet, så meldingerne. */}
+            <SpilPlan key={`plan-${s.nummer}`} s={s} />
+            <MeldesamtaleKort key={`melde-${s.nummer}`} a={a} s={s} />
+            <UdspilKort key={`udspil-${s.nummer}`} a={a} s={s} />
+
             <section className="kort" aria-labelledby="h-dd">
               <div className="kort-hoved">
                 <h2 id="h-dd">{T.spil.dd}</h2>
@@ -279,8 +280,6 @@ export function SpilVindue({ svar, nummer }: { svar: Analyse; nummer: number }) 
             {s.spillet && s.faktorer && <SpilFaktorer key={s.nummer} a={a} s={s} />}
 
             <KortForKortKort s={s} />
-
-            <Raad spil={s} />
 
             <p className="note fod-note">{T.spil.note}</p>
           </div>

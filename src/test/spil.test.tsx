@@ -21,7 +21,10 @@ describe('Analysevinduet, spil 7 i 452', () => {
     const bordet = screen.getByRole('figure', { name: /^Bordet/ });
     for (const [plads, navn] of PLADSER) {
       const hånd = bordet.querySelector(`[data-plads="${plads}"]`)!;
-      expect(tekst(hånd.querySelector('.plads-navn'))).toMatch(new RegExp(`^${navn} · \\d+ hp`));
+      // Verdenshjørnet og hp står på hver sin linje ved alle fire hænder.
+      expect(tekst(hånd.querySelector('.plads-side'))).toBe(navn);
+      expect(tekst(hånd.querySelector('.plads-hp'))).toMatch(/^\d+ hp/);
+      expect(tekst(hånd.querySelector('.plads-navn'))).toMatch(new RegExp(`^${navn} \\d+ hp`));
       const farver = s.haender[plads].split('.');
       expect([...hånd.querySelectorAll('.farve')].map(tekst)).toEqual(farver.map((k, i) => `${SYMBOL[i]} ${farve(k) || '—'}`));
     }
@@ -118,7 +121,8 @@ describe('Analysevinduet, spil 7 i 452', () => {
     cleanup();
     vis('#/aften', par());
     const række1 = within(screen.getByRole('list', { name: 'Spillene' })).getAllByRole('link')[0];
-    expect(tekst(række1.querySelector('.maerke'))).toBe('Modpartens fejl +1 stik');
+    expect(tekst(række1.querySelector('.maerke'))).toBe('Bedste modspil');
+    expect(tekst(række1.querySelector('.modparten-maerke'))).toBe('Modparten +9');
   });
 
   it('forrige og næste spil virker', async () => {
