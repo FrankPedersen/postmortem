@@ -166,13 +166,14 @@ describe('Spilnotatet i analysevinduet', () => {
     expect(noter(par3287())[1]).toMatchObject({ aftale: 'uklar', melderMente: '4♠ er minimum', makkerTroede: 'kan være stærk', naesteGang: 'Slem først', erAftale: true });
   });
 
-  it('Dybdeanalyse viser tjeklisterne, Hurtig gør ikke', () => {
+  it('Dybdeanalyse viser tjeklisten til spillet, Hurtig gør ikke', () => {
     vis('#/spil/1', par3287(), PAR_3287_URL);
     fireEvent.click(screen.getByRole('button', { name: /Næste gang gør vi/ }));
     expect(screen.queryByText('Tjekliste: spilleplan')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Dybdeanalyse' }));
     expect(screen.getByText('Tjekliste: spilleplan')).toBeTruthy();
-    expect(screen.getByText('Tjekliste: modspil')).toBeTruthy();
+    // Spil 1: Nord spillede 4♠ (SPEC-postmortem-7-overskuelighed.md: kun den, der passer).
+    expect(screen.queryByText('Tjekliste: modspil')).toBeNull();
   });
 });
 

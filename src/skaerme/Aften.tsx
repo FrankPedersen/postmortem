@@ -3,7 +3,7 @@ import { dato, decimaler, kontrakt, medFortegn, tal } from '../format';
 import { T } from '../tekster';
 import type { Analyse, Maerke, Spil, VaelgSvar } from '../typer';
 import { FAKTORER } from '../typer';
-import { ALLE_MAERKER, faktorSum, holdNavn, maerke, resultatArt, spilSum, tagetVedBordet, teknikMaerker, teknikTekst, udspilTekst } from '../udledt';
+import { ALLE_MAERKER, faktorSum, heldDele, holdNavn, maerke, modpartenGav, resultatArt, spilSum, tagetVedBordet, teknikMaerker, teknikTekst, udspilTekst } from '../udledt';
 import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
 import { Farver, FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import type { Valg } from '../vaerd';
@@ -39,6 +39,12 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
   // Filteret "Værd at se på" viser de 8 på listen i spillenes rækkefølge.
   const værd = a.spil.filter((s) => a.vaerdAtSePaa?.liste.includes(s.nummer));
   const vist = filter === 'alle' ? a.spil : filter === 'tabte' ? tabte : filter === 'vaerd' ? værd : med(filter);
+  // SPEC-postmortem-7-overskuelighed.md: tre ens felter med tallet øverst; teknikkerne står på deres egen række.
+  const FELTER: ['alle' | 'vaerd' | 'tabte', string, number][] = [
+    ['alle', T.aften.alle, antal],
+    ...(a.vaerdAtSePaa ? ([['vaerd', T.vaerd.filter, værd.length]] as ['vaerd', string, number][]) : []),
+    ['tabte', T.aften.tabte, tabte.length],
+  ];
   const taget = tagetVedBordet(a);
   const ingenTeknik = MAERKER.every((m) => med(m).length === 0);
   const iAlt = faktorSum(a.faktorer);
@@ -46,7 +52,7 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
   const enhed = T.aften.enhed[form];
   const retning = a.deltager.retning ? T.retning[a.deltager.retning] : '';
   const navn = holdNavn(a, vaelg);
-  const modpartensFejl = a.spil.reduce((sum, s) => sum + (s.modpartensFejl ?? 0), 0);
+  const held = heldDele(a);
   // Parpoint med én decimal som bridge.dk (SPEC-postmortem-1d-point.md); imp er heltal.
   const d = decimaler(form);
   const info = useInfo();
@@ -110,12 +116,16 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
                 </li>
               );
             })}
-            {modpartensFejl > 0 && (
-              <li className="del">
-                <span className="navn">{T.aften.herafFejl}</span>{' '}
-                <span className="vaerdi held">{medFortegn(modpartensFejl, d)}</span>
-              </li>
-            )}
+            <li className="held-del">
+              <ul className="held-dele" aria-label={T.aften.heldTitel}>
+                {(['spil', 'udspil', 'borde'] as const).map((k) => (
+                  <li key={k}>
+                    <strong>{medFortegn(held[k], d)}</strong> <span>{T.aften.held[k]}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="note">{T.aften.heldNote[form]}</p>
+            </li>
             <li className="i-alt">
               <span className="navn">{T.aften.iAlt[form]}</span>{' '}
               <span className="vaerdi">{medFortegn(iAlt, d)}</span>
@@ -132,7 +142,7 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
           <p className="note">{T.aften.note}</p>
         </section>
 
-        {a.teknikker && (
+        {a.teknikker && !ingenTeknik && (
           <section className="kort" aria-labelledby="h-teknikker">
             <div className="kort-hoved">
               <h2 id="h-teknikker">{T.teknik.kortTitel}</h2>
@@ -152,38 +162,35 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
                 </li>
               )}
             </ul>
-            <p className="note">{ingenTeknik ? T.teknik.ingen : T.teknik.note}</p>
+            <p className="note">{T.teknik.note}</p>
           </section>
         )}
 
         <section className="spillene" aria-labelledby="h-spillene">
-          <div className="kort-hoved">
-            <h2 id="h-spillene">{T.aften.spillene}</h2>
-            <span className="hint">{T.aften.spilleneHint}</span>
-          </div>
+          <h2 id="h-spillene">{T.aften.spillene}</h2>
           <div className="filtre" role="group" aria-label={T.aften.filtre}>
-            <button type="button" className="filter" aria-pressed={filter === 'alle'} onClick={() => setFilter('alle')}>
-              {T.aften.alle(antal)}
-            </button>
-            {a.teknikker &&
-              MAERKER.map((m) => (
-                <button key={m} type="button" className="filter" aria-pressed={filter === m} disabled={med(m).length === 0} onClick={() => setFilter(m)}>
-                  {T.teknik.filter[m](med(m).length)}
+            <div className="filter-felter">
+              {FELTER.map(([navn, tekst, n]) => (
+                <button key={navn} type="button" className="filter-felt" aria-pressed={filter === navn} disabled={n === 0} onClick={() => setFilter(navn)}>
+                  <span className="filter-antal">{n}</span> <span>{tekst}</span>
                 </button>
               ))}
-            <button type="button" className="filter" aria-pressed={filter === 'tabte'} onClick={() => setFilter('tabte')}>
-              {T.aften.tabte(tabte.length)}
-            </button>
-            {/* SPEC-postmortem-2a: "Værd at se på · 8" efter de filtre, der var der før. */}
-            {a.vaerdAtSePaa && (
-              <button type="button" className="filter" aria-pressed={filter === 'vaerd'} disabled={værd.length === 0} onClick={() => setFilter('vaerd')}>
-                {T.vaerd.filter(værd.length)}
-              </button>
+            </div>
+            {a.teknikker && !ingenTeknik && (
+              <div className="filter-teknik">
+                <span className="hint">{T.aften.teknik}</span>
+                {MAERKER.filter((m) => med(m).length > 0).map((m) => (
+                  <button key={m} type="button" className="filter" aria-pressed={filter === m} onClick={() => setFilter(m)}>
+                    {T.teknik.filter[m](med(m).length)}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
           <ol className="spil-liste" aria-labelledby="h-spillene">
             {vist.map((s) => {
               const m = maerke(s);
+              const gav = modpartenGav(s);
               const art = resultatArt(a, s);
               return (
                 <li key={s.nummer}>
@@ -203,6 +210,7 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
                           <span className={`maerke ${m.art}`}>
                             <Farver>{m.tekst}</Farver>
                           </span>
+                          {gav !== null && <span className="modparten-maerke">{T.aften.modparten(medFortegn(gav, d))}</span>}
                         </span>
                       )}
                     </span>{' '}
@@ -224,7 +232,6 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
               );
             })}
           </ol>
-          {vist.length === 0 && filter === 'tabte' && <p className="note">{T.aften.ingenTabte}</p>}
         </section>
       </Side>
       <Sidefod />

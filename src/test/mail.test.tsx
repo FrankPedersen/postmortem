@@ -75,24 +75,28 @@ describe('Send turneringen til makker (#/mail)', () => {
     expect(t.endsWith('www.kontraktbridge.dk/postmortem/')).toBe(true);
   });
 
-  it('"1. Kopiér gennemgangen" lægger teksten i udklipsholderen og siger det', async () => {
+  it('"Kopiér teksten" lægger teksten i udklipsholderen og siger det', async () => {
     const writeText = udklipsholder();
     vis('#/mail', par3287(), PAR_3287_URL);
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: '1. Kopiér gennemgangen' })));
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Kopiér teksten' })));
     expect(writeText).toHaveBeenCalledWith(REFERENCE);
     expect(tekst(screen.getByRole('status'))).toBe('Gennemgangen er kopieret.');
   });
 
-  it('"2. Åbn mail, og sæt ind" åbner mailto med emnet og en kort tekst', () => {
+  it('"Åbn mail" kopierer teksten og åbner mailto med emnet i samme tryk', async () => {
+    const writeText = udklipsholder();
     vis('#/mail', par3287(), PAR_3287_URL);
-    const link = screen.getByRole('link', { name: '2. Åbn mail, og sæt ind' });
+    const link = screen.getByRole('link', { name: 'Åbn mail' });
     const href = link.getAttribute('href')!;
     expect(href.startsWith('mailto:?subject=')).toBe(true);
     const q = new URLSearchParams(href.slice('mailto:?'.length));
     expect(q.get('subject')).toBe('Post Mortem: 16. november, 50,4 %');
-    expect(q.get('body')).toBe('Gennemgangen er kopieret og sættes ind her.');
-    expect(tekst(screen.getByText(/^Mailen åbner med emnet/))).toBe(
-      'Mailen åbner med emnet "Post Mortem: 16. november, 50,4 %". Teksten sættes ind i mailen. På telefonen åbner del-knappen i stedet, og teksten kommer med af sig selv.',
+    expect(q.get('body')).toBe('Gennemgangen er kopieret og sættes ind her med Ctrl+V.');
+    await act(async () => fireEvent.click(link));
+    expect(writeText).toHaveBeenCalledWith(REFERENCE);
+    expect(tekst(screen.getByRole('status'))).toBe('Gennemgangen er kopieret.');
+    expect(tekst(screen.getByText(/^Knappen kopierer teksten/))).toBe(
+      'Knappen kopierer teksten og åbner en mail med emnet "Post Mortem: 16. november, 50,4 %". Teksten sættes ind med Ctrl+V. På telefonen åbner del-knappen i stedet, og teksten kommer med af sig selv.',
     );
   });
 
@@ -102,7 +106,7 @@ describe('Send turneringen til makker (#/mail)', () => {
     const matchMedia = (q: string) => ({ matches: q.includes('coarse'), media: q, addEventListener() {}, removeEventListener() {} });
     Object.defineProperty(window, 'matchMedia', { value: matchMedia, configurable: true });
     vis('#/mail', par3287(), PAR_3287_URL);
-    await act(async () => fireEvent.click(screen.getByRole('link', { name: '2. Åbn mail, og sæt ind' })));
+    await act(async () => fireEvent.click(screen.getByRole('link', { name: 'Åbn mail' })));
     expect(share).toHaveBeenCalledWith({ title: 'Post Mortem: 16. november, 50,4 %', text: REFERENCE });
     delete (navigator as unknown as Record<string, unknown>).share;
     delete (window as unknown as Record<string, unknown>).matchMedia;
@@ -115,7 +119,7 @@ describe('Send turneringen til makker (#/mail)', () => {
     expect(navne.filter((n) => t.includes(n))).toEqual([]);
     expect(t).toContain('Bord 2, Nord–Syd · 16 spil');
     expect(t).toContain('Resultat: −15 imp mod jeres andet bord');
-    const q = new URLSearchParams(screen.getByRole('link', { name: '2. Åbn mail, og sæt ind' }).getAttribute('href')!.slice('mailto:?'.length));
+    const q = new URLSearchParams(screen.getByRole('link', { name: 'Åbn mail' }).getAttribute('href')!.slice('mailto:?'.length));
     expect(q.get('subject')).toBe('Post Mortem: 11. november, −15 imp');
   });
 

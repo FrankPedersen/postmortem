@@ -24,7 +24,7 @@ const INFO_PAR = [
   'Point er parpoint. På hvert spil får I 2 point for hvert par i feltet, I slår, og 1 for hvert, I deler med. Er et spil spillet færre gange, omregnes pointene, så alle spil tæller lige meget, som hos bridge.dk. Middel er halvdelen af det mulige, altså 50 %. Tallene viser, hvor mange point I lå over eller under middel, og hvad der flyttede dem:',
   'Meldinger (begge sider): forskellen mellem den spillede kontrakt og det bedste, der kunne meldes med åbne kort.',
   'Spilføring og Modspil: stik, I tabte i forhold til åbne kort. De er nul eller negative.',
-  'Held og uheld: resten, altså det, feltet gjorde anderledes, uden at I gjorde noget forkert. Modpartens fejl tæller med her.',
+  'Held og uheld: resten, altså det, der skete, uden at I gjorde noget forkert. Tallet er delt i modpartens spil, modpartens udspil og de andre borde.',
   'Summen er jeres point mod middel.',
 ];
 const FEDE_PAR = ['Point', 'Middel', 'Meldinger (begge sider):', 'Spilføring', 'Modspil:', 'Held og uheld:'];

@@ -61,7 +61,7 @@ describe.each([
     expect(tekst(række(område, iAlt))).toBe(`${iAlt} ${fmt(sum, true)}`);
   });
 
-  it('spilføring og modspil er højst 0, og modpartens fejl står under Held og uheld', () => {
+  it('spilføring og modspil er højst 0, og Held og uheld er delt i tre', () => {
     vísAften();
     const a = data();
     expect(a.faktorer.spilfoering).toBeLessThanOrEqual(0);
@@ -69,7 +69,8 @@ describe.each([
     const fejl = a.spil.reduce((s, x) => s + (x.modpartensFejl ?? 0), 0);
     expect(fejl).toBeGreaterThan(0);
     const område = screen.getByRole('region', { name: 'Hvor gik pointene?' });
-    expect(tekst(række(område, 'Heraf modpartens fejl'))).toBe(`Heraf modpartens fejl ${fmt(fejl, true)}`);
+    // SPEC-postmortem-7-overskuelighed.md: tre talfelter i stedet for linjen "Heraf modpartens fejl".
+    expect(tekst(within(område).getByText('Modpartens spil').closest('li'))).toBe(`${fmt(fejl, true)} Modpartens spil`);
   });
 
   it('boksen Største forbedring nævner den faktor, svaret peger på', () => {
@@ -97,8 +98,8 @@ describe.each([
   it('filteret Tabte point viser kun spil med negativ sum, og Alle viser dem igen', () => {
     vísAften();
     const a = data();
-    const alle = screen.getByRole('button', { name: /^Alle/ });
-    const tabte = screen.getByRole('button', { name: /^Tabte point/ });
+    const alle = screen.getByRole('button', { name: /Alle spil$/ });
+    const tabte = screen.getByRole('button', { name: /Tabte point$/ });
     expect(alle.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(tabte);
     expect(tabte.getAttribute('aria-pressed')).toBe('true');
@@ -107,12 +108,12 @@ describe.each([
     expect(negative.length).toBeGreaterThan(0);
     expect(negative.length).toBeLessThan(a.spil.length);
     expect(spilListe().map((l) => l.getAttribute('href'))).toEqual(negative.map((s) => `#/spil/${s.nummer}`));
-    expect(tekst(tabte)).toBe(`Tabte point · ${negative.length}`);
+    expect(tekst(tabte)).toBe(`${negative.length} Tabte point`);
     fireEvent.click(alle);
     expect(spilListe()).toHaveLength(a.spil.length);
   });
 
-  it('mærket viser spillets mest negative faktor, ellers modpartens fejl, ellers bedste kontrakt eller modspil', () => {
+  it('mærket viser spillets mest negative faktor, ellers bedste kontrakt eller modspil', () => {
     vísAften();
     const a = data();
     const links = spilListe();
@@ -137,8 +138,7 @@ describe.each([
           Modspil: `Modspil ${fmt(efter - s.stik!)} stik`,
           Meldinger: /^Meldinger: .+ var bedre$/,
         }[mindst[0]]!;
-      } else if (s.modpartensFejl! > 0) ventet = `Modpartens fejl ${fmt(vi ? s.stik! - efter : efter - s.stik!, true)} stik`;
-      else ventet = vi ? 'Bedste kontrakt' : 'Bedste modspil';
+      } else ventet = vi ? 'Bedste kontrakt' : 'Bedste modspil';
       // Spilføring og modspil er aldrig positive (modpartens fejl står under held).
       expect(mærker[0]).not.toMatch(/^(Spilføring|Modspil) \+/);
       if (typeof ventet === 'string') expect(mærker[0], `spil ${s.nummer}`).toBe(ventet);
