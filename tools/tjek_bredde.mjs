@@ -171,8 +171,7 @@ try {
     const synlig = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
     const ud = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > d.clientWidth + 0.5)
       .slice(0, 4).map((e) => e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ')[0] : ''));
-    // Sidefodens links står fra 1000 px som tætte kolonner på alle sider (docs/DESIGN.md) og måles kun under det.
-    const små = [...document.querySelectorAll('a[href], button, summary')].filter(synlig).filter((e) => innerWidth < 1000 || !e.closest('footer')).map((e) => [e, e.getBoundingClientRect()])
+    const små = [...document.querySelectorAll('a[href], button, summary')].filter(synlig).filter((e) => getComputedStyle(e).pointerEvents !== 'none').map((e) => [e, e.getBoundingClientRect()])
       .filter(([, r]) => r.width < 43.5 || r.height < 43.5)
       .map(([e, r]) => (e.getAttribute('aria-label') || e.textContent.trim()).slice(0, 30) + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
     // Ingen hånd eller pladsnavn må ligge oven i kompasset.
