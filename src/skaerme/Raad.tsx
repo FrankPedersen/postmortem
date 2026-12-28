@@ -1,6 +1,6 @@
 import { kort, kortGruppe, opremsning, SYMBOL } from '../format';
 import { T } from '../tekster';
-import type { DykMaerke, Maerke, Noeglebeslutning, Plads, Spil, TeknikMaerke } from '../typer';
+import type { DykMaerke, KrydsMaerke, Maerke, Noeglebeslutning, Plads, Spil, TeknikMaerke } from '../typer';
 import { erDyk, lagdeKortet, teknikMaerker, teknikTekst, viSpillede } from '../udledt';
 import type { SlutspilNavn } from '../udledt';
 import { Farver } from '../ui/Ramme';
@@ -109,12 +109,25 @@ function DykBlok({ spil, navn, m }: { spil: Spil; navn: 'dyk' | 'holdup'; m: Dyk
   );
 }
 
+/** Krydstrumfning: antallet af trumfninger og "Sådan spotter du den". */
+function KrydsBlok({ m }: { m: KrydsMaerke }) {
+  return (
+    <div className="teknik">
+      <h3>{T.raad.titel.krydstrumfning}</h3>
+      <p>{T.raad.krydsKort(m.antal, m.stik)}</p>
+      <div className="spot">
+        <span className="eyebrow">{T.raad.spotTitel}</span> <p>{T.raad.spot.krydstrumfning}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Råd til spilføringen: mærkerne med stik, nøglebeslutningerne og links til ordbogen. Uden indhold vises intet. */
 function Spilfoering({ spil }: { spil: Spil }) {
   const mærker = teknikMaerker(spil);
   const liste = spil.raad!.spilfoering;
   if (mærker.length === 0 && liste.length === 0) return null;
-  const opslag: (Maerke | 'slutspil')[] = mærker.length ? [...mærker.map((x) => x.navn), ...(mærker.some((x) => !erDyk(x)) ? (['slutspil'] as const) : [])] : [];
+  const opslag: (Maerke | 'slutspil')[] = mærker.length ? [...mærker.map((x) => x.navn), ...(mærker.some((x) => !erDyk(x) && x.navn !== 'krydstrumfning') ? (['slutspil'] as const) : [])] : [];
   return (
     <section className="kort raad" aria-labelledby="h-raad-spilfoering">
       <div className="kort-hoved">
@@ -131,7 +144,9 @@ function Spilfoering({ spil }: { spil: Spil }) {
       </div>
       <p className="raad-intro">{T.raad.intro}</p>
       {mærker.map((x) =>
-        erDyk(x) ? (
+        x.navn === 'krydstrumfning' ? (
+          <KrydsBlok key={x.navn} m={x.m} />
+        ) : erDyk(x) ? (
           x.m.side === 'spilfoering' && <DykBlok key={x.navn} spil={spil} navn={x.navn} m={x.m} />
         ) : (
           <TeknikBlok key={x.navn} spil={spil} navn={x.navn} m={x.m} />
@@ -203,7 +218,7 @@ function Modspil({ spil }: { spil: Spil }) {
         ))}
       </ol>
       {teknikMaerker(s).map((x) =>
-        erDyk(x) ? (
+        x.navn === 'krydstrumfning' ? null : erDyk(x) ? (
           x.m.side === 'modspil' && <DykBlok key={x.navn} spil={s} navn={x.navn} m={x.m} />
         ) : (
           <p className="teknik-mod" key={x.navn}>

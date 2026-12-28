@@ -54,6 +54,11 @@
    "somSpilfoerer": 0,
    "taget": 0
   },
+  "krydstrumfning": {
+   "spil": 2,
+   "somSpilfoerer": 2,
+   "taget": 2
+  },
   "spilfoerer": {
    "spil": 13,
    "ddStik": 12
@@ -244,6 +249,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -632,6 +638,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1019,6 +1026,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1445,6 +1453,7 @@
      "medTeknik": 9,
      "udenTeknik": 8
     },
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1810,6 +1819,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2186,6 +2196,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2613,6 +2624,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2969,6 +2981,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3390,6 +3403,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3812,6 +3826,7 @@
      "udenTeknik": 8
     },
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4181,7 +4196,9 @@
     "udspilAf": "modparten",
     "ukendt": true
    },
-   "maerker": [],
+   "maerker": [
+    "krydstrumfning"
+   ],
    "teknik": {
     "beregnet": true,
     "grund": null,
@@ -4192,6 +4209,11 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": {
+     "stik": 6,
+     "antal": 5,
+     "medTeknik": 8
+    },
     "kastIndSkvis": false
    },
    "raad": {
@@ -4571,6 +4593,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4969,6 +4992,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5325,6 +5349,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5713,6 +5738,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6065,6 +6091,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6454,6 +6481,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6849,6 +6877,7 @@
     },
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -7266,6 +7295,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -7619,6 +7649,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8027,6 +8058,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8405,7 +8437,9 @@
     "udspilAf": "modparten",
     "ukendt": false
    },
-   "maerker": [],
+   "maerker": [
+    "krydstrumfning"
+   ],
    "teknik": {
     "beregnet": true,
     "grund": null,
@@ -8416,6 +8450,11 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": {
+     "stik": 6,
+     "antal": 5,
+     "medTeknik": 10
+    },
     "kastIndSkvis": false
    },
    "raad": {
@@ -8812,6 +8851,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -9166,6 +9206,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -9576,6 +9617,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -9979,6 +10021,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -10330,6 +10373,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -10725,6 +10769,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11103,6 +11148,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11472,6 +11518,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11953,6 +12000,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -12330,6 +12378,7 @@
     "eliminering": null,
     "dyk": null,
     "holdup": null,
+    "krydstrumfning": null,
     "kastIndSkvis": false
    },
    "raad": {

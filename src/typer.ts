@@ -42,9 +42,9 @@ export type Faktorer = Record<Faktor, number>;
 
 /**
  * Mærkerne fra vindue 1b: en skvis eller et indspil er nødvendigt i de sidste seks stik (SVAR.md, Teknik og råd), og fra
- * vindue 3 eliminering mulig, dyk og hold-up (SPEC-postmortem-3-flere-teknikker.md).
+ * vindue 3 eliminering mulig, dyk og hold-up (SPEC-postmortem-3-flere-teknikker.md). Krydstrumfning er et mønster på linjen (SPEC-postmortem-8-krydstrumfning.md).
  */
-export type Maerke = 'skvis' | 'indspil' | 'eliminering' | 'dyk' | 'holdup';
+export type Maerke = 'skvis' | 'indspil' | 'eliminering' | 'dyk' | 'holdup' | 'krydstrumfning';
 /** De mærker, der er en nøglebeslutning i rådene. */
 export type NoegleMaerke = 'skvis' | 'indspil';
 export type Kuloer = 'S' | 'H' | 'D' | 'C';
@@ -73,6 +73,15 @@ export interface DykMaerke {
   udenTeknik: number;
 }
 
+/** Krydstrumfning: begge hænder trumfer mindst to stik, mens modparten har trumf tilbage (vindue 8). */
+export interface KrydsMaerke {
+  /** Det første trumfningsstik. */
+  stik: number;
+  /** Stik vundet ved trumfning på spilførersiden. */
+  antal: number;
+  medTeknik: number;
+}
+
 export interface Teknik {
   beregnet: boolean;
   grund: 'ikke spillet' | 'pas' | 'tid' | 'fejl' | null;
@@ -84,6 +93,7 @@ export interface Teknik {
   eliminering?: TeknikMaerke | null;
   dyk?: DykMaerke | null;
   holdup?: DykMaerke | null;
+  krydstrumfning?: KrydsMaerke | null;
   kastIndSkvis: boolean;
 }
 
@@ -121,6 +131,7 @@ export interface Teknikker {
   eliminering?: MaerkeTal;
   dyk?: MaerkeTal;
   holdup?: MaerkeTal;
+  krydstrumfning?: MaerkeTal;
   spilfoerer: { spil: number; ddStik: number };
 }
 
