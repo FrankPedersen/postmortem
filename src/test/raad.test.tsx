@@ -30,10 +30,12 @@ function førStik(s: Spil, stik: number): Record<Plads, string[]> {
 }
 
 describe('Råd til spilføringen, 452 spil 3 (skvis, parret var spilfører)', () => {
-  it('spilføringen står før modspillet, efter de fire faktorer', () => {
+  it('spilføringen står før modspillet, i folden under "Sådan spilles den"', () => {
     vis('#/spil/3', par());
     const h = overskrifter();
-    expect(h.indexOf('Hvor gik pointene?')).toBeLessThan(h.indexOf('Råd til spilføringen'));
+    expect(h.indexOf('Sådan spilles den')).toBeGreaterThan(-1);
+    expect(h.indexOf('Sådan spilles den')).toBeLessThan(h.indexOf('Råd til spilføringen'));
+    expect(spilføring().closest('details')!.open).toBe(false);
     expect(h.indexOf('Råd til spilføringen')).toBeLessThan(h.indexOf('Råd til modspillet'));
   });
 
@@ -156,7 +158,8 @@ describe('Råd til modspillet, 450 spil 9 (indspil mod holdet, der var i modspil
     const s = spil(hold(), 9);
     expect([s.retning, s.spilfoerer]).toEqual(['NS', 'W']);
     const h = overskrifter();
-    expect(h.indexOf('Råd til modspillet')).toBeGreaterThan(h.indexOf('Hvor gik pointene?'));
+    expect(h.indexOf('Sådan forsvares den')).toBeGreaterThan(-1);
+    expect(h.indexOf('Råd til modspillet')).toBeGreaterThan(h.indexOf('Sådan forsvares den'));
     expect(h.indexOf('Råd til modspillet')).toBeLessThan(h.indexOf('Spilførerens spil (modparten)'));
     expect(tekst(modspil().querySelector('.hint'))).toBe('I var i modspil');
   });

@@ -18,3 +18,4 @@ Planen, notatet fra afprøvningen og de udgivne specer til Post Mortem. En spec 
 - [SPEC-postmortem-4-fremdrift.md](SPEC-postmortem-4-fremdrift.md) – bjælke med "Regner spil i af n" under analysen (`POST /api/fremdrift`; funktionen udrulles efter Franks godkendelse, 22. december 2026).
 - [SPEC-postmortem-5-udspilsanalyse.md](SPEC-postmortem-5-udspilsanalyse.md) – "Var udspillet godt?" med mange mulige giv (`POST /api/udspil`; funktionen udrulles efter Franks godkendelse, 23. december 2026).
 - [SPEC-postmortem-6-kortdom.md](SPEC-postmortem-6-kortdom.md) – "Fejl eller uheld?": dom på hvert af parrets tastede kort (`POST /api/kortdom`; funktionen udrulles efter Franks godkendelse, 23. december 2026).
+- [SPEC-postmortem-7-overskuelighed.md](SPEC-postmortem-7-overskuelighed.md) – ryddelige filtre, Held og uheld i tre dele, nye tjeklister, kortene "Sådan spilles den" og "Sådan forsvares den", kompakt Meldesamtale og en mail med alle noter; kun appen (28. december 2026).

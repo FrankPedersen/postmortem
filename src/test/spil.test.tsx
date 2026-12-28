@@ -121,7 +121,8 @@ describe('Analysevinduet, spil 7 i 452', () => {
     cleanup();
     vis('#/aften', par());
     const række1 = within(screen.getByRole('list', { name: 'Spillene' })).getAllByRole('link')[0];
-    expect(tekst(række1.querySelector('.maerke'))).toBe('Modpartens fejl +1 stik');
+    expect(tekst(række1.querySelector('.maerke'))).toBe('Bedste modspil');
+    expect(tekst(række1.querySelector('.modparten-maerke'))).toBe('Modparten +9');
   });
 
   it('forrige og næste spil virker', async () => {

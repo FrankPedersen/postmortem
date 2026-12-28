@@ -64,7 +64,7 @@ describe('Teknikker i turneringens spil', () => {
     expect(within(k).queryByText('Taget ved jeres bord')).toBeNull();
   });
 
-  it('uden mærker siger kortet, at ingen spil krævede en teknik', () => {
+  it('uden mærker vises hverken kortet eller teknikfiltrene (SPEC-postmortem-7-overskuelighed.md)', () => {
     const a = par();
     for (const s of a.spil) {
       s.maerker = [];
@@ -72,12 +72,8 @@ describe('Teknikker i turneringens spil', () => {
     }
     a.teknikker = { ...a.teknikker!, skvis: { spil: 0, somSpilfoerer: 0, taget: 0 }, indspil: { spil: 0, somSpilfoerer: 0, taget: 0 } };
     vis('#/aften', a);
-    expect(tekst(kortet())).toContain('Ingen af turneringens spil krævede en skvis, et indspil, et dyk eller et hold-up.');
-    expect((screen.getByRole('button', { name: 'Skvis · 0' }) as HTMLButtonElement).disabled).toBe(true);
-    expect((screen.getByRole('button', { name: 'Indspil · 0' }) as HTMLButtonElement).disabled).toBe(true);
-    for (const n of ['Eliminering · 0', 'Dyk · 0', 'Hold-up · 0']) {
-      expect((screen.getByRole('button', { name: n }) as HTMLButtonElement).disabled).toBe(true);
-    }
+    expect(screen.queryByRole('region', { name: 'Teknikker i turneringens spil' })).toBeNull();
+    expect(within(screen.getByRole('group', { name: 'Filter' })).getAllByRole('button')).toHaveLength(3);
   });
 
   it('kortet står mellem faktorerne og spillene', () => {
@@ -89,11 +85,13 @@ describe('Teknikker i turneringens spil', () => {
 });
 
 describe('Filtrene', () => {
-  it('står i rækkefølgen Alle, Skvis, Indspil, Eliminering, Dyk, Hold-up og Tabte point med antal', () => {
+  it('tre ens felter med antal, og teknikkerne på deres egen række', () => {
     vis('#/aften', par());
     const knapper = within(screen.getByRole('group', { name: 'Filter' })).getAllByRole('button').map(tekst);
-    expect(knapper.slice(0, 6)).toEqual(['Alle 32', 'Skvis · 1', 'Indspil · 1', 'Eliminering · 1', 'Dyk · 1', 'Hold-up · 1']);
-    expect(knapper[6]).toMatch(/^Tabte point · \d+$/);
+    expect(knapper[0]).toBe('32 Alle spil');
+    expect(knapper[1]).toMatch(/^\d+ Værd at se på$/);
+    expect(knapper[2]).toMatch(/^\d+ Tabte point$/);
+    expect(knapper.slice(3)).toEqual(['Skvis · 1', 'Indspil · 1', 'Eliminering · 1', 'Dyk · 1', 'Hold-up · 1']);
   });
 
   it('"Skvis · 1" og "Indspil · 1" viser kun spillene med mærket, og Alle viser dem igen', () => {
@@ -107,13 +105,13 @@ describe('Filtrene', () => {
     expect(skvis.getAttribute('aria-pressed')).toBe('false');
     expect(indspil.getAttribute('aria-pressed')).toBe('true');
     expect(spilListe().map((l) => l.getAttribute('href'))).toEqual(['#/spil/18']);
-    fireEvent.click(screen.getByRole('button', { name: 'Alle 32' }));
+    fireEvent.click(screen.getByRole('button', { name: '32 Alle spil' }));
     expect(spilListe()).toHaveLength(32);
   });
 
-  it('450: "Skvis · 0" kan ikke vælges, og "Indspil · 1" viser spil 9', () => {
+  it('450: Skvis med 0 spil vises ikke, og "Indspil · 1" viser spil 9', () => {
     vis('#/aften', hold(), HOLD_URL, vaelg());
-    expect((screen.getByRole('button', { name: 'Skvis · 0' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByRole('button', { name: /^Skvis/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Indspil · 1' }));
     expect(spilListe().map((l) => l.getAttribute('href'))).toEqual(['#/spil/9']);
   });

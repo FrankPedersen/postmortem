@@ -35,6 +35,8 @@ import { createServer } from 'vite';
 
 const ROD = fileURLToPath(new URL('..', import.meta.url));
 const BILLEDER = process.argv.find((a) => a.startsWith('--billeder='))?.slice('--billeder='.length);
+// --bredder=320,390 måler kun de bredder, så målingen kan deles i flere kørsler på samme tid.
+const BREDDER = (process.argv.find((a) => a.startsWith('--bredder='))?.slice('--bredder='.length) ?? '320,390,768,1280').split(',').map(Number);
 const SERVER = process.argv.find((a) => a === '--server' || a.startsWith('--server='));
 // SPEC-dbf-opslag.md: funktionens svar på DBf-opslaget, så tjekket ikke kalder bridge.dk (src/test/data/dbf-liste.json).
 const dbfFalsk = {
@@ -169,7 +171,8 @@ try {
     const synlig = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
     const ud = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > d.clientWidth + 0.5)
       .slice(0, 4).map((e) => e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ')[0] : ''));
-    const små = [...document.querySelectorAll('a[href], button')].filter(synlig).map((e) => [e, e.getBoundingClientRect()])
+    // Sidefodens links står fra 1000 px som tætte kolonner på alle sider (docs/DESIGN.md) og måles kun under det.
+    const små = [...document.querySelectorAll('a[href], button, summary')].filter(synlig).filter((e) => innerWidth < 1000 || !e.closest('footer')).map((e) => [e, e.getBoundingClientRect()])
       .filter(([, r]) => r.width < 43.5 || r.height < 43.5)
       .map(([e, r]) => (e.getAttribute('aria-label') || e.textContent.trim()).slice(0, 30) + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
     // Ingen hånd eller pladsnavn må ligge oven i kompasset.
@@ -290,7 +293,7 @@ try {
     await kør('window.scrollTo(0, 0); true');
   };
 
-  for (const bredde of [320, 390, 768, 1280]) {
+  for (const bredde of BREDDER) {
     await størrelse(bredde);
     await indlæs('#/');
     await kør(`sessionStorage.clear(); true`);
@@ -331,7 +334,7 @@ try {
       tjek(m.h1 === svar.turnering.navn, `${bredde} px, turneringen, ${navn}: overskriften er turneringen`, m.h1);
       await tjekRamme(`${bredde} px, turneringen, ${navn}`);
       await tjekInfo(bredde, `turneringen, ${navn}`, svar.turnering.form);
-      await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Tabte point')).click(); true`);
+      await kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim().endsWith('Tabte point')).click(); true`);
       await vent(30);
       await mål(`turneringen, ${navn}, Tabte point`);
       // Vindue 1b, del B: kortet med teknikker og filteret for indspil (de to første testsvar har ét spil med indspil).
@@ -433,6 +436,8 @@ try {
       let værst = 0;
       for (const s of svar.spil) {
         await gåTil(`#/spil/${s.nummer}`);
+        // Også med folderne åbne (Meldesamtalen, "Stik for stik"; SPEC-postmortem-7-overskuelighed.md).
+        await kør(`document.querySelectorAll('.spil-hoejre details').forEach((d) => { d.open = true; }); true`);
         const r = await kør(MÅL);
         if (r.h1 !== `Spil ${s.nummer}`) tjek(false, `${bredde} px, ${navn}: spil ${s.nummer} vises`, r.h1);
         if (r.scroll > r.client || r.små.length) {
@@ -492,7 +497,7 @@ try {
       await billede(`${bredde}-452-spil-18.png`);
     }
     // SPEC-postmortem-1d-point.md: oversigten for 16. november med ⓘ lukket og åben.
-    for (const bredde of [320, 390, 768, 1280]) {
+    for (const bredde of BREDDER) {
       await størrelse(bredde, 900);
       await gemSvar(PAR_3287, PAR_3287_URL);
       await indlæs('#/aften');
