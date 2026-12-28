@@ -59,6 +59,31 @@
    "somSpilfoerer": 2,
    "taget": 2
   },
+  "omvendtTrumfning": {
+   "spil": 1,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "taberPaaTaber": {
+   "spil": 1,
+   "somSpilfoerer": 1,
+   "taget": 1
+  },
+  "undgaaelse": {
+   "spil": 1,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "trumfkup": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "mortonsFork": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
   "spilfoerer": {
    "spil": 13,
    "ddStik": 12
@@ -250,6 +275,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -639,6 +669,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1027,6 +1062,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1454,6 +1494,11 @@
      "udenTeknik": 8
     },
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1820,6 +1865,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2197,6 +2247,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2625,6 +2680,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2982,6 +3042,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3404,6 +3469,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3827,6 +3897,11 @@
     },
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4214,6 +4289,11 @@
      "antal": 5,
      "medTeknik": 8
     },
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4594,6 +4674,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4981,7 +5066,9 @@
     "udspilAf": "parret",
     "ukendt": false
    },
-   "maerker": [],
+   "maerker": [
+    "omvendtTrumfning"
+   ],
    "teknik": {
     "beregnet": true,
     "grund": null,
@@ -4993,6 +5080,14 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": {
+     "stik": 4,
+     "medTeknik": 10
+    },
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5350,6 +5445,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5739,6 +5839,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6092,6 +6197,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6482,6 +6592,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6878,6 +6993,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -7296,6 +7416,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -7650,6 +7775,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8059,6 +8189,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8455,6 +8590,11 @@
      "antal": 5,
      "medTeknik": 10
     },
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -8852,6 +8992,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -9207,6 +9352,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -9606,7 +9756,9 @@
     "udspilAf": "parret",
     "ukendt": false
    },
-   "maerker": [],
+   "maerker": [
+    "undgaaelse"
+   ],
    "teknik": {
     "beregnet": true,
     "grund": null,
@@ -9618,6 +9770,14 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": {
+     "stik": 12,
+     "medTeknik": 10
+    },
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -10010,7 +10170,9 @@
     "udspilAf": "modparten",
     "ukendt": false
    },
-   "maerker": [],
+   "maerker": [
+    "taberPaaTaber"
+   ],
    "teknik": {
     "beregnet": true,
     "grund": null,
@@ -10022,6 +10184,14 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": {
+     "stik": 12,
+     "medTeknik": 8
+    },
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -10374,6 +10544,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -10770,6 +10945,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11149,6 +11329,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -11519,6 +11704,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -12001,6 +12191,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -12379,6 +12574,11 @@
     "dyk": null,
     "holdup": null,
     "krydstrumfning": null,
+    "omvendtTrumfning": null,
+    "taberPaaTaber": null,
+    "undgaaelse": null,
+    "trumfkup": null,
+    "mortonsFork": null,
     "kastIndSkvis": false
    },
    "raad": {

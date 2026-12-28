@@ -44,7 +44,9 @@ export type Faktorer = Record<Faktor, number>;
  * Mærkerne fra vindue 1b: en skvis eller et indspil er nødvendigt i de sidste seks stik (SVAR.md, Teknik og råd), og fra
  * vindue 3 eliminering mulig, dyk og hold-up (SPEC-postmortem-3-flere-teknikker.md). Krydstrumfning er et mønster på linjen (SPEC-postmortem-8-krydstrumfning.md).
  */
-export type Maerke = 'skvis' | 'indspil' | 'eliminering' | 'dyk' | 'holdup' | 'krydstrumfning';
+export type Maerke = 'skvis' | 'indspil' | 'eliminering' | 'dyk' | 'holdup' | 'krydstrumfning' | Moenster;
+/** Mønstrene fra vindue 9. */
+export type Moenster = 'omvendtTrumfning' | 'taberPaaTaber' | 'undgaaelse' | 'trumfkup' | 'mortonsFork';
 /** De mærker, der er en nøglebeslutning i rådene. */
 export type NoegleMaerke = 'skvis' | 'indspil';
 export type Kuloer = 'S' | 'H' | 'D' | 'C';
@@ -82,6 +84,12 @@ export interface KrydsMaerke {
   medTeknik: number;
 }
 
+/** Et mønster på linjen (SPEC-postmortem-9-moenstre.md). */
+export interface MoensterMaerke {
+  stik: number;
+  medTeknik: number;
+}
+
 export interface Teknik {
   beregnet: boolean;
   grund: 'ikke spillet' | 'pas' | 'tid' | 'fejl' | null;
@@ -94,6 +102,11 @@ export interface Teknik {
   dyk?: DykMaerke | null;
   holdup?: DykMaerke | null;
   krydstrumfning?: KrydsMaerke | null;
+  omvendtTrumfning?: MoensterMaerke | null;
+  taberPaaTaber?: MoensterMaerke | null;
+  undgaaelse?: MoensterMaerke | null;
+  trumfkup?: MoensterMaerke | null;
+  mortonsFork?: MoensterMaerke | null;
   kastIndSkvis: boolean;
 }
 
@@ -132,6 +145,11 @@ export interface Teknikker {
   dyk?: MaerkeTal;
   holdup?: MaerkeTal;
   krydstrumfning?: MaerkeTal;
+  omvendtTrumfning?: MaerkeTal;
+  taberPaaTaber?: MaerkeTal;
+  undgaaelse?: MaerkeTal;
+  trumfkup?: MaerkeTal;
+  mortonsFork?: MaerkeTal;
   spilfoerer: { spil: number; ddStik: number };
 }
 

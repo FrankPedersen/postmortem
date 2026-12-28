@@ -2,13 +2,14 @@
  * "Sådan spilles den" og "Sådan forsvares den" (SPEC-postmortem-7-overskuelighed.md): den bedste linje med åbne kort
  * (`linje` i api/SVAR.md) skrevet som få linjer med et teknikmærke og et stikregnskab. Hvert stik klassificeres for den
  * side, der læser. Dyk, hold-up, skvis, indspil og eliminering kommer kun fra funktionens mærker, som DDS har bevist;
- * krydstrumfning kommer også fra funktionen, men er et mønster på linjen.
+ * krydstrumfning og de øvrige mønstre fra vindue 8 og 9 kommer
+ * også fra funktionen, men læses af linjen uden bevis.
  * Her regnes ingen dobbeltdummy.
  */
 import { kort, kortGruppe, opremsning, SYMBOL } from './format';
 import { T } from './tekster';
 import type { Kuloer, LinjeStik, Plads, Spil } from './typer';
-import { erDyk, PLADSER, stillingFoer, teknikMaerker, viSpillede } from './udledt';
+import { erDyk, erMoenster, PLADSER, stillingFoer, teknikMaerker, viSpillede } from './udledt';
 
 export type PlanTag = keyof typeof T.plan.tag;
 export interface PlanLinje {
@@ -239,9 +240,9 @@ function linjerne(s: Spil, stik: Stik[], vores: readonly Plads[], vi: boolean, t
       tilfoej(z.navn, m.stik, tekst);
       continue;
     }
-    if (z.navn === 'krydstrumfning') {
-      // Står i spilførersidens plan; i "Sådan forsvares den" er trumfningerne allerede nævnt.
-      if (vi) tilfoej('krydstrumfning', z.m.stik, P.krydstrumfning(z.m.antal));
+    if (erMoenster(z)) {
+      // Står i spilførersidens plan; "Sådan forsvares den" har de samme stik i forvejen.
+      if (vi) tilfoej(z.navn, z.m.stik, z.navn === 'krydstrumfning' ? P.krydstrumfning(z.m.antal) : P.moenster[z.navn](z.m.stik));
       continue;
     }
     const { m } = z;
