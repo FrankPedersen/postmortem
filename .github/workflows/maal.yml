@@ -1,0 +1,32 @@
+# Måltjek: vandret rulning, trykflader under 44 × 44 px og ♥ eller ♦, der ikke er røde (tools/tjek_maal.mjs, docs/DESIGN.md).
+# Siderne bruger Forsidens fælles filer (/assets og /fonts), så Forsiden hentes med.
+name: Måltjek
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  maal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: FrankPedersen/frankpedersen.github.io
+          path: _forside
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx vite build --base=/postmortem/
+      - run: node tools/tjek_maal.mjs --selvtest
+      - run: node tools/tjek_maal.mjs
+        env:
+          FORSIDE: _forside
