@@ -84,7 +84,7 @@ def test_9_maerkerne_og_teknikken_haenger_sammen(aftener):
         for spil in svar['spil']:
             t = spil['teknik']
             assert t['beregnet'] is True and t['grund'] is None and t['stikFoerP'] == 7
-            assert spil['maerker'] == [m for m in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning') if t[m] is not None]
+            assert spil['maerker'] == [m for m in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork') if t[m] is not None]
             assert len(spil['linje']) == 13
             med = spil['ddEfter'] if spil['ddEfter'] is not None else spil['ddFoer']
             for m in spil['maerker']:
@@ -93,8 +93,8 @@ def test_9_maerkerne_og_teknikken_haenger_sammen(aftener):
                     assert 1 <= t[m]['stik'] <= 13 and t[m]['antal'] >= 1
                     assert (t[m]['udenTeknik'] > med) == (t[m]['side'] == 'modspil')
                     continue
-                if m == 'krydstrumfning':
-                    assert 1 <= t[m]['stik'] <= 13 and t[m]['antal'] >= 4
+                if m in ('krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'):
+                    assert t[m]['medTeknik'] == med and 1 <= t[m]['stik'] <= 13
                     continue
                 assert t[m]['medTeknik'] == med > t[m]['udenTeknik']
                 assert t[m]['mod'] in ('begge', 'en af dem') or t[m]['mod'] in 'NESW'
@@ -120,8 +120,8 @@ def test_9_aftenens_teknikker_taeller_spillene(aftener):
         spillede = [s for s in svar['spil'] if s['spillet']]
         som_spilfoerer = [s for s in spillede if s['spilfoerer'] and (s['spilfoerer'] in 'NS') == (s['retning'] == 'NS')]
         t = svar['teknikker']
-        assert set(t) == {'skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'spilfoerer'}
-        for m in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning'):
+        assert set(t) == {'skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork', 'spilfoerer'}
+        for m in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'):
             med = [s for s in spillede if m in s['maerker']]
             egne = [s for s in med if s in som_spilfoerer]
             assert t[m] == {'spil': len(med), 'somSpilfoerer': len(egne),

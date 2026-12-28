@@ -16,12 +16,12 @@ const viSpillede = (s: Analyse['spil'][number]) => s.spilfoerer !== null && (s.r
 describe('Testsvarene', () => {
   it('har de nye felter fra funktionen (SVAR.md, vindue 1b)', () => {
     for (const a of [par(), hold()]) {
-      expect(Object.keys(a.teknikker!).sort()).toEqual(['dyk', 'eliminering', 'holdup', 'indspil', 'krydstrumfning', 'skvis', 'spilfoerer']);
+      expect(Object.keys(a.teknikker!).sort()).toEqual(['dyk', 'eliminering', 'holdup', 'indspil', 'krydstrumfning', 'mortonsFork', 'omvendtTrumfning', 'skvis', 'spilfoerer', 'taberPaaTaber', 'trumfkup', 'undgaaelse']);
       for (const s of a.spil) {
         expect(s.teknik!.beregnet).toBe(true);
         expect(s.linje).toHaveLength(13);
         expect(s.raad!.udspil.bedste.length).toBeGreaterThan(0);
-        expect(s.maerker.every((m) => ['skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning'].includes(m))).toBe(true);
+        expect(s.maerker.every((m) => ['skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'].includes(m))).toBe(true);
       }
     }
     // De tre mærker fra Afklaret: 452 spil 3 (skvis), 452 spil 18 (indspil) og 450 spil 9 (indspil mod holdet); dertil
@@ -32,10 +32,13 @@ describe('Testsvarene', () => {
       [4, ['holdup']],
       [10, ['dyk']],
       [11, ['krydstrumfning']],
+      [13, ['omvendtTrumfning']],
       [18, ['indspil', 'eliminering']],
       [22, ['krydstrumfning']],
+      [25, ['undgaaelse']],
+      [26, ['taberPaaTaber']],
     ]);
-    expect(hold().spil.filter((s) => s.maerker.length).map((s) => [s.nummer, s.maerker])).toEqual([[9, ['indspil', 'eliminering']], [14, ['holdup']]]);
+    expect(hold().spil.filter((s) => s.maerker.length).map((s) => [s.nummer, s.maerker])).toEqual([[6, ['taberPaaTaber']], [9, ['indspil', 'eliminering']], [14, ['holdup']]]);
   });
 });
 
@@ -71,7 +74,7 @@ describe('Teknikker i turneringens spil', () => {
     const a = par();
     for (const s of a.spil) {
       s.maerker = [];
-      s.teknik = { ...s.teknik!, skvis: null, indspil: null, eliminering: null, dyk: null, holdup: null, krydstrumfning: null, kastIndSkvis: false };
+      s.teknik = { ...s.teknik!, skvis: null, indspil: null, eliminering: null, dyk: null, holdup: null, krydstrumfning: null, omvendtTrumfning: null, taberPaaTaber: null, undgaaelse: null, trumfkup: null, mortonsFork: null, kastIndSkvis: false };
     }
     a.teknikker = { ...a.teknikker!, skvis: { spil: 0, somSpilfoerer: 0, taget: 0 }, indspil: { spil: 0, somSpilfoerer: 0, taget: 0 } };
     vis('#/aften', a);
@@ -94,7 +97,7 @@ describe('Filtrene', () => {
     expect(knapper[0]).toBe('32 Alle spil');
     expect(knapper[1]).toMatch(/^\d+ Værd at se på$/);
     expect(knapper[2]).toMatch(/^\d+ Tabte point$/);
-    expect(knapper.slice(3)).toEqual(['Skvis · 1', 'Indspil · 1', 'Eliminering · 1', 'Dyk · 1', 'Hold-up · 1', 'Krydstrumfning · 2']);
+    expect(knapper.slice(3)).toEqual(['Skvis · 1', 'Indspil · 1', 'Eliminering · 1', 'Dyk · 1', 'Hold-up · 1', 'Krydstrumfning · 2', 'Omvendt trumfning · 1', 'Taber på taber · 1', 'Undgåelsesspil · 1']);
   });
 
   it('"Skvis · 1" og "Indspil · 1" viser kun spillene med mærket, og Alle viser dem igen', () => {
@@ -128,7 +131,7 @@ describe('Mærkerne i spillisten', () => {
     const links = spilListe();
     for (const [i, s] of par().spil.entries()) {
       const ventet =
-        s.nummer === 3 ? ['Skvis mulig'] : s.nummer === 4 ? ['Hold-up'] : s.nummer === 10 ? ['Dyk'] : s.nummer === 18 ? ['Indspil muligt', 'Eliminering mulig'] : s.nummer === 11 || s.nummer === 22 ? ['Krydstrumfning'] : [];
+        s.nummer === 3 ? ['Skvis mulig'] : s.nummer === 4 ? ['Hold-up'] : s.nummer === 10 ? ['Dyk'] : s.nummer === 18 ? ['Indspil muligt', 'Eliminering mulig'] : s.nummer === 11 || s.nummer === 22 ? ['Krydstrumfning'] : s.nummer === 13 ? ['Omvendt trumfning'] : s.nummer === 25 ? ['Undgåelsesspil'] : s.nummer === 26 ? ['Taber på taber'] : [];
       expect(teknikMærker(links[i]), `spil ${s.nummer}`).toEqual(ventet);
       // Mærket fra vindue 1c (spillets mest negative faktor) står der stadig, én gang.
       expect(links[i].querySelectorAll('.maerke')).toHaveLength(1);
@@ -141,7 +144,7 @@ describe('Mærkerne i spillisten', () => {
     expect(viSpillede(s)).toBe(false);
     const links = spilListe();
     expect(teknikMærker(links[8])).toEqual(['Indspil muligt mod jer', 'Eliminering mulig mod jer']);
-    expect(links.flatMap(teknikMærker)).toEqual(['Indspil muligt mod jer', 'Eliminering mulig mod jer', 'Hold-up']);
+    expect(links.flatMap(teknikMærker)).toEqual(['Taber på taber', 'Indspil muligt mod jer', 'Eliminering mulig mod jer', 'Hold-up']);
   });
 
   it('en skvis mod parret hedder "Skvis mulig mod jer"', () => {

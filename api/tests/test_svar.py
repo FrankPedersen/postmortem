@@ -37,20 +37,20 @@ def test_analysen_har_felterne_fra_svar_md(gemte_sider, krop):
     tjek(svar['faktorer'], 'svar.faktorer', doc)
     # Vindue 1b (SPEC-postmortem-1b-maerker.md): aftenens teknikker
     tjek(svar['teknikker'], 'svar.teknikker', doc)
-    for maerke in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning'):
+    for maerke in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'):
         tjek(svar['teknikker'][maerke], 'svar.teknikker.maerke', doc)
     tjek(svar['teknikker']['spilfoerer'], 'svar.teknikker.spilfoerer', doc)
     tjek(svar['vaerdAtSePaa'], 'svar.vaerdAtSePaa', doc)
     for spil in svar['spil']:
         tjek(spil, 'svar.spil[]', doc)
         tjek(spil['par'], 'svar.spil[].par', doc)
-        assert set(spil['maerker']) <= {'skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning'}
+        assert set(spil['maerker']) <= {'skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'}
         tjek(spil['teknik'], 'svar.spil[].teknik', doc)
         if spil['teknik']['skvis']:
             tjek(spil['teknik']['skvis'], 'svar.spil[].teknik.skvis', doc)
         if spil['teknik']['indspil']:
             tjek(spil['teknik']['indspil'], 'svar.spil[].teknik.indspil', doc)
-        for navn in ('eliminering', 'dyk', 'holdup', 'krydstrumfning'):
+        for navn in ('eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'):
             if spil['teknik'][navn]:
                 tjek(spil['teknik'][navn], f'svar.spil[].teknik.{navn}', doc)
         if spil['spillet']:

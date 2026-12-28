@@ -194,8 +194,8 @@ def _teknik(spil, k, udspil, turnering, cache):
     analysen af aftenen: den logges uden kort og navne, og spillet får `beregnet: false` med grunden "fejl"."""
     noegle = _noegle(turnering, spil, k.tekst() + k.spilfoerer, udspil or '-', 'teknik')
     gemt = cache.get(noegle) if cache else None
-    # Et svar fra før krydstrumfningen (vindue 8) regnes igen.
-    if gemt is not None and 'krydstrumfning' in gemt['teknik']:
+    # Et svar fra før mønstrene (vindue 8 og 9) regnes igen.
+    if gemt is not None and 'mortonsFork' in gemt['teknik']:
         return gemt
     try:
         svar = teknik.analyser(spil.haender, k.farve, k.spilfoerer, udspil=udspil)
@@ -305,7 +305,7 @@ def _aftenen(turnering, deltager, spil):
     # de tog DD-stikkene (med mærket: mindst stikkene med teknikken).
     egne = [x for x in spillede if x['spilfoerer'] and (x['spilfoerer'] in 'NS') == (x['retning'] == 'NS')]
     teknikker = {}
-    for m in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning'):
+    for m in ('skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'):
         med = [x for x in spillede if m in x['maerker']]
         teknikker[m] = {'spil': len(med), 'somSpilfoerer': sum(1 for x in med if x in egne),
                         'taget': sum(1 for x in med if x in egne and x['stik'] >= x['teknik'][m]['medTeknik'])}
