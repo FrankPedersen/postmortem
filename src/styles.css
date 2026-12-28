@@ -1199,7 +1199,7 @@ h1:focus {
   min-width: 0;
 }
 
-/* Farvelinjerne står samlet, så farvetegnene flugter; hos Vest og Øst er blokken og navnet midtstillet på pladsen (DESIGN.md). */
+/* Farvelinjerne står samlet, så farvetegnene flugter, og navnet begynder samme sted (DESIGN.md). */
 .haand-kort {
   display: grid;
   justify-items: start;
@@ -1233,6 +1233,15 @@ h1:focus {
   width: calc(50% - var(--kompas) / 2 - 6px);
 }
 
+/* Hos Vest og Øst flugter navn og kort også; blokken er midtstillet på pladsen. */
+.haand-W,
+.haand-E,
+.stilling-haand.stilling-W,
+.stilling-haand.stilling-E {
+  justify-content: center;
+  justify-items: start;
+}
+
 .haand-W,
 .stilling-W {
   justify-self: start;
@@ -1249,6 +1258,23 @@ h1:focus {
   font-weight: 600;
   letter-spacing: var(--letter-eyebrow);
   text-transform: uppercase;
+}
+
+/* Verdenshjørnet på én linje og hp under det, ens ved alle fire hænder (Franks ønske 28. december 2026). */
+.plads-side,
+.plads-hp {
+  display: block;
+}
+
+/* "hp · spilfører" gør ikke hånden bredere, så kortene står midt på pladsen, også hos spilføreren. */
+.haand .plads-navn {
+  contain: inline-size;
+  justify-self: stretch;
+}
+
+.haand-N .plads-navn,
+.haand-S .plads-navn {
+  white-space: nowrap;
 }
 
 .farve {
