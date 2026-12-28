@@ -44,3 +44,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: deploy
+    uses: FrankPedersen/frankpedersen.github.io/.github/workflows/indexnow.yml@main
+    with:
+      rod: /postmortem/
+      app: true
