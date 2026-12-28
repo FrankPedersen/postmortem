@@ -1179,17 +1179,16 @@ h1:focus {
 
 /*
  * Bridgebordet (designsystemets Bridgebord, som .fb-table i Fordelingstræneren): kompasset i bordets farve. Nord og Syd
- * går over alle tre spalter og står midt over kompasset; Vest og Øst deler resten af bredden, så bordet passer fra 320 px.
+ * deler midterspalten: navne og hænder begynder på samme lodrette linje, og blokken står midt over kompasset. Kompasset,
+ * Vest og Øst går over alle tre spalter; Vest og Øst deler resten af bredden, så bordet passer fra 320 px.
+ * --kompas er kompassets bredde (også brugt af den lille slutstilling).
  */
 .bridgebord {
+  --kompas: 84px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas:
-    'nord nord nord'
-    'vest midte oest'
-    'syd syd syd';
   align-items: center;
-  gap: var(--sg-space-sm) 6px;
+  gap: var(--sg-space-sm) 0;
   margin: 0;
 }
 
@@ -1200,7 +1199,7 @@ h1:focus {
   min-width: 0;
 }
 
-/* Farvelinjerne står samlet, så farvetegnene flugter; blokken og pladsnavnet er midtstillet hver for sig (DESIGN.md). */
+/* Farvelinjerne står samlet, så farvetegnene flugter; hos Vest og Øst er blokken og navnet midtstillet på pladsen (DESIGN.md). */
 .haand-kort {
   display: grid;
   justify-items: start;
@@ -1209,20 +1208,39 @@ h1:focus {
   max-width: 100%;
 }
 
-.haand-N {
-  grid-area: nord;
+.haand-N,
+.stilling-N {
+  grid-area: 1 / 2;
 }
 
-.haand-S {
-  grid-area: syd;
+.haand-S,
+.stilling-S {
+  grid-area: 3 / 2;
 }
 
-.haand-W {
-  grid-area: vest;
+.haand-N,
+.haand-S,
+.stilling-haand.stilling-N,
+.stilling-haand.stilling-S {
+  justify-items: start;
 }
 
-.haand-E {
-  grid-area: oest;
+.haand-W,
+.haand-E,
+.stilling-W,
+.stilling-E {
+  grid-area: 2 / 1 / auto / -1;
+  width: calc(50% - var(--kompas) / 2 - 6px);
+}
+
+.haand-W,
+.stilling-W {
+  justify-self: start;
+}
+
+.haand-E,
+.stilling-E {
+  justify-self: end;
 }
 
 .plads-navn {
@@ -1242,12 +1260,13 @@ h1:focus {
 }
 
 .kompas {
-  grid-area: midte;
+  grid-area: 2 / 1 / auto / -1;
+  justify-self: center;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  width: 84px;
+  width: var(--kompas);
   min-height: 84px;
   padding: 6px;
   border-radius: var(--radius-12);
@@ -1315,17 +1334,16 @@ h1:focus {
     font-size: var(--type-eyebrow);
   }
 
+  .bridgebord {
+    --kompas: 112px;
+  }
+
   .kompas {
-    width: 112px;
     min-height: 112px;
   }
 
   .kompas-midte {
     font-size: 0.8rem;
-  }
-
-  .bridgebord {
-    gap: var(--sg-space-sm);
   }
 }
 
@@ -1334,8 +1352,11 @@ h1:focus {
     font-size: var(--type-prompt);
   }
 
+  .bridgebord {
+    --kompas: 132px;
+  }
+
   .kompas {
-    width: 132px;
     min-height: 132px;
   }
 }
@@ -1543,8 +1564,11 @@ h1:focus {
     padding: var(--sg-space-xl);
   }
 
+  .bridgebord {
+    --kompas: 132px;
+  }
+
   .kompas {
-    width: 132px;
     min-height: 132px;
   }
 }
@@ -1786,12 +1810,9 @@ h1:focus {
 .stilling-bord {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas:
-    'nord nord nord'
-    'vest midte oest'
-    'syd syd syd';
+  --kompas: 60px;
   align-items: center;
-  gap: 6px;
+  gap: 6px 0;
   /* Paa brede skaerme holdes haenderne taet paa kompasset. */
   width: 100%;
   max-width: 340px;
@@ -1809,24 +1830,6 @@ h1:focus {
   gap: 1px;
 }
 
-.stilling-N {
-  grid-area: nord;
-  justify-self: center;
-}
-
-.stilling-S {
-  grid-area: syd;
-  justify-self: center;
-}
-
-.stilling-W {
-  grid-area: vest;
-}
-
-.stilling-E {
-  grid-area: oest;
-}
-
 .stilling .farve {
   font-size: 0.95rem;
   line-height: 1.3;
@@ -1837,9 +1840,10 @@ h1:focus {
 }
 
 .stilling-kompas {
-  grid-area: midte;
+  grid-area: 2 / 1 / auto / -1;
+  justify-self: center;
   position: relative;
-  width: 60px;
+  width: var(--kompas);
   height: 60px;
   border-radius: var(--radius-12);
   background: var(--table);
