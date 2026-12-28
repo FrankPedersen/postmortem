@@ -17,7 +17,7 @@ function oplæst(haand: string) {
 
 /**
  * Bridgebordet efter designsystemets komponent Bridgebord (Fordelingstræneren, src/farvebehandling/ui): kompasset i
- * bordets grønne farve, pladsnavnene som eyebrow og hænderne i Inter 600 med tabulære cifre. Alle fire hænder er synlige,
+ * bordets grønne farve, pladsnavnene som eyebrow på to linjer (verdenshjørnet og derunder hp) og hænderne i Inter 600 med tabulære cifre. Alle fire hænder er synlige,
  * og kontrakt og udspil står i kompassets midte, som i mockuppen.
  */
 export function Bridgebord({ spil }: { spil: Spil }) {
@@ -36,8 +36,11 @@ export function Bridgebord({ spil }: { spil: Spil }) {
   const hånd = (p: Plads) => {
     const navn = (
       <span className="plads-navn">
-        {T.plads[p]} · {T.spil.hp(hp(s.haender[p]))}
-        {p === spilfoerer ? ` · ${T.spil.spilfoerer}` : ''}
+        <span className="plads-side">{T.plads[p]}</span>{' '}
+        <span className="plads-hp">
+          {T.spil.hp(hp(s.haender[p]))}
+          {p === spilfoerer ? ` · ${T.spil.spilfoerer}` : ''}
+        </span>
       </span>
     );
     return (

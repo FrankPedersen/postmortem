@@ -21,7 +21,10 @@ describe('Analysevinduet, spil 7 i 452', () => {
     const bordet = screen.getByRole('figure', { name: /^Bordet/ });
     for (const [plads, navn] of PLADSER) {
       const hånd = bordet.querySelector(`[data-plads="${plads}"]`)!;
-      expect(tekst(hånd.querySelector('.plads-navn'))).toMatch(new RegExp(`^${navn} · \\d+ hp`));
+      // Verdenshjørnet og hp står på hver sin linje ved alle fire hænder.
+      expect(tekst(hånd.querySelector('.plads-side'))).toBe(navn);
+      expect(tekst(hånd.querySelector('.plads-hp'))).toMatch(/^\d+ hp/);
+      expect(tekst(hånd.querySelector('.plads-navn'))).toMatch(new RegExp(`^${navn} \\d+ hp`));
       const farver = s.haender[plads].split('.');
       expect([...hånd.querySelectorAll('.farve')].map(tekst)).toEqual(farver.map((k, i) => `${SYMBOL[i]} ${farve(k) || '—'}`));
     }
