@@ -1,8 +1,8 @@
 import { kort, kortGruppe, opremsning, SYMBOL } from '../format';
 import { T } from '../tekster';
-import type { DykMaerke, Maerke, Noeglebeslutning, Plads, Spil, TeknikMaerke } from '../typer';
-import { erDyk, lagdeKortet, teknikMaerker, teknikTekst, viSpillede } from '../udledt';
-import type { SlutspilNavn } from '../udledt';
+import type { DykMaerke, Moenster, Maerke, Noeglebeslutning, Plads, Spil, TeknikMaerke } from '../typer';
+import { erDyk, erMoenster, lagdeKortet, teknikMaerker, teknikTekst, viSpillede } from '../udledt';
+import type { Fundet, SlutspilNavn } from '../udledt';
 import { Farver } from '../ui/Ramme';
 import { Slutstilling } from '../ui/Slutstilling';
 
@@ -109,12 +109,25 @@ function DykBlok({ spil, navn, m }: { spil: Spil; navn: 'dyk' | 'holdup'; m: Dyk
   );
 }
 
+/** Et mønster på linjen: hvor det står, og "Sådan spotter du den". */
+function MoensterBlok({ x }: { x: Extract<Fundet, { navn: 'krydstrumfning' | Moenster }> }) {
+  return (
+    <div className="teknik">
+      <h3>{T.raad.titel[x.navn]}</h3>
+      <p>{x.navn === 'krydstrumfning' ? T.raad.krydsKort(x.m.antal, x.m.stik) : T.plan.moenster[x.navn](x.m.stik)}</p>
+      <div className="spot">
+        <span className="eyebrow">{T.raad.spotTitel}</span> <p>{T.raad.spot[x.navn]}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Råd til spilføringen: mærkerne med stik, nøglebeslutningerne og links til ordbogen. Uden indhold vises intet. */
 function Spilfoering({ spil }: { spil: Spil }) {
   const mærker = teknikMaerker(spil);
   const liste = spil.raad!.spilfoering;
   if (mærker.length === 0 && liste.length === 0) return null;
-  const opslag: (Maerke | 'slutspil')[] = mærker.length ? [...mærker.map((x) => x.navn), ...(mærker.some((x) => !erDyk(x)) ? (['slutspil'] as const) : [])] : [];
+  const opslag: (Maerke | 'slutspil')[] = mærker.length ? [...mærker.map((x) => x.navn), ...(mærker.some((x) => !erDyk(x) && !erMoenster(x)) ? (['slutspil'] as const) : [])] : [];
   return (
     <section className="kort raad" aria-labelledby="h-raad-spilfoering">
       <div className="kort-hoved">
@@ -131,7 +144,9 @@ function Spilfoering({ spil }: { spil: Spil }) {
       </div>
       <p className="raad-intro">{T.raad.intro}</p>
       {mærker.map((x) =>
-        erDyk(x) ? (
+        erMoenster(x) ? (
+          <MoensterBlok key={x.navn} x={x} />
+        ) : erDyk(x) ? (
           x.m.side === 'spilfoering' && <DykBlok key={x.navn} spil={spil} navn={x.navn} m={x.m} />
         ) : (
           <TeknikBlok key={x.navn} spil={spil} navn={x.navn} m={x.m} />
@@ -146,8 +161,8 @@ function Spilfoering({ spil }: { spil: Spil }) {
       )}
       {opslag.length > 0 && (
         <div className="ordbog-links">
-          {opslag.map((o) => (
-            <a key={o} href={T.raad.ordbogLink[o]}>
+          {opslag.filter((o) => o in T.raad.ordbogLink).map((o) => (
+            <a key={o} href={T.raad.ordbogLink[o as keyof typeof T.raad.ordbogLink]}>
               {T.raad.ordbog(T.raad.ordbogNavn[o])}
             </a>
           ))}
@@ -203,7 +218,7 @@ function Modspil({ spil }: { spil: Spil }) {
         ))}
       </ol>
       {teknikMaerker(s).map((x) =>
-        erDyk(x) ? (
+        erMoenster(x) ? null : erDyk(x) ? (
           x.m.side === 'modspil' && <DykBlok key={x.navn} spil={s} navn={x.navn} m={x.m} />
         ) : (
           <p className="teknik-mod" key={x.navn}>

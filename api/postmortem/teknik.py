@@ -11,6 +11,9 @@ Vindue 3 lægger tre mærker oven på: dyk og hold-up (`_dyk_og_holdup`: kun det
 et kort, der slår stikket sikkert) og eliminering mulig (et nødvendigt indspil, hvor modspilleren er tom i en
 sidefarve, spilførersiden har spillet i). Trumfkup er ikke med: se Afklaret i SPEC-postmortem-3-flere-teknikker.md.
 
+Krydstrumfning (SPEC-postmortem-8-krydstrumfning.md) er et mønster på linjen (Franks regler): hver hånd hos
+spilførersiden trumfer mindst to stik, og en modspiller har stadig trumf før stik 6.
+
 `analyser` giver felterne `maerker`, `teknik`, `raad` og `linje`, som de står i svaret (SVAR.md). Ingen navne.
 """
 import copy
@@ -42,7 +45,8 @@ def ikke_beregnet(grund):
         'maerker': [],
         'teknik': {'beregnet': False, 'grund': grund, 'udspilAntaget': None, 'stikFoerP': None, 'skvis': None,
                    'indspil': None, 'eliminering': None, 'dyk': None, 'holdup': None,
-                   'kastIndSkvis': False},
+                   'krydstrumfning': None,
+                   **{navn: None for navn, _ in MOENSTRE}, 'kastIndSkvis': False},
         'raad': None,
         'linje': None,
     }
@@ -183,14 +187,19 @@ def _analyser(haender, trumf, spilfoerer, udspil, udspiller, frist):
                           and skvis['stik'] < indspil['stik'])
     eliminering = _eliminering(linje, indspil, fund.get('indspil'))
     dyk, holdup = _dyk_og_holdup(linje, trumf)
+    kryds = _krydstrumfning(linje, trumf)
+    moenstre = {navn: find(linje, trumf) for navn, find in MOENSTRE}
     raad = _noeglebeslutninger(linje, trumf, stik_foer_p, skvis, indspil)
     raad['udspil'] = udspilsraad
     return {
         'maerker': [m for m, x in (('skvis', skvis), ('indspil', indspil),
-                                   ('eliminering', eliminering), ('dyk', dyk), ('holdup', holdup)) if x],
+                                   ('eliminering', eliminering), ('dyk', dyk), ('holdup', holdup),
+                                   ('krydstrumfning', kryds),
+                                   *moenstre.items()) if x],
         'teknik': {'beregnet': True, 'grund': None, 'udspilAntaget': antaget, 'stikFoerP': stik_foer_p,
                    'skvis': skvis, 'indspil': indspil, 'eliminering': eliminering,
-                   'dyk': dyk, 'holdup': holdup, 'kastIndSkvis': kast_ind_skvis},
+                   'dyk': dyk, 'holdup': holdup, 'krydstrumfning': kryds, **moenstre,
+                   'kastIndSkvis': kast_ind_skvis},
         'raad': raad,
         'linje': linje.stik,
     }
@@ -226,6 +235,179 @@ def _eliminering(linje, indspil, fund):
         farver |= e
     return {'mod': indspil['mod'], 'stik': indspil['stik'], 'farver': [f for f in 'SHDC' if f in farver],
             'medTeknik': indspil['medTeknik'], 'udenTeknik': indspil['udenTeknik']}
+
+
+def _krydstrumfning(linje, trumf):
+    """Krydstrumfning efter Franks regler (SPEC-postmortem-8): farvekontrakt, spilførersiden trækker ikke trumfen
+    tidligt (en modspiller har trumf før stik 6), og hver af de to hænder vinder mindst to stik med trumf i en
+    sidefarve. Mærket kræver ikke, at teknikken var nødvendig."""
+    if trumf == 'NT' or len(linje.stillinger) < 6:
+        return None
+    side = linje.side
+    ruf = {p: [] for p in side}
+    for nr, stik in enumerate(linje.stik, 1):
+        kort = dict(_spillere(stik))
+        v = stik['vinder']
+        if v in ruf and kort[v][0] == trumf and stik['kort'][0][0] != trumf:
+            ruf[v].append(nr)
+    modspillere = [p for p in PLADSER if p not in side]
+    ude = linje.stillinger[5]['haender']
+    if min(len(r) for r in ruf.values()) < 2 or not any(k[0] == trumf for p in modspillere for k in ude[p]):
+        return None
+    alle = sorted(nr for r in ruf.values() for nr in r)
+    return {'stik': alle[0], 'antal': len(alle), 'medTeknik': sum(1 for s in linje.stik if s['vinder'] in side)}
+
+
+# Mønstrene fra Franks noter (vindue 9). De læser kun linjen; ingen af dem beviser, at teknikken var nødvendig.
+
+_HONNOER = 'JQKA'
+
+
+def _stik(linje):
+    """[(nr, stik, {plads: kort}, hænderne før stikket)]."""
+    for nr, (stik, foer) in enumerate(zip(linje.stik, linje.stillinger), 1):
+        yield nr, stik, dict(_spillere(stik)), foer['haender']
+
+
+def _med(linje, nr, **felter):
+    return {'stik': nr, **felter, 'medTeknik': sum(1 for s in linje.stik if s['vinder'] in linje.side)}
+
+
+def _antal(haand, farve):
+    return sum(1 for k in haand if k[0] == farve)
+
+
+def _omvendt_trumfning(linje, trumf):
+    """Den lange trumfhånd trumfer, til den er kortere end den korte, den korte trækker modpartens sidste trumf, og
+    spilførersiden får flere trumfstik, end den lange hånd havde trumfer."""
+    if trumf == 'NT':
+        return None
+    start = linje.stillinger[0]['haender']
+    a, b = linje.side
+    if _antal(start[a], trumf) == _antal(start[b], trumf):
+        return None
+    lang, kort = (a, b) if _antal(start[a], trumf) > _antal(start[b], trumf) else (b, a)
+    modspillere = [p for p in PLADSER if p not in linje.side]
+    trumfstik, ruf, foerste, traek = 0, 0, None, False
+    for nr, stik, lagt, foer in _stik(linje):
+        v, led = stik['vinder'], stik['kort'][0][0]
+        if v in linje.side and lagt[v][0] == trumf:
+            trumfstik += 1
+        if lagt[lang][0] == trumf and led != trumf:
+            ruf += 1
+            foerste = foerste or nr
+        efter = {p: _antal([k for k in foer[p] if k != lagt[p]], trumf) for p in PLADSER}
+        if (ruf and led == trumf and v == kort and efter[lang] < _antal(foer[kort], trumf)
+                and any(lagt[p][0] == trumf for p in modspillere) and not any(efter[p] for p in modspillere)):
+            traek = True
+    if not traek or trumfstik <= _antal(start[lang], trumf):
+        return None
+    return _med(linje, foerste)
+
+
+def _taber_paa_taber(linje, trumf):
+    """Et stik, modparten har, hvor tredje eller fjerde hånd hos spilfører er renonce, har trumf og i stedet kaster et
+    kort i en anden sidefarve, der ikke er en vinder, og modparten får stikket."""
+    if trumf == 'NT':
+        return None
+    for nr, stik, lagt, foer in _stik(linje):
+        if stik['vinder'] in linje.side:
+            continue
+        orden = _spillere(stik)
+        led = orden[0][1][0]
+        for i in (2, 3):
+            p, k = orden[i]
+            if p not in linje.side or led == trumf or _antal(foer[p], led) or not _antal(foer[p], trumf):
+                continue
+            if _har_stikket(orden[:i], trumf)[0] in linje.side or k[0] in (trumf, led):
+                continue
+            if any(rang(x) > rang(k) for q in PLADSER if q != p for x in foer[q] if x[0] == k[0]):
+                return _med(linje, nr)
+    return None
+
+
+def _undgaaelse(linje, trumf):
+    """Trusselsfarven er udspillets. En modspiller (den farlige) har et kort i den, der er højere end spilførersidens,
+    og makker har ingen; bagefter fører spilfører en anden sidefarve, som den ufarlige vinder, og den farlige får
+    ingen stik efter at være blevet farlig."""
+    t = linje.stik[0]['kort'][0][0]
+    if t == trumf or linje.stik[0]['udspiller'] in linje.side:
+        return None
+    modspillere = [p for p in PLADSER if p not in linje.side]
+    for farlig in modspillere:
+        ufarlig = next(p for p in modspillere if p != farlig)
+        fra = None
+        for nr, stik, lagt, foer in _stik(linje):
+            egne = [rang(k) for p in linje.side for k in foer[p] if k[0] == t]
+            er_farlig = (nr > 1 and not _antal(foer[ufarlig], t)
+                         and sum(k[0] == t and rang(k) > max(egne, default=-1) for k in foer[farlig]) >= 2
+                         and (trumf == 'NT' or all(_antal(foer[p], t) or not _antal(foer[p], trumf) for p in linje.side)))
+            if er_farlig and fra is None:
+                fra = nr
+            if (fra is not None and nr >= fra and stik['udspiller'] in linje.side and stik['vinder'] == ufarlig
+                    and stik['kort'][0][0] not in (t, trumf)
+                    and not any(s['vinder'] == farlig for s in linje.stik[fra - 1:])):
+                return _med(linje, nr)
+    return None
+
+
+def _trumfkup(linje, trumf):
+    """Slutspillet (stik 11-13): den ene spilførerhånd spiller en sidefarve, den har ingen trumf til, modspilleren
+    imellem må trumfe og overtrumfes; han havde en trumfhonnør, og den overtrumfende hånd har trumfet før og forkortet
+    sig selv, mens den havde flere trumf end modspilleren."""
+    if trumf == 'NT':
+        return None
+    for nr, stik, lagt, foer in _stik(linje):
+        orden = _spillere(stik)
+        (fra, ud), (mod, m), (bag, b) = orden[0], orden[1], orden[2]
+        if (nr < 11 or fra not in linje.side or ud[0] == trumf or _antal(foer[fra], trumf)
+                or mod in linje.side or m[0] != trumf or b[0] != trumf or stik['vinder'] != bag):
+            continue
+        laengere = False
+        for tidligere, s, gl, haender in _stik(linje):
+            if tidligere >= nr:
+                break
+            if (_antal(haender[bag], trumf) > _antal(haender[mod], trumf)
+                    and any(k[0] == trumf and k[1] in _HONNOER for k in haender[mod])):
+                laengere = True
+            if laengere and gl[bag][0] == trumf and s['kort'][0][0] != trumf:
+                return _med(linje, nr)
+    return None
+
+
+def _mortons_fork(linje, trumf):
+    """Et lille kort op mod en konge eller dame, single eller anden, hos makker; modspilleren imellem har esset, og
+    begge hans valg (es eller småt) giver samme DD-stik. Dykker han, forsvinder spilførers sidste taber i farven uden at
+    give et stik væk; stikker han, kastes der senere et kort på farven."""
+    for tr in linje.traek:
+        if tr['givet'] or len(tr['igang']) != 1 or tr['haand'] in linje.side:
+            continue
+        fra, lagt = tr['igang'][0]
+        f = lagt[0]
+        makker = PLADSER[(PLADSER.index(fra) + 2) % 4]
+        mine = [k for k in tr['haender'][tr['haand']] if k[0] == f]
+        hos = [k for k in tr['haender'][makker] if k[0] == f]
+        if (fra not in linje.side or f == trumf or rang(lagt) > 8 or f + 'A' not in mine or len(mine) < 2
+                or len(hos) > 2 or not any(k[1] in 'KQ' for k in hos)):
+            continue
+        v = tr['vaerdier']
+        if all(v[k] != v[f + 'A'] for k in mine if k != f + 'A'):
+            continue
+        nr = tr['stik']
+        senere = linje.stik[nr:]
+        if tr['kort'] == f + 'A':
+            vaek = any(s['kort'][0][0] == f and any(p in linje.side and k[0] not in (f, trumf) for p, k in _spillere(s))
+                       for s in senere)
+        else:
+            rest = [k for p in (fra, makker) for k in tr['haender'][p] if k[0] == f and k != lagt]
+            vaek = bool(rest) and not any(s['vinder'] not in linje.side and s['kort'][0][0] == f for s in senere)
+        if vaek:
+            return _med(linje, nr)
+    return None
+
+
+MOENSTRE = (('omvendtTrumfning', _omvendt_trumfning), ('taberPaaTaber', _taber_paa_taber),
+            ('undgaaelse', _undgaaelse), ('trumfkup', _trumfkup), ('mortonsFork', _mortons_fork))
 
 
 def _sikker(tr, kort, trumf, side):
