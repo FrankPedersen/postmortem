@@ -57,7 +57,7 @@ export function Mail({ svar }: { svar: Analyse }) {
         </div>
         <section className="kort" aria-labelledby="h-forhaand">
           <h2 id="h-forhaand">{T.mail.forhaand}</h2>
-          <pre className="mail-tekst">{tekst}</pre>
+          <pre className="mail-tekst" data-maal-ren-tekst="">{tekst}</pre>
           <p className="note">{T.mail.note}</p>
         </section>
         <div className="mail-knapper">

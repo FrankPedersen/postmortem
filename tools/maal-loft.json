@@ -1,14 +1,4 @@
 {
   "trykflade": [],
-  "kulør": [
-    {"side":"/postmortem/?testsvar=hold-450#/aften","element":"span.maerke > span.roed","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=hold-450#/spil/4","element":"span.kompas-midte > span.roed","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=par-3287#/aften","element":"span.maerke > span.roed","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=par-3287#/mail","element":"section.kort > pre.mail-tekst","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=par-3287#/spil/32","element":"span.kompas-midte > span.roed","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=par-3287#/spil/32 (Var udspillet godt?)","element":"span.kompas-midte > span.roed","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=par-452#/aften","element":"span.maerke > span.roed","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=par-452#/spil/7","element":"span.kompas-midte > span.roed","bredder":[320,390,768,1280]},
-    {"side":"/postmortem/?testsvar=par-452#/spil/7 (en fold åben i Meldesamtalen)","element":"span.kompas-midte > span.roed","bredder":[320,390,768,1280]}
-  ]
+  "kulør": []
 }

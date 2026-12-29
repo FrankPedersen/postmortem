@@ -1,4 +1,5 @@
 {
+  "godkendtRoed": ["#ffb4b4"],
   "mappe": "dist",
   "moerk": true,
   "testsvar": "src/test/data",
