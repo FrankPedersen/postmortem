@@ -86,6 +86,36 @@
    "somSpilfoerer": 0,
    "taget": 0
   },
+  "trumfforfremmelse": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "trumfpres": {
+   "spil": 1,
+   "somSpilfoerer": 1,
+   "taget": 1
+  },
+  "merrimac": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "deschapelles": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "krokodillekup": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
+  "afblokering": {
+   "spil": 0,
+   "somSpilfoerer": 0,
+   "taget": 0
+  },
   "spilfoerer": {
    "spil": 7,
    "ddStik": 4
@@ -259,6 +289,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -687,6 +723,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1064,6 +1106,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1437,6 +1485,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -1839,6 +1893,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2244,6 +2304,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2609,6 +2675,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -2965,6 +3037,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3347,6 +3425,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -3780,6 +3864,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4164,6 +4254,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4534,6 +4630,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -4909,6 +5011,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5342,6 +5450,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -5752,7 +5866,9 @@
     "udspilAf": "modparten",
     "ukendt": false
    },
-   "maerker": [],
+   "maerker": [
+    "trumfpres"
+   ],
    "teknik": {
     "beregnet": true,
     "grund": null,
@@ -5769,6 +5885,15 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": {
+     "stik": 4,
+     "medTeknik": 5
+    },
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {
@@ -6123,6 +6248,12 @@
     "undgaaelse": null,
     "trumfkup": null,
     "mortonsFork": null,
+    "trumfforfremmelse": null,
+    "trumfpres": null,
+    "merrimac": null,
+    "deschapelles": null,
+    "krokodillekup": null,
+    "afblokering": null,
     "kastIndSkvis": false
    },
    "raad": {

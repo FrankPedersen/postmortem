@@ -1707,6 +1707,20 @@ h1:focus {
   font-size: 0.92rem;
 }
 
+/* På de smalleste telefoner er der ikke plads til navn og antal i to spalter. */
+@media (max-width: 379px) {
+  .teknik-tal-liste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Modspillets navne er lange ("Trumfforfremmelse") og fylder hele rækken på en telefon. */
+@media (max-width: 479px) {
+  .teknik-tal-liste .modspil {
+    grid-column: 1 / -1;
+  }
+}
+
 .teknik-tal-liste .antal {
   padding: var(--sg-space-xxs) var(--sg-space-sm);
   border-radius: var(--radius-pill);

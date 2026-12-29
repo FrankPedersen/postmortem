@@ -23,6 +23,18 @@
    "eliminering": null,
    "dyk": null,
    "holdup": null,
+   "krydstrumfning": null,
+   "omvendtTrumfning": null,
+   "taberPaaTaber": null,
+   "undgaaelse": null,
+   "trumfkup": null,
+   "mortonsFork": null,
+   "trumfforfremmelse": null,
+   "trumfpres": null,
+   "merrimac": null,
+   "deschapelles": null,
+   "krokodillekup": null,
+   "afblokering": null,
    "kastIndSkvis": false
   },
   "raad": {
@@ -223,6 +235,18 @@
     "medTeknik": 8,
     "udenTeknik": 12
    },
+   "krydstrumfning": null,
+   "omvendtTrumfning": null,
+   "taberPaaTaber": null,
+   "undgaaelse": null,
+   "trumfkup": null,
+   "mortonsFork": null,
+   "trumfforfremmelse": null,
+   "trumfpres": null,
+   "merrimac": null,
+   "deschapelles": null,
+   "krokodillekup": null,
+   "afblokering": null,
    "kastIndSkvis": false
   },
   "raad": {

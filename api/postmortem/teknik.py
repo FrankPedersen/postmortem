@@ -406,8 +406,121 @@ def _mortons_fork(linje, trumf):
     return None
 
 
+# Modspillets mønstre (vindue 10, SPEC-postmortem-10-modspilsmoenstre.md). Merrimac, Deschapelles, krokodillekup og
+# afblokering kræver, at kortet er det eneste, der holder dobbeltdummys tal; de to trumfmønstre læses kun af linjen.
+
+def _makker(plads):
+    return PLADSER[(PLADSER.index(plads) + 2) % 4]
+
+
+def _kun_kortet(tr):
+    """Modspillerens kort er det eneste (sammen med de ligeværdige kort ved siden af det), der holder DD-tallet."""
+    if tr['givet'] or len(tr['muligheder']) < 2:
+        return False
+    v = tr['vaerdier']
+    bedst = min(v.values())
+    return v[tr['kort']] == bedst and sum(v[g[0]] == bedst for g in tr['muligheder']) == 1
+
+
+def _trumfforfremmelse(linje, trumf):
+    """En modspiller spiller en sidefarve, makker trumfer med 9 eller højere, spilførersiden overtrumfer med es, konge
+    eller dame, og modspillet får senere et stik med en trumf."""
+    if trumf == 'NT':
+        return None
+    for nr, stik, lagt, _ in _stik(linje):
+        u, v = stik['udspiller'], stik['vinder']
+        if u in linje.side or stik['kort'][0][0] == trumf or v not in linje.side:
+            continue
+        m, over = lagt[_makker(u)], lagt[v]
+        if (m[0] == trumf and rang(m) >= rang(trumf + '9') and over[0] == trumf and over[1] in 'AKQ'
+                and any(s['vinder'] not in linje.side and dict(_spillere(s))[s['vinder']][0] == trumf
+                        for s in linje.stik[nr:])):
+            return _med(linje, nr)
+    return None
+
+
+def _trumfpres(linje, trumf):
+    """Modspillerne spiller den samme sidefarve, så den lange trumfhånd trumfer mindst to gange, og en modspiller har
+    derefter flere trumf end den; `stik` er den første af trumfningerne."""
+    if trumf == 'NT':
+        return None
+    start = linje.stillinger[0]['haender']
+    lang = max(linje.side, key=lambda p: _antal(start[p], trumf))
+    ruf = {}
+    for nr, stik, lagt, foer in _stik(linje):
+        led = stik['kort'][0][0]
+        if stik['udspiller'] in linje.side or led == trumf or stik['vinder'] != lang or lagt[lang][0] != trumf:
+            continue
+        ruf.setdefault(led, []).append(nr)
+        efter = {p: _antal(foer[p], trumf) - (lagt[p][0] == trumf) for p in PLADSER}
+        if len(ruf[led]) >= 2 and any(efter[p] > efter[lang] for p in PLADSER if p not in linje.side):
+            return _med(linje, ruf[led][0])
+    return None
+
+
+def _ofret_honnoer(linje, trumf):
+    """(navn, stik) for hver konge uden damen eller dame uden knægten og kongen, en modspiller spiller ud i en
+    sidefarve med mindst to kort, når spilførersiden har esset, og kun det kort holder tallet. Merrimac: bordets es tager stikket, og
+    bordet har en anden sidefarve på mindst fire kort. Ellers Deschapelles, når makker senere vinder et stik i farven;
+    det tæller også, når esset holdes tilbage."""
+    for tr in linje.traek:
+        fra, kort, nr = tr['haand'], tr['kort'], tr['stik']
+        f = kort[0]
+        if tr['igang'] or nr == 1 or fra in linje.side or f == trumf or kort[1] not in 'KQ':
+            continue
+        egne = tr['haender'][fra]
+        es = next((p for p in linje.side if f + 'A' in tr['haender'][p]), None)
+        if (es is None or _antal(egne, f) < 2 or f + {'K': 'Q', 'Q': 'J'}[kort[1]] in egne
+                or [kort] not in tr['muligheder'] or not _kun_kortet(tr)):
+            continue
+        stik = linje.stik[nr - 1]
+        lang = any(_antal(tr['haender'][es], g) >= 4 for g in 'SHDC' if g not in (f, trumf))
+        if es == _makker(linje.spilfoerer) and lang and dict(_spillere(stik))[es] == f + 'A':
+            yield 'merrimac', nr
+        elif any(s['vinder'] == _makker(fra) and dict(_spillere(s))[_makker(fra)][0] == f for s in linje.stik[nr:]):
+            yield 'deschapelles', nr
+
+
+def _merrimac(linje, trumf):
+    return next((_med(linje, nr) for navn, nr in _ofret_honnoer(linje, trumf) if navn == 'merrimac'), None)
+
+
+def _deschapelles(linje, trumf):
+    return next((_med(linje, nr) for navn, nr in _ofret_honnoer(linje, trumf) if navn == 'deschapelles'), None)
+
+
+def _paa_makkers_stik(linje, trumf):
+    """(navn, stik), når en modspiller lægger en honnør på et stik, makker har, i farven, og kun den holder tallet.
+    Krokodillekup: den overtager makkers single honnør. Afblokering: es, konge eller dame fra mindst to kort, selv om
+    et mindre kort lader makker beholde stikket."""
+    for tr in linje.traek:
+        p, kort = tr['haand'], tr['kort']
+        if p in linje.side or len(tr['igang']) < 2 or not _kun_kortet(tr):
+            continue
+        hvem, bedste = _har_stikket(tr['igang'], trumf)
+        f = tr['igang'][0][1][0]
+        if hvem != _makker(p) or kort[0] != f or bedste[0] != f:
+            continue
+        mine = [k for k in tr['haender'][p] if k[0] == f]
+        single = not any(k[0] == f and k != bedste for k in tr['haender'][hvem])
+        if rang(kort) > rang(bedste) and bedste[1] in 'KQJ' and single:
+            yield 'krokodillekup', tr['stik']
+        elif (kort[1] in 'AKQ' and kort != min(mine, key=rang) and _sikker(tr, bedste, trumf, linje.side)):
+            yield 'afblokering', tr['stik']
+
+
+def _krokodillekup(linje, trumf):
+    return next((_med(linje, nr) for navn, nr in _paa_makkers_stik(linje, trumf) if navn == 'krokodillekup'), None)
+
+
+def _afblokering(linje, trumf):
+    return next((_med(linje, nr) for navn, nr in _paa_makkers_stik(linje, trumf) if navn == 'afblokering'), None)
+
+
 MOENSTRE = (('omvendtTrumfning', _omvendt_trumfning), ('taberPaaTaber', _taber_paa_taber),
-            ('undgaaelse', _undgaaelse), ('trumfkup', _trumfkup), ('mortonsFork', _mortons_fork))
+            ('undgaaelse', _undgaaelse), ('trumfkup', _trumfkup), ('mortonsFork', _mortons_fork),
+            ('trumfforfremmelse', _trumfforfremmelse), ('trumfpres', _trumfpres), ('merrimac', _merrimac),
+            ('deschapelles', _deschapelles), ('krokodillekup', _krokodillekup), ('afblokering', _afblokering))
 
 
 def _sikker(tr, kort, trumf, side):

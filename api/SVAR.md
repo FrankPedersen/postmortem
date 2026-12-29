@@ -142,7 +142,7 @@ Summen over de spillede spil af faktorerne i `svar.spil[].faktorer`. Har et spil
 | `faktorer` | objekt eller null | de fire faktorer; null, når spillet ikke er spillet |
 | `modpartensFejl` | tal eller null | den del af `held`, hvor modparten spillede eller spillede modspil dårligere end med åbne kort: `max(0, P(S_faktisk) − P(S_ddEfter))`; 0 ved pas; null, når spillet ikke er spillet |
 | `udspilseffekt` | objekt eller null | udspillets pris |
-| `maerker` | liste | mærkerne for kontrakten ved bordet i rækkefølgen `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`, `krydstrumfning`, `omvendtTrumfning`, `taberPaaTaber`, `undgaaelse`, `trumfkup`, `mortonsFork`; tom, når ingen teknik er nødvendig, eller teknikken ikke er beregnet |
+| `maerker` | liste | mærkerne for kontrakten ved bordet i rækkefølgen `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`, `krydstrumfning`, `omvendtTrumfning`, `taberPaaTaber`, `undgaaelse`, `trumfkup`, `mortonsFork`, `trumfforfremmelse`, `trumfpres`, `merrimac`, `deschapelles`, `krokodillekup`, `afblokering`; tom, når ingen teknik er nødvendig, eller teknikken ikke er beregnet |
 | `teknik` | objekt | mærkerne i detaljer |
 | `raad` | objekt eller null | nøglebeslutningerne og udspillet; null, når teknikken ikke er beregnet |
 | `linje` | liste eller null | den bedste linje som 13 stik; null, når teknikken ikke er beregnet |
@@ -248,6 +248,60 @@ Mønster på linjen: et lille kort op mod konge eller dame, single eller anden; 
 | `stik` | tal | stiknummer (1 til 13) |
 | `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
 
+### svar.spil[].teknik.trumfforfremmelse
+
+Modspillets mønster på linjen: en modspiller spiller en sidefarve, makker trumfer med 9 eller højere, spilførersiden overtrumfer med es, konge eller dame, og modspillet vinder senere et stik med en trumf; `stik` er det stik, makker trumfer i. Det er ikke bevist, at teknikken var nødvendig.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `stik` | tal | stiknummer (1 til 13) |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
+
+### svar.spil[].teknik.trumfpres
+
+Modspillets mønster på linjen: modspillerne spiller den samme sidefarve, så spilførersidens lange trumfhånd trumfer mindst to gange, og en modspiller har derefter flere trumf end den; `stik` er den første af trumfningerne. Det er ikke bevist, at teknikken var nødvendig.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `stik` | tal | stiknummer (1 til 13) |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
+
+### svar.spil[].teknik.merrimac
+
+Modspillets mønster på linjen: en modspiller spiller konge uden damen eller dame uden kongen og knægten ud i en sidefarve med mindst to kort, bordets es tager stikket, og bordet har en anden sidefarve på mindst fire kort; `stik` er det stik. Kun når kortet er det eneste, der holder DD-tallet.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `stik` | tal | stiknummer (1 til 13) |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
+
+### svar.spil[].teknik.deschapelles
+
+Modspillets mønster på linjen: en modspiller spiller konge uden damen eller dame uden kongen og knægten ud i en sidefarve med mindst to kort, spilførersiden har esset (på hånden eller bordet), og makker vinder senere et stik i farven; det tæller også, når esset holdes tilbage; `stik` er det stik. Passer reglen for `merrimac`, bruges den i stedet. Kun når kortet er det eneste, der holder DD-tallet.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `stik` | tal | stiknummer (1 til 13) |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
+
+### svar.spil[].teknik.krokodillekup
+
+Modspillets mønster på linjen: en modspiller lægger et højere kort på makkers konge, dame eller knægt, som er makkers eneste kort i farven og har stikket; `stik` er det stik. Kun når kortet er det eneste, der holder DD-tallet.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `stik` | tal | stiknummer (1 til 13) |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
+
+### svar.spil[].teknik.afblokering
+
+Modspillets mønster på linjen: en modspiller lægger es, konge eller dame på et stik, makker har og beholder med et mindre kort, og har et mindre kort i farven; `stik` er det stik. Kun når kortet er det eneste, der holder DD-tallet.
+
+| Felt | Type | Indhold |
+| --- | --- | --- |
+| `stik` | tal | stiknummer (1 til 13) |
+| `medTeknik` | tal | spilførersidens DD-stik i hele spillet |
+
 ### svar.teknikker
 
 | Felt | Type | Indhold |
@@ -263,11 +317,17 @@ Mønster på linjen: et lille kort op mod konge eller dame, single eller anden; 
 | `undgaaelse` | objekt | spil med mærket `undgaaelse` |
 | `trumfkup` | objekt | spil med mærket `trumfkup` |
 | `mortonsFork` | objekt | spil med mærket `mortonsFork` |
+| `trumfforfremmelse` | objekt | spil med mærket `trumfforfremmelse` (modspillet) |
+| `trumfpres` | objekt | spil med mærket `trumfpres` (modspillet) |
+| `merrimac` | objekt | spil med mærket `merrimac` (modspillet) |
+| `deschapelles` | objekt | spil med mærket `deschapelles` (modspillet) |
+| `krokodillekup` | objekt | spil med mærket `krokodillekup` (modspillet) |
+| `afblokering` | objekt | spil med mærket `afblokering` (modspillet) |
 | `spilfoerer` | objekt | de spil, hvor parret var spilfører |
 
 ### svar.teknikker.maerke
 
-Samme felter for `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`, `krydstrumfning` og vindue 9's fem mønstre.
+Samme felter for `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`, `krydstrumfning`, vindue 9's fem mønstre og vindue 10's seks mønstre i modspillet. For modspillets mønstre er `taget` kun et tal for spilførersidens stik; appen viser det ikke.
 
 | Felt | Type | Indhold |
 | --- | --- | --- |
@@ -301,6 +361,12 @@ Samme felter for `skvis`, `indspil`, `eliminering`, `dyk`, `holdup`, `krydstrumf
 | `undgaaelse` | objekt eller null | mønstret `undgaaelse` (vindue 9), se nedenfor |
 | `trumfkup` | objekt eller null | mønstret `trumfkup` (vindue 9), se nedenfor |
 | `mortonsFork` | objekt eller null | mønstret `mortonsFork` (vindue 9), se nedenfor |
+| `trumfforfremmelse` | objekt eller null | mønster i modspillet (vindue 10); null, når det ikke findes på linjen |
+| `trumfpres` | objekt eller null | mønster i modspillet (vindue 10); null, når det ikke findes på linjen |
+| `merrimac` | objekt eller null | mønster i modspillet (vindue 10); null, når det ikke findes på linjen |
+| `deschapelles` | objekt eller null | mønster i modspillet (vindue 10); null, når det ikke findes på linjen |
+| `krokodillekup` | objekt eller null | mønster i modspillet (vindue 10); null, når det ikke findes på linjen |
+| `afblokering` | objekt eller null | mønster i modspillet (vindue 10); null, når det ikke findes på linjen |
 | `kastIndSkvis` | sand/falsk | sand, når begge mærker er mod samme modspiller, og skvisstikket ligger før indspilsstikket |
 
 ### svar.spil[].teknik.skvis

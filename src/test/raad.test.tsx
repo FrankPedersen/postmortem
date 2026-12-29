@@ -5,6 +5,7 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Analyse, Plads, Spil } from '../typer';
+import { MODSPILS_MOENSTRE } from '../udledt';
 import { hold, HOLD_URL, par, RANG, tekst, vaelg, vis } from './hjaelp';
 
 beforeEach(() => sessionStorage.clear());
@@ -293,8 +294,9 @@ describe('Et spil uden mærker viser ikke tomme afsnit', () => {
         // Noten nederst nævner skvis og indspil; afsnittene gør ikke.
         expect([...document.querySelectorAll('main section')].map(tekst).join(' ')).not.toMatch(/Skvis|Indspil|Sådan spotter/);
       }
-      // Uden mærke og uden nøglebeslutninger for spilfører er der intet afsnit om spilføringen.
-      const venterSpilføring = harMærke || s.raad!.spilfoering.length > 0;
+      // Uden mærke og uden nøglebeslutninger for spilfører er der intet afsnit om spilføringen; modspillets mønstre
+      // (SPEC-postmortem-10-modspilsmoenstre.md) står kun i modspillets afsnit.
+      const venterSpilføring = s.maerker.some((m) => !MODSPILS_MOENSTRE.includes(m)) || s.raad!.spilfoering.length > 0;
       const vi = (s.retning === 'NS') === (s.spilfoerer === 'N' || s.spilfoerer === 'S');
       // Var parret i modspil, hedder afsnittet "Spilførerens spil (modparten)" (Franks rettelse 14. november 2026).
       expect(!!screen.queryByRole('region', { name: vi ? 'Råd til spilføringen' : 'Spilførerens spil (modparten)' }), `spil ${s.nummer}`).toBe(venterSpilføring);
