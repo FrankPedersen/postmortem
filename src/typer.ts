@@ -45,8 +45,10 @@ export type Faktorer = Record<Faktor, number>;
  * vindue 3 eliminering mulig, dyk og hold-up (SPEC-postmortem-3-flere-teknikker.md). Krydstrumfning er et mønster på linjen (SPEC-postmortem-8-krydstrumfning.md).
  */
 export type Maerke = 'skvis' | 'indspil' | 'eliminering' | 'dyk' | 'holdup' | 'krydstrumfning' | Moenster;
+/** Modspillets mønstre fra vindue 10 (SPEC-postmortem-10-modspilsmoenstre.md); mangler i svar fra en ældre funktion. */
+export type ModspilsMoenster = 'trumfforfremmelse' | 'trumfpres' | 'merrimac' | 'deschapelles' | 'krokodillekup' | 'afblokering';
 /** Mønstrene fra vindue 9. */
-export type Moenster = 'omvendtTrumfning' | 'taberPaaTaber' | 'undgaaelse' | 'trumfkup' | 'mortonsFork';
+export type Moenster = 'omvendtTrumfning' | 'taberPaaTaber' | 'undgaaelse' | 'trumfkup' | 'mortonsFork' | ModspilsMoenster;
 /** De mærker, der er en nøglebeslutning i rådene. */
 export type NoegleMaerke = 'skvis' | 'indspil';
 export type Kuloer = 'S' | 'H' | 'D' | 'C';
@@ -107,6 +109,12 @@ export interface Teknik {
   undgaaelse?: MoensterMaerke | null;
   trumfkup?: MoensterMaerke | null;
   mortonsFork?: MoensterMaerke | null;
+  trumfforfremmelse?: MoensterMaerke | null;
+  trumfpres?: MoensterMaerke | null;
+  merrimac?: MoensterMaerke | null;
+  deschapelles?: MoensterMaerke | null;
+  krokodillekup?: MoensterMaerke | null;
+  afblokering?: MoensterMaerke | null;
   kastIndSkvis: boolean;
 }
 
@@ -150,6 +158,12 @@ export interface Teknikker {
   undgaaelse?: MaerkeTal;
   trumfkup?: MaerkeTal;
   mortonsFork?: MaerkeTal;
+  trumfforfremmelse?: MaerkeTal;
+  trumfpres?: MaerkeTal;
+  merrimac?: MaerkeTal;
+  deschapelles?: MaerkeTal;
+  krokodillekup?: MaerkeTal;
+  afblokering?: MaerkeTal;
   spilfoerer: { spil: number; ddStik: number };
 }
 

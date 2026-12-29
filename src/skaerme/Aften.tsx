@@ -3,7 +3,7 @@ import { dato, decimaler, kontrakt, medFortegn, tal } from '../format';
 import { T } from '../tekster';
 import type { Analyse, Maerke, Spil, VaelgSvar } from '../typer';
 import { FAKTORER } from '../typer';
-import { ALLE_MAERKER, faktorSum, heldDele, holdNavn, maerke, modpartenGav, resultatArt, spilSum, tagetVedBordet, teknikMaerker, teknikTekst, udspilTekst } from '../udledt';
+import { ALLE_MAERKER, MODSPILS_MOENSTRE, faktorSum, heldDele, holdNavn, maerke, modpartenGav, resultatArt, spilSum, tagetVedBordet, teknikMaerker, teknikTekst, udspilTekst } from '../udledt';
 import { InfoKnap, PointInfo, useInfo } from '../ui/Info';
 import { Farver, FORAELDRE, Side, Sidefod, TopBar } from '../ui/Ramme';
 import type { Valg } from '../vaerd';
@@ -149,8 +149,8 @@ export function Aften({ svar, vaelg }: { svar: Analyse; vaelg?: VaelgSvar }) {
               <span className="hint">{T.teknik.kortHint}</span>
             </div>
             <ul className="teknik-tal-liste">
-              {MAERKER.map((m) => (
-                <li key={m}>
+              {MAERKER.filter((m) => !MODSPILS_MOENSTRE.includes(m) || med(m).length > 0).map((m) => (
+                <li key={m} className={MODSPILS_MOENSTRE.includes(m) ? 'modspil' : undefined}>
                   <span className="navn">{T.teknik.navn[m]}</span>{' '}
                   <span className={med(m).length ? 'antal' : 'antal nul'}>{med(m).length}</span>
                 </li>

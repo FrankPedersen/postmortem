@@ -25,7 +25,7 @@ describe('Filtrene over Spillene', () => {
     vis('#/aften', par3287(), PAR_3287_URL);
     expect(knapper().slice(0, 2)).toEqual(['32 Alle spil', '8 Værd at se på']);
     expect(knapper()[2]).toMatch(/^\d+ Tabte point$/);
-    expect(knapper().slice(3)).toEqual(['Hold-up · 1', 'Krydstrumfning · 3', 'Taber på taber · 1', 'Undgåelsesspil · 1', 'Trumfkup · 1']);
+    expect(knapper().slice(3)).toEqual(['Hold-up · 1', 'Krydstrumfning · 3', 'Taber på taber · 1', 'Undgåelsesspil · 1', 'Trumfkup · 1', 'Trumfpres · 2']);
     expect(tekst(document.querySelector('.spillene'))).not.toContain('Hele rækken er et link');
     fireEvent.click(screen.getByRole('button', { name: 'Hold-up · 1' }));
     expect(within(screen.getByRole('list', { name: 'Spillene' })).getAllByRole('link')).toHaveLength(1);

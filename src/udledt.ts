@@ -141,14 +141,17 @@ export function hp(haand: string): number {
 /** Parret eller holdet var i modspil mod en kontrakt (ikke pas). */
 export const viVarIModspil = (s: Spil) => s.spilfoerer !== null && !viSpillede(s);
 
+/** Modspillets mønstre (vindue 10): de står i rådene til modspillet og i "Sådan forsvares den". */
+export const MODSPILS_MOENSTRE: readonly Maerke[] = ['trumfforfremmelse', 'trumfpres', 'merrimac', 'deschapelles', 'krokodillekup', 'afblokering'];
 /** Mærkerne i svarets rækkefølge. */
-export const ALLE_MAERKER: Maerke[] = ['skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'];
+export const ALLE_MAERKER: Maerke[] = ['skvis', 'indspil', 'eliminering', 'dyk', 'holdup', 'krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork', ...MODSPILS_MOENSTRE];
 /** Skvis, indspil og eliminering mulig: slutspil i de sidste seks stik, med en modspiller, mærket er mod. */
 export type SlutspilNavn = 'skvis' | 'indspil' | 'eliminering';
 export type Fundet = { navn: SlutspilNavn; m: TeknikMaerke } | { navn: 'dyk' | 'holdup'; m: DykMaerke } | { navn: 'krydstrumfning'; m: KrydsMaerke } | { navn: Moenster; m: MoensterMaerke };
-export const MOENSTRE: readonly Maerke[] = ['krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork'];
+export const MOENSTRE: readonly Maerke[] = ['krydstrumfning', 'omvendtTrumfning', 'taberPaaTaber', 'undgaaelse', 'trumfkup', 'mortonsFork', ...MODSPILS_MOENSTRE];
 /** Mønstrene på linjen: ingen modspiller, mærket er mod, og ingen "uden teknikken". */
 export const erMoenster = (x: Fundet): x is Extract<Fundet, { navn: 'krydstrumfning' | Moenster }> => MOENSTRE.includes(x.navn);
+export const erModspilsMoenster = (x: Fundet) => MODSPILS_MOENSTRE.includes(x.navn);
 export const erDyk = (x: Fundet): x is { navn: 'dyk' | 'holdup'; m: DykMaerke } => x.navn === 'dyk' || x.navn === 'holdup';
 
 /** Spillets mærker med detaljerne fra teknik, i svarets rækkefølge (skvis, indspil, eliminering, dyk, hold-up). */

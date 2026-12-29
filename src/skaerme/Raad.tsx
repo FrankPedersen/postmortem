@@ -1,7 +1,7 @@
 import { kort, kortGruppe, opremsning, SYMBOL } from '../format';
 import { T } from '../tekster';
 import type { DykMaerke, Moenster, Maerke, Noeglebeslutning, Plads, Spil, TeknikMaerke } from '../typer';
-import { erDyk, erMoenster, lagdeKortet, teknikMaerker, teknikTekst, viSpillede } from '../udledt';
+import { erDyk, erModspilsMoenster, erMoenster, lagdeKortet, teknikMaerker, teknikTekst, viSpillede } from '../udledt';
 import type { Fundet, SlutspilNavn } from '../udledt';
 import { Farver } from '../ui/Ramme';
 import { Slutstilling } from '../ui/Slutstilling';
@@ -122,9 +122,23 @@ function MoensterBlok({ x }: { x: Extract<Fundet, { navn: 'krydstrumfning' | Moe
   );
 }
 
+/** Links til ordbogen for de mærker, der har et opslag. */
+function OrdbogLinks({ opslag }: { opslag: (Maerke | 'slutspil')[] }) {
+  if (!opslag.length) return null;
+  return (
+    <div className="ordbog-links">
+      {opslag.filter((o) => o in T.raad.ordbogLink).map((o) => (
+        <a key={o} href={T.raad.ordbogLink[o as keyof typeof T.raad.ordbogLink]}>
+          {T.raad.ordbog(T.raad.ordbogNavn[o])}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 /** Råd til spilføringen: mærkerne med stik, nøglebeslutningerne og links til ordbogen. Uden indhold vises intet. */
 function Spilfoering({ spil }: { spil: Spil }) {
-  const mærker = teknikMaerker(spil);
+  const mærker = teknikMaerker(spil).filter((x) => !erModspilsMoenster(x));
   const liste = spil.raad!.spilfoering;
   if (mærker.length === 0 && liste.length === 0) return null;
   const opslag: (Maerke | 'slutspil')[] = mærker.length ? [...mærker.map((x) => x.navn), ...(mærker.some((x) => !erDyk(x) && !erMoenster(x)) ? (['slutspil'] as const) : [])] : [];
@@ -159,15 +173,7 @@ function Spilfoering({ spil }: { spil: Spil }) {
           ))}
         </ol>
       )}
-      {opslag.length > 0 && (
-        <div className="ordbog-links">
-          {opslag.filter((o) => o in T.raad.ordbogLink).map((o) => (
-            <a key={o} href={T.raad.ordbogLink[o as keyof typeof T.raad.ordbogLink]}>
-              {T.raad.ordbog(T.raad.ordbogNavn[o])}
-            </a>
-          ))}
-        </div>
-      )}
+      <OrdbogLinks opslag={opslag} />
     </section>
   );
 }
@@ -218,7 +224,9 @@ function Modspil({ spil }: { spil: Spil }) {
         ))}
       </ol>
       {teknikMaerker(s).map((x) =>
-        erMoenster(x) ? null : erDyk(x) ? (
+        erMoenster(x) ? (
+          erModspilsMoenster(x) && <MoensterBlok key={x.navn} x={x} />
+        ) : erDyk(x) ? (
           x.m.side === 'modspil' && <DykBlok key={x.navn} spil={s} navn={x.navn} m={x.m} />
         ) : (
           <p className="teknik-mod" key={x.navn}>
@@ -226,6 +234,7 @@ function Modspil({ spil }: { spil: Spil }) {
           </p>
         ),
       )}
+      <OrdbogLinks opslag={teknikMaerker(s).filter(erModspilsMoenster).map((x) => x.navn)} />
     </section>
   );
 }
