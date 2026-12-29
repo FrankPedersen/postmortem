@@ -135,7 +135,7 @@ export function Aftener({ tilbage }: { tilbage: string }) {
           <h2 id="h-aftaler">{A.alleAftaler}</h2>
           {aftaler ? (
             <>
-              <pre className="mail-tekst">{aftaler}</pre>
+              <pre className="mail-tekst" data-maal-ren-tekst="">{aftaler}</pre>
               <button type="button" className="del-knap" onClick={async () => setStatus(await kopier(aftaler))}>
                 {A.kopierAftaler}
               </button>
