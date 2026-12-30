@@ -11,7 +11,7 @@ Det, der gælder alle repoer – arbejdsgangen, husets ord, hemmeligheder og sys
 - En ændring beskrives først i en spec med afgrænsning, accepttest og Afklaret. En spec i arbejde ligger i `docs/specs/`; når den er udgivet, får den en linje i `docs/specs/README.md`.
 - Ændringen bygges på en gren, aldrig direkte på `main`. `main`, som den står før ændringen, tagges `v-foer-<gren>`.
 - Accepttestene skrives, før ændringen bygges, og ændringen er færdig, når de og repoets øvrige tests er grønne.
-- **Ingen push til `main` og ingen Azure-ressourcer eller deploy uden Franks godkendelse.** Claude Code stopper før fletning.
+- **Claude fletter selv, når alle tjek er grønne, og kontrollerer derefter det live site** (Franks valg 15. og 19. december 2026). Der pushes aldrig direkte til `main`. Nye eller ændrede Azure-ressourcer og deploy uden om `main` kræver stadig Franks godkendelse.
 
 ## Funktionen (`api/`)
 
