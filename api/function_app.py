@@ -48,8 +48,8 @@ def graensen():
 
 
 def klient_ip(req):
-    """Klientens IP uden port: Azure sender "ip:port" (IPv6 som "[ip]:port") i X-Forwarded-For."""
-    raa = ((req.headers.get('x-forwarded-for') or '').split(',')[0].strip()
+    """Klientens IP uden port: Azure sender "ip:port" (IPv6 som "[ip]:port") i X-Forwarded-For. Den sidste adresse er platformens egen."""
+    raa = ((req.headers.get('x-forwarded-for') or '').split(',')[-1].strip()
            or (req.headers.get('x-client-ip') or '').strip())
     m = re.fullmatch(r'\[([^\]]+)\](?::\d+)?', raa)
     if m:
