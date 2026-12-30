@@ -171,7 +171,7 @@ def test_funktionen_svarer_429_ved_den_11_analyse_og_holdlisten_taeller_ikke(app
     assert kald(app, {'url': HOLD_URL})[0] == 200
     # Samme IP med en anden port og bag en proxy er samme bruger; IPv6 og X-Client-IP virker også.
     assert kald(app, {'url': PAR_URL}, ip=IP + ':60000')[0] == 429
-    assert kald(app, {'url': PAR_URL}, ip=IP + ', 10.0.0.1')[0] == 429
+    assert kald(app, {'url': PAR_URL}, ip='10.0.0.1, ' + IP)[0] == 429
     assert kald(app, {'url': PAR_URL}, ip=IP, header='X-Client-IP')[0] == 429
     assert kald(app, {'url': PAR_URL}, ip='[2001:db8::1]:443')[0] == 200
     # Hverken IP'en eller dens hash står i loggen (heller ikke i Azure SDK'ens log over adresser).
