@@ -480,8 +480,8 @@ code {
 
 @media (min-width: 1000px) {
   .site-footer {
-    width: calc(100% - 32px);
-    max-width: 1168px;
+    width: calc(100% - 48px);
+    max-width: calc(var(--sg-side-bred) - 48px);
     margin: var(--sg-space-2xl) auto var(--sg-space-xl);
   }
 }
@@ -498,8 +498,16 @@ code {
   padding: var(--sg-space-lg) var(--sg-space-lg) 0;
 }
 
+@media (min-width: 1000px) {
+  .side {
+    max-width: var(--sg-side-laese);
+    padding-left: var(--sg-space-xl);
+    padding-right: var(--sg-space-xl);
+  }
+}
+
 .side.bred {
-  max-width: 1200px;
+  max-width: var(--sg-side-bred);
 }
 
 .hoved {
