@@ -40,6 +40,20 @@ Al luft (`padding`, `margin` og `gap`) tages fra skalaen, så siderne får samme
 - En ny fil har ingen løse px-afstande og ingen fælles farve som tal. `node tools/tjek_design.mjs` fejler i CI, hvis en fil får flere løse værdier end i `tools/design-loft.json`. Når der er ryddet op, sænkes loftet med `--skriv`; det kan ikke hæves med scriptet.
 - 0 og 1 px er tilladt. `topbjaelke.css` er undtaget, fordi den også bruges på sider uden `tokens.css`.
 
+## Sidebredder
+
+Siderne har to faste bredder på pc (Franks valg 30. december 2026). Begge har 24 px sidemargen, så titlen begynder ét af to steder.
+
+| Variabel | Værdi | Bruges til |
+| --- | --- | --- |
+| `--sg-side-bred` | 1200 px | forsider, oversigter, trænere, værktøjer, Om mig og Scoring |
+| `--sg-side-laese` | 880 px | artikler, notater, konventionskort, Bridgeordbog, Post Mortems startside og 404-siden |
+
+- På sider med `assets/site.css` er `.wrap` bred, og `.wrap laese` er en læseside.
+- Sidefoden er altid bred, og topbjælken går over hele skærmen.
+- Under 1000 px bestemmer skærmen bredden. Sidemargenen er 16 px på mobil.
+- Undtagelser: Systembyggeren (1280 px) og systembeskrivelserne med sidemenu.
+
 ## Skrift
 
 - Manrope 800 til overskrifter, Inter 400 og 600 til tekst. Skrifterne er selvhostede.
@@ -102,9 +116,15 @@ Franks valg 23. december 2026. Bevægelse viser, hvad der sker, og må aldrig ko
 - Fokus er tydeligt (`:focus-visible`).
 - `node tools/tjek_maal.mjs` måler siderne i en browser og fejler i CI ved vandret rulning, trykflader under 44 × 44 px og ♥ eller ♦, der ikke er røde. Kendte steder står i `tools/maal-loft.json`, der kun kan blive kortere. Links midt i en sætning er undtaget.
 
+## Undtagelsen: bogen Planen der vinder
+
+`viden/planen-der-vinder.html` i Konventionstræner beholder bogens udseende (Franks valg 30. december 2026): egen skrift med seriffer, titelblad, egne farver og pyntede ♥ og ♦ på titelbladet. Reglerne er samlet under `.bog` i sidens eget stilark og bruges ikke på andre sider.
+
+Resten følger skabelonen: topbjælke, menu og sidefod er de fælles, ♥ og ♦ i teksten er røde, og målene for vandret rulning, trykflader og fokus gælder også her.
+
 ## Endnu ikke besluttet
 
-Faste indholdsbredder og mørk tilstand på alle sider eller ingen. Indtil da følges den færdige naboside i samme spor.
+Mørk tilstand på alle sider eller ingen. Indtil da følges den færdige naboside i samme spor.
 
 ## Baggrund
 
