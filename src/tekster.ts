@@ -7,6 +7,10 @@ import topbjaelke from './topbjaelke.json';
  */
 import type { Faktor, Plads, Retning } from './typer';
 
+// ©-linjens år: udgivelsesåret 2026 til og med i år, så linjen ikke skal rettes ved nytår.
+const NU = new Date().getFullYear();
+const AAR = NU > 2026 ? `2026–${NU}` : '2026';
+
 export const T = {
   app: 'Post Mortem',
   brand: 'Kontraktbridge',
@@ -1162,6 +1166,6 @@ export const T = {
       links: topbjaelke.traenere.filter((p) => p.omraade === o.id).map((p) => ({ href: p.href, titel: p.navn.da })),
     })),
     opslagLinks: topbjaelke.opslag.map((p) => ({ href: p.href, titel: p.navn.da })),
-    legal: '© 2026 Frank Pedersen. Alle rettigheder forbeholdes',
+    legal: `© ${AAR} Frank Pedersen. Alle rettigheder forbeholdes`,
   },
 };
